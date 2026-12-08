@@ -24,7 +24,7 @@ split and counted vehicles in images and in a tracked video.
 | Course | Notebook | Seconds | Code cells | Outputs | Figures |
 |---|---|---:|---:|---:|---:|
 | English | `notebooks/02-yolo26-vehicle-counting.ipynb` | 940.21 | 13 | 19 | 7 |
-| Chinese | `../../02-object-detection/notebooks/02-yolo26-vehicle-counting.ipynb` | 940.47 | 13 | 19 | 7 |
+| Chinese | `../../02-cv-object-detection/notebooks/02-yolo26-vehicle-counting.ipynb` | 940.47 | 13 | 19 | 7 |
 
 English run, measured on MPS: validation mAP50 per epoch 0.4933, 0.5645, 0.6207, 0.6368, 0.6407 (cumulative
 182/361/539/717/896 s); test precision 0.7308, recall 0.6444, mAP50 0.6983, mAP50-95 0.4071. Zero-shot counting
@@ -33,10 +33,10 @@ comparison; fine-tuned counting error 4.00 over those same four images. Line-cro
 clip: 4 forward, 2 backward, 6 unique vehicles out of 10 tracks, 40.0 vehicles per minute against 6 ground-truth
 crossings - a deviation of exactly 0, although one spawned `car` was reported as a `bus`. The Chinese run reaches
 the same conclusions on the same data; its own numbers are in
-[the Chinese narrative report](../../02-object-detection/lessons/05-vehicle-counting-run-report.md).
+[the Chinese narrative report](../../02-cv-object-detection/lessons/05-vehicle-counting-run-report.md).
 
-- Narrative report with every quoted output and figure: [English course](../02-object-detection/lessons/05-vehicle-counting-run-report.md),
-  [Chinese course](../../02-object-detection/lessons/05-vehicle-counting-run-report.md).
+- Narrative report with every quoted output and figure: [English course](../02-cv-object-detection/lessons/05-vehicle-counting-run-report.md),
+  [Chinese course](../../02-cv-object-detection/lessons/05-vehicle-counting-run-report.md).
 - [English execution](detection-executed.json), [Chinese execution](detection-zh-CN-executed.json).
 - Run folders (`runs/vehicle-counting-v4-yolo26n-*`) hold weights, curves, confusion matrices and `metrics.json`.
 - Five epochs at 320 pixels did not converge: validation mAP50 was still rising. These are the numbers of *this*
@@ -64,7 +64,7 @@ Same data, same seed, same defaults, so the two languages agree; the single-imag
 - [Format conversion validation](dataset-formats-validation.json): 186 images, 204 boxes, exact
   image-byte preservation, box round trips within 0.001 pixel tolerance.
 - The earlier mirror execution is `detection-legacy-executed.json` and its notebook is in
-  `02-object-detection/archive/`. Its 0.904/0.524 metrics belong to a different dataset package and must never be
+  `02-cv-object-detection/archive/`. Its 0.904/0.524 metrics belong to a different dataset package and must never be
   attributed to official v1.
 
 ## Image classification and NLP (classroom defaults, not smoke mode)
@@ -78,7 +78,6 @@ and the optional pretrained sentiment checkpoint per language.
 | vision 02 LeNet + CIFAR-10 | 46.57 | 7.20 |
 | vision 03 ResNet18 + CIFAR-10 | 748.30 | 564.99 |
 | vision 04 custom folders | 74.85 | 5.81 |
-| vision archive `01-lenet-mnist-copy1` | 79.51 | 36.23 |
 | pytorch 01 NLP overview | 15.46 | 1.39 |
 | pytorch 02 word embeddings | 206.74 | 6.39 |
 | pytorch 03 LSTM sentiment | 744.07 | 63.04 |

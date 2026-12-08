@@ -4,6 +4,10 @@ __pycache__/
 *.pyc
 **/data/**
 !**/data/README.md
+# Titanic classification inputs are included with the course.
+!/00-ml-classification/data/titanic/
+!/00-ml-classification/data/titanic/LabeledData.csv
+!/00-ml-classification/data/titanic/UnlabeledData.csv
 **/outputs/**
 !**/outputs/README.md
 # Nested route folders keep one committed README each (outputs/paddle/, outputs/pytorch/),

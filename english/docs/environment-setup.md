@@ -40,7 +40,7 @@ The equivalent manual commands, from the repository root:
 
 ```powershell
 uv sync --locked
-uv run jupyter lab --notebook-dir english/01-image-classification/notebooks
+uv run jupyter lab --notebook-dir english/01-cv-image-classification/notebooks
 ```
 
 `uv run` walks up to the root `pyproject.toml`, so `uv run python …` also works from inside a

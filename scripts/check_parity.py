@@ -21,8 +21,8 @@ import sys
 
 ROOT = Path(__file__).resolve().parents[1]
 CJK = re.compile(r"[\u3400-\u9fff\uf900-\ufaff]")
-MODULES = ["00-machine-learning", "01-image-classification", "02-object-detection",
-           "03-sentiment-analysis"]
+MODULES = ["00-ml-classification", "01-cv-image-classification", "02-cv-object-detection",
+           "03-nlp-sentiment-analysis"]
 SKIP_DIRS = {".git", ".venv", "__pycache__", ".ipynb_checkpoints", "data", "outputs",
              "assets", "logs", "node_modules", ".pytest_cache"}
 # 产物目录里也有入库的说明文件（data/README.md、outputs/paddle/README.md 等）。
@@ -31,29 +31,29 @@ SKIP_DIRS = {".git", ".venv", "__pycache__", ".ipynb_checkpoints", "data", "outp
 DOC_DIRS = {"data", "outputs"}
 # 单侧内容：键为（语言侧, 模块内相对路径），值是“不镜像”的原因，保证每处差异都是有意为之。
 ONE_SIDED = {
-    ("en", "02-object-detection/archive/01-yolo26-rps-legacy-executed.ipynb"):
+    ("en", "02-cv-object-detection/archive/01-yolo26-rps-legacy-executed.ipynb"):
         "English-side historical archive; the Chinese history is the original YOLO11 lesson kept in "
-        "02-object-detection/notebooks/, a different artifact",
-    ("zh", "02-object-detection/notebooks/01-yolo11-rock-paper-scissors.ipynb"):
+        "02-cv-object-detection/notebooks/, a different artifact",
+    ("zh", "02-cv-object-detection/notebooks/01-yolo11-rock-paper-scissors.ipynb"):
         "Original Chinese PaddleYOLO/YOLO11 lesson, kept in notebooks/ at the owner's request for comparison; "
         "it needs that external project, is never executed, has no English twin, and is excluded from pairing",
-    ("zh", "02-object-detection/archive/lessons/03-yolo-theory.md"):
-        "Chinese historical courseware; english/02-object-detection/archive/README.md records why it stays untranslated",
-    ("zh", "02-object-detection/archive/lessons/04-yolo-practice.md"):
-        "Chinese historical courseware; english/02-object-detection/archive/README.md records why it stays untranslated",
+    ("zh", "02-cv-object-detection/archive/lessons/03-yolo-theory.md"):
+        "Chinese historical courseware; english/02-cv-object-detection/archive/README.md records why it stays untranslated",
+    ("zh", "02-cv-object-detection/archive/lessons/04-yolo-practice.md"):
+        "Chinese historical courseware; english/02-cv-object-detection/archive/README.md records why it stays untranslated",
 }
 
 
 # 中文侧遗留归档目录：同目录 README 说明原因，其 notebook 不参与中英配对。
 LEGACY_DIR = "archive/legacy-notebooks/"
 # 已经放回 notebooks/ 目录的历史件：保留可见，但仍按只读历史对待（不执行、不审计、不配对）。
-HISTORY_IN_NOTEBOOKS = {"02-object-detection/notebooks/01-yolo11-rock-paper-scissors.ipynb"}
+HISTORY_IN_NOTEBOOKS = {"02-cv-object-detection/notebooks/01-yolo11-rock-paper-scissors.ipynb"}
 # 中英课程对齐但文件名如实描述各自使用的模型语言，这里登记配对关系。
 ALIASES = {
-    ("zh", "03-sentiment-analysis/pytorch/notebooks/04-pretrained-chinese-sentiment.ipynb"):
-        "03-sentiment-analysis/pytorch/notebooks/04-pretrained-english-sentiment.ipynb",
-    ("en", "03-sentiment-analysis/pytorch/notebooks/04-pretrained-english-sentiment.ipynb"):
-        "03-sentiment-analysis/pytorch/notebooks/04-pretrained-chinese-sentiment.ipynb",
+    ("zh", "03-nlp-sentiment-analysis/notebooks/pytorch/04-pretrained-chinese-sentiment.ipynb"):
+        "03-nlp-sentiment-analysis/notebooks/pytorch/04-pretrained-english-sentiment.ipynb",
+    ("en", "03-nlp-sentiment-analysis/notebooks/pytorch/04-pretrained-english-sentiment.ipynb"):
+        "03-nlp-sentiment-analysis/notebooks/pytorch/04-pretrained-chinese-sentiment.ipynb",
 }
 
 
@@ -78,10 +78,10 @@ def is_history(key):
 
 # 中文课里允许保留英文文案的位置（必须写明原因，避免无声例外）。
 ZH_ENGLISH_OUTPUT_ALLOWED = {
-    "02-object-detection/notebooks/01-yolo26-rock-paper-scissors.ipynb":
+    "02-cv-object-detection/notebooks/01-yolo26-rock-paper-scissors.ipynb":
         "输出来自上一次带数据集的实跑；本仓库当前没有 RPS 数据集，改写文案会让已保存输出失真。"
-        "数据集到位后运行 execute_and_save --language zh-CN 即可得到中文输出，见 02-object-detection/data/README.md",
-    "02-object-detection/notebooks/02-yolo26-vehicle-counting.ipynb":
+        "数据集到位后运行 execute_and_save --language zh-CN 即可得到中文输出，见 02-cv-object-detection/data/README.md",
+    "02-cv-object-detection/notebooks/02-yolo26-vehicle-counting.ipynb":
         "剩余英文常量是输出文件名（vehicle-counting-metrics.json 等）与 COCO 类别名，"
         "属于数据标识而非用户可见文案；正文文案已全部中文化",
 }

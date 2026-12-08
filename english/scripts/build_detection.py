@@ -2,13 +2,13 @@
 from build_course import BOOT, ROOT, md, code, notebook, write
 
 import json
-for existing in [ROOT/'02-object-detection/notebooks/01-yolo26-rock-paper-scissors.ipynb',
-                 ROOT/'03-sentiment-analysis/pytorch/notebooks/04-pretrained-english-sentiment.ipynb']:
+for existing in [ROOT/'02-cv-object-detection/notebooks/01-yolo26-rock-paper-scissors.ipynb',
+                 ROOT/'03-nlp-sentiment-analysis/notebooks/pytorch/04-pretrained-english-sentiment.ipynb']:
     if existing.exists() and any(c.get('execution_count') is not None for c in json.loads(existing.read_text(encoding='utf-8'))['cells']):
         raise RuntimeError('Executed notebooks already exist. Edit them in place to preserve saved outputs.')
 
 
-notebook('02-object-detection/notebooks/01-yolo26-rock-paper-scissors.ipynb',[
+notebook('02-cv-object-detection/notebooks/01-yolo26-rock-paper-scissors.ipynb',[
     md('''# YOLO26: Rock, Paper, Scissors object detection
 
     **Learning outcomes:** distinguish classification and detection, inspect bounding-box
@@ -28,7 +28,7 @@ notebook('02-object-detection/notebooks/01-yolo26-rock-paper-scissors.ipynb',[
     import json
     import warnings
 
-    MODULE = COURSE / "02-object-detection"
+    MODULE = COURSE / "02-cv-object-detection"
     OUTPUT = MODULE / "outputs"
     # Keep Ultralytics settings local to this edition, before importing the package.
     os.environ["YOLO_CONFIG_DIR"] = str(OUTPUT / "ultralytics-config")
@@ -190,7 +190,7 @@ notebook('02-object-detection/notebooks/01-yolo26-rock-paper-scissors.ipynb',[
     The official v1 export identity and processing are recorded in provenance.json.
     ''')])
 
-notebook('03-sentiment-analysis/pytorch/notebooks/04-pretrained-english-sentiment.ipynb',[
+notebook('03-nlp-sentiment-analysis/notebooks/pytorch/04-pretrained-english-sentiment.ipynb',[
     md('''# Optional: an already fine-tuned English sentiment model
 
     Use the PyTorch environment. This checkpoint was fine-tuned on SST-2; it is not an

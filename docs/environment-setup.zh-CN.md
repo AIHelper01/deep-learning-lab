@@ -48,20 +48,19 @@ Notebook 通过仓库根的 `CHINESE_COURSE_ROOT` 与 `english/COURSE_ROOT` 标�
 - 版本对齐实跑验证过的那套环境：NumPy 1.26、PyTorch 2.14.1 / torchvision 0.29.1、PaddlePaddle 3.3.1、Ultralytics 8.4.177，以及泰坦尼克号课用到的 scikit-learn 1.7 与 XGBoost/LightGBM/skl2onnx/onnxruntime 栈。
 - `uv.lock` 同时收录 macOS arm64、manylinux x86_64 与 Windows amd64 的 wheel。NVIDIA CUDA 仍需按本机驱动换成对应的 PyTorch 构建，先装框架再 `uv sync`；本轮没有安装或更改系统 Python 环境。
 - 传递依赖与平台 GPU 包交由安装器解析，`tensorboard` 不在清单内（现行课程没有用到）。
-- archive/environment/ 里保留的旧 `pyproject.toml`、`requirements.txt` 与锁文件只供追溯，不匹配当前依赖，不应复制回新环境。
 
 改动依赖后在仓库根 `uv lock` 重新生成并提交锁文件，记录 Python、框架、设备和验证日期；YOLO26 结论以新检测执行报告为准。
 
 ## 一门课一个内核（全平台）
 
 仓库根的 `.venv` 就是这唯一的一个解释器：`uv sync` 之后，图像分类、目标检测（含车流量统计 Notebook）、
-数据格式专题、PyTorch NLP 轨道，以及经典机器学习课 `00-machine-learning/`（泰坦尼克号：CPU 侧的
+数据格式专题、PyTorch NLP 轨道，以及经典机器学习课 `00-ml-classification/`（泰坦尼克号：CPU 侧的
 scikit-learn/XGBoost/LightGBM 栈）都用它，中英两侧也是同一个：
 
 ```bash
 cd /path/to/deep-learning-lab
 uv sync --locked
-uv run jupyter lab --notebook-dir english/01-image-classification/notebooks
+uv run jupyter lab --notebook-dir english/01-cv-image-classification/notebooks
 ```
 
 `uv run` 启动的 JupyterLab 自带这个环境唯一的内核。如果要在别的 Jupyter 里选它，先注册一次：
@@ -76,9 +75,8 @@ uv run python -m ipykernel install --user --name deep-learning-lab --display-nam
 `english/` 目录打开都能运行。
 
 根清单同样刻意不装 `paddlenlp` 与 `visualdl`：它们锁定 `protobuf 3.20.x` 并面向 Paddle 2.x，会与实跑验证所用的
-`paddlepaddle==3.3.1` 冲突。现行中文 Paddle 课程（`03-sentiment-analysis/paddle/notebooks/`）只用
-`paddlepaddle` + `gensim`，在本环境可直接运行；需要 `paddlenlp`/ERNIE 的旧版本已归档在
-`03-sentiment-analysis/paddle/archive/legacy-notebooks/`，请在独立的 Paddle 2.x 环境里查看运行。
+`paddlepaddle==3.3.1` 冲突。现行中文 Paddle 课程（`03-nlp-sentiment-analysis/notebooks/paddle/`）只用
+`paddlepaddle` + `gensim`，在本环境可直接运行。
 
 ## 设备选择
 
@@ -108,7 +106,7 @@ Ultralytics 的训练入口在 `deterministic=True`（默认值）时会调用
 
 | 目的 | 命令（仓库根目录） |
 |---|---|
-| 整本执行并保留真实输出 | `uv run python english/scripts/execute_and_save.py --group vision\|pytorch\|paddle\|detection\|ml [--language zh-CN] [--notebook <名>] [--cwd root\|notebook\|module] [--include-legacy]` |
+| 整本执行并保留真实输出 | `uv run python english/scripts/execute_and_save.py --group vision\|pytorch\|paddle\|detection\|ml [--language zh-CN] [--notebook <名>] [--cwd root\|notebook\|module]` |
 | 把实跑结果写回 notebook（`预期输出` + `assets` 图片） | `uv run python scripts/embed_expected_outputs.py [--module <模块>] [--notebook <名>] [--include-archive] [--include-legacy]` |
 | 由中文母本派生英文镜像 | `uv run python scripts/build_english_course.py [--check] [--force]` |
 | 由中文母本派生视觉/NLP 英文镜像 | `uv run python scripts/build_chinese_course.py [--check] [--force]` |
@@ -121,14 +119,8 @@ Ultralytics 的训练入口在 `deterministic=True`（默认值）时会调用
 设置 `COURSE_SMOKE=1` 会把实验换成流程检查（检测用 COCO8、ResNet 用随机权重），其分数不代表模型质量；
 `COURSE_EPOCHS=<n>` 同理，报告里必须写明运行配置。
 
-课程 notebook 一律用仓库根目录作为工作目录（`--cwd root`，默认值）；`01-image-classification/archive/` 下那份
-Copy1 对照版按它自己开头写明的约定，用 `--cwd notebook` 以 notebook 所在目录运行，这样 `../data`、`../outputs`
-落在 `01-image-classification/`、`assets/` 落在 `archive/`。归档课件的「预期输出」需要 `--include-archive`
-才会内嵌。`archive/legacy-notebooks/` 里重构前的课件默认不参与课程执行与产出校验；加 `--include-legacy`
-会按同样的 `--cwd notebook` 约定把它们整本实跑，再用 `scripts/embed_expected_outputs.py --include-legacy`
-把结果内嵌回去，只有依赖仓库外资产、带 `skip-execution` 标签的单元除外。
+课程 notebook 默认以仓库根目录为工作目录（`--cwd root`）。
 
-`00-machine-learning` 课件放在 `<模块>/notebooks/`，但按**模块目录**读写 `titanic/`、`models/`、`result/`，
-所以必须用 `--cwd module`。这门课中英两侧都有，`--group ml` 跟着 `--language` 走：
-`--language zh-CN --cwd module` 跑中文母本，省掉 `--language` 就跑 `english/` 下的英文镜像。
+`00-ml-classification/notebooks/` 的泰坦尼克号课件会自动定位模块，读取 `data/titanic/` 并写入 `outputs/`。
+在仓库根目录用 `--group ml --language zh-CN` 跑中文，或用 `--group ml --language en` 跑英文。
 `scripts/build_english_course.py --force` 会清掉英文镜像的已保存输出，之后按「派生 → 执行 → 内嵌」的顺序刷新。

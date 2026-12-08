@@ -1,245 +1,225 @@
 {
-  "notebooks_checked": 42,
+  "notebooks_checked": 30,
   "pairs": [
     {
-      "module": "00-machine-learning",
+      "module": "00-ml-classification",
       "file": "README.md",
       "status": "paired"
     },
     {
-      "module": "00-machine-learning",
+      "module": "00-ml-classification",
+      "file": "data/README.md",
+      "status": "paired"
+    },
+    {
+      "module": "00-ml-classification",
       "file": "notebooks/01_Titanic-Case.ipynb",
       "status": "paired"
     },
     {
-      "module": "01-image-classification",
-      "file": "README.md",
-      "status": "paired"
-    },
-    {
-      "module": "01-image-classification",
-      "file": "archive/01-lenet-mnist-copy1.ipynb",
-      "status": "paired"
-    },
-    {
-      "module": "01-image-classification",
-      "file": "archive/environment/README.md",
-      "status": "paired"
-    },
-    {
-      "module": "01-image-classification",
-      "file": "archive/legacy-notebooks/README.md",
-      "status": "paired"
-    },
-    {
-      "module": "01-image-classification",
-      "file": "data/README.md",
-      "status": "paired"
-    },
-    {
-      "module": "01-image-classification",
-      "file": "notebooks/01-lenet-mnist.ipynb",
-      "status": "paired"
-    },
-    {
-      "module": "01-image-classification",
-      "file": "notebooks/02-lenet-cifar10.ipynb",
-      "status": "paired"
-    },
-    {
-      "module": "01-image-classification",
-      "file": "notebooks/03-resnet-cifar10.ipynb",
-      "status": "paired"
-    },
-    {
-      "module": "01-image-classification",
-      "file": "notebooks/extensions/04-lenet-custom-data.ipynb",
-      "status": "paired"
-    },
-    {
-      "module": "01-image-classification",
+      "module": "00-ml-classification",
       "file": "outputs/README.md",
       "status": "paired"
     },
     {
-      "module": "02-object-detection",
+      "module": "01-cv-image-classification",
       "file": "README.md",
       "status": "paired"
     },
     {
-      "module": "02-object-detection",
-      "file": "archive/01-yolo26-rps-legacy-executed.ipynb",
-      "status": "en-only",
-      "reason": "English-side historical archive; the Chinese history is the original YOLO11 lesson kept in 02-object-detection/notebooks/, a different artifact"
-    },
-    {
-      "module": "02-object-detection",
-      "file": "archive/README.md",
-      "status": "paired"
-    },
-    {
-      "module": "02-object-detection",
-      "file": "archive/lessons/03-yolo-theory.md",
-      "status": "zh-only",
-      "reason": "Chinese historical courseware; english/02-object-detection/archive/README.md records why it stays untranslated"
-    },
-    {
-      "module": "02-object-detection",
-      "file": "archive/lessons/04-yolo-practice.md",
-      "status": "zh-only",
-      "reason": "Chinese historical courseware; english/02-object-detection/archive/README.md records why it stays untranslated"
-    },
-    {
-      "module": "02-object-detection",
+      "module": "01-cv-image-classification",
       "file": "data/README.md",
       "status": "paired"
     },
     {
-      "module": "02-object-detection",
+      "module": "01-cv-image-classification",
+      "file": "notebooks/01-lenet-mnist.ipynb",
+      "status": "paired"
+    },
+    {
+      "module": "01-cv-image-classification",
+      "file": "notebooks/02-lenet-cifar10.ipynb",
+      "status": "paired"
+    },
+    {
+      "module": "01-cv-image-classification",
+      "file": "notebooks/03-resnet-cifar10.ipynb",
+      "status": "paired"
+    },
+    {
+      "module": "01-cv-image-classification",
+      "file": "notebooks/04-lenet-custom-data.ipynb",
+      "status": "paired"
+    },
+    {
+      "module": "01-cv-image-classification",
+      "file": "outputs/README.md",
+      "status": "paired"
+    },
+    {
+      "module": "02-cv-object-detection",
+      "file": "README.md",
+      "status": "paired"
+    },
+    {
+      "module": "02-cv-object-detection",
+      "file": "archive/01-yolo26-rps-legacy-executed.ipynb",
+      "status": "en-only",
+      "reason": "English-side historical archive; the Chinese history is the original YOLO11 lesson kept in 02-cv-object-detection/notebooks/, a different artifact"
+    },
+    {
+      "module": "02-cv-object-detection",
+      "file": "archive/README.md",
+      "status": "paired"
+    },
+    {
+      "module": "02-cv-object-detection",
+      "file": "archive/lessons/03-yolo-theory.md",
+      "status": "zh-only",
+      "reason": "Chinese historical courseware; english/02-cv-object-detection/archive/README.md records why it stays untranslated"
+    },
+    {
+      "module": "02-cv-object-detection",
+      "file": "archive/lessons/04-yolo-practice.md",
+      "status": "zh-only",
+      "reason": "Chinese historical courseware; english/02-cv-object-detection/archive/README.md records why it stays untranslated"
+    },
+    {
+      "module": "02-cv-object-detection",
+      "file": "data/README.md",
+      "status": "paired"
+    },
+    {
+      "module": "02-cv-object-detection",
       "file": "dataset-formats/README.md",
       "status": "paired"
     },
     {
-      "module": "02-object-detection",
+      "module": "02-cv-object-detection",
       "file": "dataset-formats/data/README.md",
       "status": "paired"
     },
     {
-      "module": "02-object-detection",
+      "module": "02-cv-object-detection",
       "file": "lessons/01-cv-overview.md",
       "status": "paired"
     },
     {
-      "module": "02-object-detection",
+      "module": "02-cv-object-detection",
       "file": "lessons/02-cnn-basics.md",
       "status": "paired"
     },
     {
-      "module": "02-object-detection",
+      "module": "02-cv-object-detection",
       "file": "lessons/03-yolo-theory.md",
       "status": "paired"
     },
     {
-      "module": "02-object-detection",
+      "module": "02-cv-object-detection",
       "file": "lessons/04-yolo-practice.md",
       "status": "paired"
     },
     {
-      "module": "02-object-detection",
+      "module": "02-cv-object-detection",
       "file": "lessons/05-vehicle-counting-run-report.md",
       "status": "paired"
     },
     {
-      "module": "02-object-detection",
+      "module": "02-cv-object-detection",
       "file": "notebooks/01-yolo11-rock-paper-scissors.ipynb",
       "status": "zh-only",
       "reason": "Original Chinese PaddleYOLO/YOLO11 lesson, kept in notebooks/ at the owner's request for comparison; it needs that external project, is never executed, has no English twin, and is excluded from pairing"
     },
     {
-      "module": "02-object-detection",
+      "module": "02-cv-object-detection",
       "file": "notebooks/01-yolo26-rock-paper-scissors.ipynb",
       "status": "paired"
     },
     {
-      "module": "02-object-detection",
+      "module": "02-cv-object-detection",
       "file": "notebooks/02-yolo26-vehicle-counting.ipynb",
       "status": "paired"
     },
     {
-      "module": "02-object-detection",
+      "module": "02-cv-object-detection",
       "file": "outputs/README.md",
       "status": "paired"
     },
     {
-      "module": "03-sentiment-analysis",
+      "module": "03-nlp-sentiment-analysis",
       "file": "README.md",
       "status": "paired"
     },
     {
-      "module": "03-sentiment-analysis",
-      "file": "archive/environment/README.md",
-      "status": "paired"
-    },
-    {
-      "module": "03-sentiment-analysis",
+      "module": "03-nlp-sentiment-analysis",
       "file": "data/README.md",
       "status": "paired"
     },
     {
-      "module": "03-sentiment-analysis",
+      "module": "03-nlp-sentiment-analysis",
+      "file": "notebooks/paddle/01-nlp-overview.ipynb",
+      "status": "paired"
+    },
+    {
+      "module": "03-nlp-sentiment-analysis",
+      "file": "notebooks/paddle/02-word-embeddings.ipynb",
+      "status": "paired"
+    },
+    {
+      "module": "03-nlp-sentiment-analysis",
+      "file": "notebooks/paddle/03-lstm-sentiment.ipynb",
+      "status": "paired"
+    },
+    {
+      "module": "03-nlp-sentiment-analysis",
+      "file": "notebooks/paddle/README.md",
+      "status": "paired"
+    },
+    {
+      "module": "03-nlp-sentiment-analysis",
+      "file": "notebooks/pytorch/01-nlp-overview.ipynb",
+      "status": "paired"
+    },
+    {
+      "module": "03-nlp-sentiment-analysis",
+      "file": "notebooks/pytorch/02-word-embeddings.ipynb",
+      "status": "paired"
+    },
+    {
+      "module": "03-nlp-sentiment-analysis",
+      "file": "notebooks/pytorch/03-lstm-sentiment.ipynb",
+      "status": "paired"
+    },
+    {
+      "module": "03-nlp-sentiment-analysis",
+      "file": "notebooks/pytorch/04-pretrained-english-sentiment.ipynb",
+      "status": "paired"
+    },
+    {
+      "module": "03-nlp-sentiment-analysis",
+      "file": "notebooks/pytorch/README.md",
+      "status": "paired"
+    },
+    {
+      "module": "03-nlp-sentiment-analysis",
       "file": "outputs/README.md",
       "status": "paired"
     },
     {
-      "module": "03-sentiment-analysis",
+      "module": "03-nlp-sentiment-analysis",
       "file": "outputs/paddle/README.md",
       "status": "paired"
     },
     {
-      "module": "03-sentiment-analysis",
+      "module": "03-nlp-sentiment-analysis",
       "file": "outputs/pytorch/README.md",
-      "status": "paired"
-    },
-    {
-      "module": "03-sentiment-analysis",
-      "file": "paddle/README.md",
-      "status": "paired"
-    },
-    {
-      "module": "03-sentiment-analysis",
-      "file": "paddle/archive/legacy-notebooks/README.md",
-      "status": "paired"
-    },
-    {
-      "module": "03-sentiment-analysis",
-      "file": "paddle/notebooks/01-nlp-overview.ipynb",
-      "status": "paired"
-    },
-    {
-      "module": "03-sentiment-analysis",
-      "file": "paddle/notebooks/02-word-embeddings.ipynb",
-      "status": "paired"
-    },
-    {
-      "module": "03-sentiment-analysis",
-      "file": "paddle/notebooks/03-lstm-sentiment.ipynb",
-      "status": "paired"
-    },
-    {
-      "module": "03-sentiment-analysis",
-      "file": "pytorch/README.md",
-      "status": "paired"
-    },
-    {
-      "module": "03-sentiment-analysis",
-      "file": "pytorch/archive/legacy-notebooks/README.md",
-      "status": "paired"
-    },
-    {
-      "module": "03-sentiment-analysis",
-      "file": "pytorch/notebooks/01-nlp-overview.ipynb",
-      "status": "paired"
-    },
-    {
-      "module": "03-sentiment-analysis",
-      "file": "pytorch/notebooks/02-word-embeddings.ipynb",
-      "status": "paired"
-    },
-    {
-      "module": "03-sentiment-analysis",
-      "file": "pytorch/notebooks/03-lstm-sentiment.ipynb",
-      "status": "paired"
-    },
-    {
-      "module": "03-sentiment-analysis",
-      "file": "pytorch/notebooks/04-pretrained-english-sentiment.ipynb",
       "status": "paired"
     }
   ],
   "parity_problems": [],
   "chinese_notebooks_with_english_outputs": [
     {
-      "file": "00-machine-learning/notebooks/01_Titanic-Case.ipynb",
+      "file": "00-ml-classification/notebooks/01_Titanic-Case.ipynb",
       "english_only_outputs": 81,
       "examples": [
         "Number of rows :",
@@ -254,7 +234,7 @@
   "chinese_notebooks_with_english_outputs_total": 81,
   "notebooks": [
     {
-      "file": "00-machine-learning/notebooks/01_Titanic-Case.ipynb",
+      "file": "00-ml-classification/notebooks/01_Titanic-Case.ipynb",
       "language": "zh",
       "code_cells": 97,
       "markdown_cells": 55,
@@ -271,7 +251,7 @@
       ]
     },
     {
-      "file": "00-machine-learning/notebooks/01_Titanic-Case.ipynb",
+      "file": "00-ml-classification/notebooks/01_Titanic-Case.ipynb",
       "language": "en",
       "code_cells": 97,
       "markdown_cells": 55,
@@ -280,52 +260,7 @@
       "english_only_outputs": 0
     },
     {
-      "file": "01-image-classification/archive/01-lenet-mnist-copy1.ipynb",
-      "language": "zh",
-      "code_cells": 14,
-      "markdown_cells": 30,
-      "executed_cells": 14,
-      "error_outputs": 0,
-      "english_only_outputs": 0
-    },
-    {
-      "file": "01-image-classification/archive/legacy-notebooks/01-lenet-mnist.ipynb",
-      "language": "zh",
-      "code_cells": 15,
-      "markdown_cells": 32,
-      "executed_cells": 15,
-      "error_outputs": 0,
-      "english_only_outputs": 0
-    },
-    {
-      "file": "01-image-classification/archive/legacy-notebooks/02-lenet-cifar10.ipynb",
-      "language": "zh",
-      "code_cells": 12,
-      "markdown_cells": 22,
-      "executed_cells": 11,
-      "error_outputs": 0,
-      "english_only_outputs": 0
-    },
-    {
-      "file": "01-image-classification/archive/legacy-notebooks/03-resnet-cifar10.ipynb",
-      "language": "zh",
-      "code_cells": 16,
-      "markdown_cells": 20,
-      "executed_cells": 14,
-      "error_outputs": 0,
-      "english_only_outputs": 0
-    },
-    {
-      "file": "01-image-classification/archive/legacy-notebooks/extensions/04-lenet-custom-data.ipynb",
-      "language": "zh",
-      "code_cells": 30,
-      "markdown_cells": 47,
-      "executed_cells": 15,
-      "error_outputs": 0,
-      "english_only_outputs": 0
-    },
-    {
-      "file": "01-image-classification/notebooks/01-lenet-mnist.ipynb",
+      "file": "01-cv-image-classification/notebooks/01-lenet-mnist.ipynb",
       "language": "zh",
       "code_cells": 8,
       "markdown_cells": 7,
@@ -334,7 +269,7 @@
       "english_only_outputs": 0
     },
     {
-      "file": "01-image-classification/notebooks/02-lenet-cifar10.ipynb",
+      "file": "01-cv-image-classification/notebooks/02-lenet-cifar10.ipynb",
       "language": "zh",
       "code_cells": 8,
       "markdown_cells": 7,
@@ -343,7 +278,7 @@
       "english_only_outputs": 0
     },
     {
-      "file": "01-image-classification/notebooks/03-resnet-cifar10.ipynb",
+      "file": "01-cv-image-classification/notebooks/03-resnet-cifar10.ipynb",
       "language": "zh",
       "code_cells": 8,
       "markdown_cells": 8,
@@ -352,7 +287,7 @@
       "english_only_outputs": 0
     },
     {
-      "file": "01-image-classification/notebooks/extensions/04-lenet-custom-data.ipynb",
+      "file": "01-cv-image-classification/notebooks/04-lenet-custom-data.ipynb",
       "language": "zh",
       "code_cells": 8,
       "markdown_cells": 7,
@@ -361,16 +296,7 @@
       "english_only_outputs": 0
     },
     {
-      "file": "01-image-classification/archive/01-lenet-mnist-copy1.ipynb",
-      "language": "en",
-      "code_cells": 7,
-      "markdown_cells": 13,
-      "executed_cells": 7,
-      "error_outputs": 0,
-      "english_only_outputs": 0
-    },
-    {
-      "file": "01-image-classification/notebooks/01-lenet-mnist.ipynb",
+      "file": "01-cv-image-classification/notebooks/01-lenet-mnist.ipynb",
       "language": "en",
       "code_cells": 8,
       "markdown_cells": 7,
@@ -379,7 +305,7 @@
       "english_only_outputs": 0
     },
     {
-      "file": "01-image-classification/notebooks/02-lenet-cifar10.ipynb",
+      "file": "01-cv-image-classification/notebooks/02-lenet-cifar10.ipynb",
       "language": "en",
       "code_cells": 8,
       "markdown_cells": 7,
@@ -388,7 +314,7 @@
       "english_only_outputs": 0
     },
     {
-      "file": "01-image-classification/notebooks/03-resnet-cifar10.ipynb",
+      "file": "01-cv-image-classification/notebooks/03-resnet-cifar10.ipynb",
       "language": "en",
       "code_cells": 8,
       "markdown_cells": 8,
@@ -397,7 +323,7 @@
       "english_only_outputs": 0
     },
     {
-      "file": "01-image-classification/notebooks/extensions/04-lenet-custom-data.ipynb",
+      "file": "01-cv-image-classification/notebooks/04-lenet-custom-data.ipynb",
       "language": "en",
       "code_cells": 8,
       "markdown_cells": 7,
@@ -406,7 +332,7 @@
       "english_only_outputs": 0
     },
     {
-      "file": "02-object-detection/notebooks/01-yolo11-rock-paper-scissors.ipynb",
+      "file": "02-cv-object-detection/notebooks/01-yolo11-rock-paper-scissors.ipynb",
       "language": "zh",
       "code_cells": 3,
       "markdown_cells": 43,
@@ -415,7 +341,7 @@
       "english_only_outputs": 0
     },
     {
-      "file": "02-object-detection/notebooks/01-yolo26-rock-paper-scissors.ipynb",
+      "file": "02-cv-object-detection/notebooks/01-yolo26-rock-paper-scissors.ipynb",
       "language": "zh",
       "code_cells": 6,
       "markdown_cells": 6,
@@ -425,7 +351,7 @@
       "english_only_outputs": 0
     },
     {
-      "file": "02-object-detection/notebooks/02-yolo26-vehicle-counting.ipynb",
+      "file": "02-cv-object-detection/notebooks/02-yolo26-vehicle-counting.ipynb",
       "language": "zh",
       "code_cells": 12,
       "markdown_cells": 9,
@@ -435,7 +361,7 @@
       "english_only_outputs": 0
     },
     {
-      "file": "02-object-detection/archive/01-yolo26-rps-legacy-executed.ipynb",
+      "file": "02-cv-object-detection/archive/01-yolo26-rps-legacy-executed.ipynb",
       "language": "en",
       "code_cells": 6,
       "markdown_cells": 6,
@@ -444,7 +370,7 @@
       "english_only_outputs": 0
     },
     {
-      "file": "02-object-detection/notebooks/01-yolo26-rock-paper-scissors.ipynb",
+      "file": "02-cv-object-detection/notebooks/01-yolo26-rock-paper-scissors.ipynb",
       "language": "en",
       "code_cells": 6,
       "markdown_cells": 6,
@@ -453,7 +379,7 @@
       "english_only_outputs": 0
     },
     {
-      "file": "02-object-detection/notebooks/02-yolo26-vehicle-counting.ipynb",
+      "file": "02-cv-object-detection/notebooks/02-yolo26-vehicle-counting.ipynb",
       "language": "en",
       "code_cells": 12,
       "markdown_cells": 9,
@@ -462,34 +388,7 @@
       "english_only_outputs": 0
     },
     {
-      "file": "03-sentiment-analysis/paddle/archive/legacy-notebooks/01-nlp-overview.ipynb",
-      "language": "zh",
-      "code_cells": 1,
-      "markdown_cells": 4,
-      "executed_cells": 0,
-      "error_outputs": 0,
-      "english_only_outputs": 0
-    },
-    {
-      "file": "03-sentiment-analysis/paddle/archive/legacy-notebooks/02-word-embeddings.ipynb",
-      "language": "zh",
-      "code_cells": 13,
-      "markdown_cells": 22,
-      "executed_cells": 11,
-      "error_outputs": 0,
-      "english_only_outputs": 0
-    },
-    {
-      "file": "03-sentiment-analysis/paddle/archive/legacy-notebooks/03-lstm-sentiment.ipynb",
-      "language": "zh",
-      "code_cells": 26,
-      "markdown_cells": 27,
-      "executed_cells": 22,
-      "error_outputs": 1,
-      "english_only_outputs": 0
-    },
-    {
-      "file": "03-sentiment-analysis/paddle/notebooks/01-nlp-overview.ipynb",
+      "file": "03-nlp-sentiment-analysis/notebooks/paddle/01-nlp-overview.ipynb",
       "language": "zh",
       "code_cells": 2,
       "markdown_cells": 3,
@@ -498,7 +397,7 @@
       "english_only_outputs": 0
     },
     {
-      "file": "03-sentiment-analysis/paddle/notebooks/02-word-embeddings.ipynb",
+      "file": "03-nlp-sentiment-analysis/notebooks/paddle/02-word-embeddings.ipynb",
       "language": "zh",
       "code_cells": 6,
       "markdown_cells": 6,
@@ -507,7 +406,7 @@
       "english_only_outputs": 0
     },
     {
-      "file": "03-sentiment-analysis/paddle/notebooks/03-lstm-sentiment.ipynb",
+      "file": "03-nlp-sentiment-analysis/notebooks/paddle/03-lstm-sentiment.ipynb",
       "language": "zh",
       "code_cells": 7,
       "markdown_cells": 7,
@@ -516,34 +415,7 @@
       "english_only_outputs": 0
     },
     {
-      "file": "03-sentiment-analysis/pytorch/archive/legacy-notebooks/01-nlp-overview.ipynb",
-      "language": "zh",
-      "code_cells": 1,
-      "markdown_cells": 4,
-      "executed_cells": 0,
-      "error_outputs": 0,
-      "english_only_outputs": 0
-    },
-    {
-      "file": "03-sentiment-analysis/pytorch/archive/legacy-notebooks/02-word-embeddings.ipynb",
-      "language": "zh",
-      "code_cells": 11,
-      "markdown_cells": 12,
-      "executed_cells": 0,
-      "error_outputs": 0,
-      "english_only_outputs": 0
-    },
-    {
-      "file": "03-sentiment-analysis/pytorch/archive/legacy-notebooks/03-lstm-sentiment.ipynb",
-      "language": "zh",
-      "code_cells": 14,
-      "markdown_cells": 18,
-      "executed_cells": 0,
-      "error_outputs": 0,
-      "english_only_outputs": 0
-    },
-    {
-      "file": "03-sentiment-analysis/pytorch/notebooks/01-nlp-overview.ipynb",
+      "file": "03-nlp-sentiment-analysis/notebooks/pytorch/01-nlp-overview.ipynb",
       "language": "zh",
       "code_cells": 2,
       "markdown_cells": 3,
@@ -552,7 +424,7 @@
       "english_only_outputs": 0
     },
     {
-      "file": "03-sentiment-analysis/pytorch/notebooks/02-word-embeddings.ipynb",
+      "file": "03-nlp-sentiment-analysis/notebooks/pytorch/02-word-embeddings.ipynb",
       "language": "zh",
       "code_cells": 6,
       "markdown_cells": 6,
@@ -561,7 +433,7 @@
       "english_only_outputs": 0
     },
     {
-      "file": "03-sentiment-analysis/pytorch/notebooks/03-lstm-sentiment.ipynb",
+      "file": "03-nlp-sentiment-analysis/notebooks/pytorch/03-lstm-sentiment.ipynb",
       "language": "zh",
       "code_cells": 7,
       "markdown_cells": 7,
@@ -570,7 +442,7 @@
       "english_only_outputs": 0
     },
     {
-      "file": "03-sentiment-analysis/pytorch/notebooks/04-pretrained-chinese-sentiment.ipynb",
+      "file": "03-nlp-sentiment-analysis/notebooks/pytorch/04-pretrained-chinese-sentiment.ipynb",
       "language": "zh",
       "code_cells": 2,
       "markdown_cells": 2,
@@ -579,7 +451,7 @@
       "english_only_outputs": 0
     },
     {
-      "file": "03-sentiment-analysis/paddle/notebooks/01-nlp-overview.ipynb",
+      "file": "03-nlp-sentiment-analysis/notebooks/paddle/01-nlp-overview.ipynb",
       "language": "en",
       "code_cells": 2,
       "markdown_cells": 3,
@@ -588,7 +460,7 @@
       "english_only_outputs": 0
     },
     {
-      "file": "03-sentiment-analysis/paddle/notebooks/02-word-embeddings.ipynb",
+      "file": "03-nlp-sentiment-analysis/notebooks/paddle/02-word-embeddings.ipynb",
       "language": "en",
       "code_cells": 6,
       "markdown_cells": 6,
@@ -597,7 +469,7 @@
       "english_only_outputs": 0
     },
     {
-      "file": "03-sentiment-analysis/paddle/notebooks/03-lstm-sentiment.ipynb",
+      "file": "03-nlp-sentiment-analysis/notebooks/paddle/03-lstm-sentiment.ipynb",
       "language": "en",
       "code_cells": 7,
       "markdown_cells": 7,
@@ -606,7 +478,7 @@
       "english_only_outputs": 0
     },
     {
-      "file": "03-sentiment-analysis/pytorch/notebooks/01-nlp-overview.ipynb",
+      "file": "03-nlp-sentiment-analysis/notebooks/pytorch/01-nlp-overview.ipynb",
       "language": "en",
       "code_cells": 2,
       "markdown_cells": 3,
@@ -615,7 +487,7 @@
       "english_only_outputs": 0
     },
     {
-      "file": "03-sentiment-analysis/pytorch/notebooks/02-word-embeddings.ipynb",
+      "file": "03-nlp-sentiment-analysis/notebooks/pytorch/02-word-embeddings.ipynb",
       "language": "en",
       "code_cells": 6,
       "markdown_cells": 6,
@@ -624,7 +496,7 @@
       "english_only_outputs": 0
     },
     {
-      "file": "03-sentiment-analysis/pytorch/notebooks/03-lstm-sentiment.ipynb",
+      "file": "03-nlp-sentiment-analysis/notebooks/pytorch/03-lstm-sentiment.ipynb",
       "language": "en",
       "code_cells": 7,
       "markdown_cells": 7,
@@ -633,7 +505,7 @@
       "english_only_outputs": 0
     },
     {
-      "file": "03-sentiment-analysis/pytorch/notebooks/04-pretrained-english-sentiment.ipynb",
+      "file": "03-nlp-sentiment-analysis/notebooks/pytorch/04-pretrained-english-sentiment.ipynb",
       "language": "en",
       "code_cells": 2,
       "markdown_cells": 2,

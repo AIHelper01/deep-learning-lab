@@ -22,35 +22,22 @@ def main():
     parser.add_argument('--notebook', action='append',
                         help='Only execute notebooks whose filename matches this stem. Repeatable.')
     parser.add_argument('--cwd', choices=['root', 'notebook', 'module'], default='root',
-                        help='Kernel working directory. Course notebooks resolve data from the course root; '
-                             'the vision archive notebook resolves "../data", "../outputs" and its own '
-                             '"assets/" from the notebook directory, so it needs --cwd notebook. '
-                             'The 00-machine-learning lesson lives in <module>/notebooks/ but reads "titanic/" '
-                             'and writes "models"/"result" from the module directory, so it needs --cwd module.')
-    parser.add_argument('--include-legacy', action='store_true',
-                        help='Also execute archive/legacy-notebooks, which are read-only history by default. '
-                             'Combine with --cwd notebook: those notebooks resolve their paths from their own directory.')
+                        help='Kernel working directory. Defaults to the selected language course root.')
     args = parser.parse_args()
     # 中文课程镜像位于仓库根目录的模块树，英文课程在 english/ 下。
     base = ROOT if args.language == 'en' else ROOT.parent
     groups = {
-        'vision': sorted([*(base/'01-image-classification/notebooks').rglob('*.ipynb'),
-                          *(base/'01-image-classification/archive').rglob('*.ipynb')]),
-        'pytorch': sorted((base/'03-sentiment-analysis/pytorch/notebooks').glob('*.ipynb')),
-        'paddle': sorted((base/'03-sentiment-analysis/paddle/notebooks').glob('*.ipynb')),
-        'detection': sorted((base/'02-object-detection/notebooks').glob('*.ipynb')),
-        # 经典机器学习课（00-machine-learning）两侧都有：中文母本在仓库根，英文镜像在 english/。
-        # 数据与产物都落在模块目录内，所以配 --cwd module 运行；解释器与其余课程同为仓库根的 uv 环境。
-        'ml': sorted((base/'00-machine-learning/notebooks').glob('*.ipynb')),
+        'vision': sorted((base/'01-cv-image-classification/notebooks').rglob('*.ipynb')),
+        'pytorch': sorted((base/'03-nlp-sentiment-analysis/notebooks/pytorch').glob('*.ipynb')),
+        'paddle': sorted((base/'03-nlp-sentiment-analysis/notebooks/paddle').glob('*.ipynb')),
+        'detection': sorted((base/'02-cv-object-detection/notebooks').glob('*.ipynb')),
+        # 经典机器学习课（00-ml-classification）两侧都有：中文母本在仓库根，英文镜像在 english/。
+        'ml': sorted((base/'00-ml-classification/notebooks').glob('*.ipynb')),
     }
-    # archive/legacy-notebooks is read-only course history: it is never re-executed.
-    # (`--include-legacy` opts in for a one-off verified re-run; the notebooks stay out of the
-    #  delivered-output verification either way.)
     # The original Chinese PaddleYOLO/YOLO11 lesson lives in notebooks/ again by request,
     # but it still depends on that external project, so it stays out of every execution run.
     groups = {key: [p for p in paths
                     if '.ipynb_checkpoints' not in p.parts
-                    and (args.include_legacy or 'legacy-notebooks' not in p.parts)
                     and p.stem != '01-yolo11-rock-paper-scissors']
               for key, paths in groups.items()}
     reports = ROOT/'reports'
@@ -143,7 +130,7 @@ def main():
             client = NotebookClient(nb, timeout=5400, kernel_name='python3',
                                     resources={'metadata': {'path': str(
                                         path.parent if args.cwd == 'notebook'
-                                        else path.parent.parent if args.cwd == 'module'
+                                        else base / path.relative_to(base).parts[0] if args.cwd == 'module'
                                         else base)}},
                                     allow_errors=False, record_timing=True,
                                     on_cell_executed=cell_saved)

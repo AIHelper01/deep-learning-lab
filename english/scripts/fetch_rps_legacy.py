@@ -20,8 +20,8 @@ sys.path.insert(0, str(ROOT / "common"))
 REPO = "Xuban/rock-paper-scissors-roboflow"
 API = f"https://huggingface.co/api/datasets/{REPO}/tree/main"
 RESOLVE = f"https://huggingface.co/datasets/{REPO}/resolve/main"
-CACHE = ROOT / "02-object-detection/data/rps-mirror"
-EXPORT = ROOT / "02-object-detection/data/rock-paper-scissors"
+CACHE = ROOT / "02-cv-object-detection/data/rps-mirror"
+EXPORT = ROOT / "02-cv-object-detection/data/rock-paper-scissors"
 SOURCES = ["https://universe.roboflow.com/rock-paper-scissors-2/rock-paper-scissors-bwev7",
            f"https://huggingface.co/datasets/{REPO}"]
 
@@ -151,7 +151,7 @@ def main():
     cache_mirror()
     build_export()
     from detection_data import prepare_rps
-    prepared, counts = prepare_rps(EXPORT, ROOT / "02-object-detection/outputs/rps-legacy-data.yaml", require_course_source=False)
+    prepared, counts = prepare_rps(EXPORT, ROOT / "02-cv-object-detection/outputs/rps-legacy-data.yaml", require_course_source=False)
     print("Validator accepted:", dict(enumerate(prepared["names"])), counts)
 
 

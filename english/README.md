@@ -7,9 +7,9 @@ and keeps the original notebook and data paths.
 
 | Module | Learning path | Dataset and output language |
 |---|---|---|
-| [Image classification](01-image-classification/README.md) | LeNet MNIST → LeNet CIFAR-10 → ResNet18 → custom image folders | Digit images / object images; English class names |
-| [Object detection](02-object-detection/README.md) | CNN foundations → bounding boxes → YOLO26 | Rock, paper, scissors detection; English labels |
-| [Sentiment analysis](03-sentiment-analysis/README.md) | NLP overview → word embeddings → bidirectional LSTM | English IMDb reviews; negative / positive |
+| [Image classification](01-cv-image-classification/README.md) | LeNet MNIST → LeNet CIFAR-10 → ResNet18 → custom image folders | Digit images / object images; English class names |
+| [Object detection](02-cv-object-detection/README.md) | CNN foundations → bounding boxes → YOLO26 | Rock, paper, scissors detection; English labels |
+| [Sentiment analysis](03-nlp-sentiment-analysis/README.md) | NLP overview → word embeddings → bidirectional LSTM | English IMDb reviews; negative / positive |
 
 There are 12 counterpart notebooks plus one optional pretrained-English-sentiment notebook.
 They are adapted teaching editions rather than sentence-by-sentence translations.
@@ -19,7 +19,7 @@ The compact MNIST counterpart is retained in `archive/` for comparison.
 
 1. From the repository root, run `.\start-notebooks.ps1` for English image classification,
    or follow [environment setup](docs/environment-setup.md) for other modules.
-2. Begin with [LeNet MNIST](01-image-classification/notebooks/01-lenet-mnist.ipynb).
+2. Begin with [LeNet MNIST](01-cv-image-classification/notebooks/01-lenet-mnist.ipynb).
 3. Run the notebook from top to bottom. Paths are located automatically from this course root.
 4. Read the [dataset preparation guide](docs/datasets.md) before downloading or distributing data.
 5. Read [validation status](reports/README.md) before treating an experiment as classroom-ready.
@@ -43,4 +43,4 @@ and mAP50-95 0.7467. Previous mirror-trained outputs are archived.
 See [execution reports](reports/README.md) for the scope and current Chinese run.
 CUDA execution has not been validated; on Apple silicon the lessons select MPS. Dataset
 conversion and Xiaotudui Labs inspection
-are a [separate topic](02-object-detection/dataset-formats/README.md).
+are a [separate topic](02-cv-object-detection/dataset-formats/README.md).

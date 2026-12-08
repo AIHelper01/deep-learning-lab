@@ -3,7 +3,7 @@
 
 课程方向已翻转为「中文课件为母本，`english/` 为派生镜像」（见 AGENTS.md）。
 本脚本据此反向工作：读取仓库根的中文母本，按 `scripts/course_en.py` 的译文表
-生成 `english/` 镜像；`00-machine-learning` 仍走 `scripts/build_english_course.py`。
+生成 `english/` 镜像；`00-ml-classification` 仍走 `scripts/build_english_course.py`。
 
 设计要点（与 `scripts/build_english_course.py` 对称）：
 - Markdown 以“中文原文首行精确匹配”为键，代码以“去掉缩进后的中文原行精确匹配”为键；
@@ -37,24 +37,24 @@ GENERATED_TAGS = {"course-runtime-info", "course-expected-output"}
 
 # 中文母本路径（仓库根）。01/03 两模块的 11 本课件全部以中文为母本。
 MASTERS = [
-    "01-image-classification/notebooks/01-lenet-mnist.ipynb",
-    "01-image-classification/notebooks/02-lenet-cifar10.ipynb",
-    "01-image-classification/notebooks/03-resnet-cifar10.ipynb",
-    "01-image-classification/notebooks/extensions/04-lenet-custom-data.ipynb",
-    "03-sentiment-analysis/pytorch/notebooks/01-nlp-overview.ipynb",
-    "03-sentiment-analysis/pytorch/notebooks/02-word-embeddings.ipynb",
-    "03-sentiment-analysis/pytorch/notebooks/03-lstm-sentiment.ipynb",
-    "03-sentiment-analysis/pytorch/notebooks/04-pretrained-chinese-sentiment.ipynb",
-    "03-sentiment-analysis/paddle/notebooks/01-nlp-overview.ipynb",
-    "03-sentiment-analysis/paddle/notebooks/02-word-embeddings.ipynb",
-    "03-sentiment-analysis/paddle/notebooks/03-lstm-sentiment.ipynb",
+    "01-cv-image-classification/notebooks/01-lenet-mnist.ipynb",
+    "01-cv-image-classification/notebooks/02-lenet-cifar10.ipynb",
+    "01-cv-image-classification/notebooks/03-resnet-cifar10.ipynb",
+    "01-cv-image-classification/notebooks/04-lenet-custom-data.ipynb",
+    "03-nlp-sentiment-analysis/notebooks/pytorch/01-nlp-overview.ipynb",
+    "03-nlp-sentiment-analysis/notebooks/pytorch/02-word-embeddings.ipynb",
+    "03-nlp-sentiment-analysis/notebooks/pytorch/03-lstm-sentiment.ipynb",
+    "03-nlp-sentiment-analysis/notebooks/pytorch/04-pretrained-chinese-sentiment.ipynb",
+    "03-nlp-sentiment-analysis/notebooks/paddle/01-nlp-overview.ipynb",
+    "03-nlp-sentiment-analysis/notebooks/paddle/02-word-embeddings.ipynb",
+    "03-nlp-sentiment-analysis/notebooks/paddle/03-lstm-sentiment.ipynb",
 ]
 
 # 中文课的可选预训练课使用中文检查点，文件名如实描述；英文侧保留历史文件名，
 # 配对关系同时记录在 scripts/check_parity.py 的别名表里。
 EN_NAME_OVERRIDES = {
-    "03-sentiment-analysis/pytorch/notebooks/04-pretrained-chinese-sentiment.ipynb":
-        "03-sentiment-analysis/pytorch/notebooks/04-pretrained-english-sentiment.ipynb",
+    "03-nlp-sentiment-analysis/notebooks/pytorch/04-pretrained-chinese-sentiment.ipynb":
+        "03-nlp-sentiment-analysis/notebooks/pytorch/04-pretrained-english-sentiment.ipynb",
 }
 
 

@@ -6,11 +6,10 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 # English course lives in this directory, the mirrored Chinese course one level up.
 COURSE_ROOTS = [ROOT, ROOT.parent]
-MODULE_DIRS = ['00-machine-learning/notebooks',
-               '01-image-classification/notebooks',
-               '02-object-detection/notebooks',
-               '03-sentiment-analysis/pytorch/notebooks',
-               '03-sentiment-analysis/paddle/notebooks']
+MODULE_DIRS = ['00-ml-classification/notebooks',
+               '01-cv-image-classification/notebooks',
+               '02-cv-object-detection/notebooks',
+               '03-nlp-sentiment-analysis/notebooks']
 paths = []
 for course_root in COURSE_ROOTS:
     for folder in MODULE_DIRS:
@@ -19,10 +18,6 @@ for course_root in COURSE_ROOTS:
                      # The original Chinese PaddleYOLO/YOLO11 lesson is read-only history that
                      # needs the external PaddleYOLO project, so it is never executed.
                      and p.stem != '01-yolo11-rock-paper-scissors')
-    archived = course_root / '01-image-classification/archive'
-    if archived.is_dir():
-        paths.extend(p for p in archived.rglob('*.ipynb')
-                     if 'legacy-notebooks' not in p.parts and '.ipynb_checkpoints' not in p.parts)
 paths = sorted(set(paths))
 rows, problems = [], []
 for path in paths:

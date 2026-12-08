@@ -4,11 +4,11 @@
 
 ## 主线
 
-1. [MNIST](../01-image-classification/notebooks/01-lenet-mnist.ipynb)：数据观察、网络维度、训练评估、保存与重新加载预测。
-2. [CIFAR-10](../01-image-classification/notebooks/02-lenet-cifar10.ipynb)：彩色图像与更复杂任务。
-3. [ResNet](../01-image-classification/notebooks/03-resnet-cifar10.ipynb)：预训练网络和分类头适配。
+1. [MNIST](../01-cv-image-classification/notebooks/01-lenet-mnist.ipynb)：数据观察、网络维度、训练评估、保存与重新加载预测。
+2. [CIFAR-10](../01-cv-image-classification/notebooks/02-lenet-cifar10.ipynb)：彩色图像与更复杂任务。
+3. [ResNet](../01-cv-image-classification/notebooks/03-resnet-cifar10.ipynb)：预训练网络和分类头适配。
 
-完成后，按兴趣进入[目标检测](../02-object-detection/README.md)或[情感分析](../03-sentiment-analysis/README.md)，两者不互为前置。
+完成后，按兴趣进入[目标检测](../02-cv-object-detection/README.md)或[情感分析](../03-nlp-sentiment-analysis/README.md)，两者不互为前置。
 
 ## 扩展与对照
 
@@ -22,4 +22,4 @@ LEDNUM 实验属于扩展，需要外部数据。MNIST Copy1 属于历史对照�
 
 ## 平行数据专题
 
-[YOLO / VOC / COCO 转换与小土堆 Labs 查看](../02-object-detection/dataset-formats/README.md)独立于模型训练主线，可单独学习。
+[YOLO / VOC / COCO 转换与小土堆 Labs 查看](../02-cv-object-detection/dataset-formats/README.md)独立于模型训练主线，可单独学习。

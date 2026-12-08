@@ -25,7 +25,7 @@ from detection_data import (VEHICLE_CLASSES, VEHICLE_DIRECTORY, VEHICLE_PROJECT,
                             VEHICLE_SOURCE, VEHICLE_VERSION, VEHICLE_WORKSPACE,
                             prepare_vehicle_counting)
 
-DESTINATION = COURSE / '02-object-detection' / 'data' / VEHICLE_DIRECTORY
+DESTINATION = COURSE / '02-cv-object-detection' / 'data' / VEHICLE_DIRECTORY
 DEFAULT_STAGING = Path('/workspace/DataSet/yolo')
 ARCHIVE_GLOB = 'vehicle counting.v*.yolo26.zip'
 

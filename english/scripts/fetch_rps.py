@@ -13,7 +13,7 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / 'common'))
 from detection_data import (RPS_WORKSPACE, RPS_PROJECT, RPS_DIRECTORY,
                             RPS_SOURCE, RPS_VERSION, prepare_rps)
-DESTINATION = ROOT / '02-object-detection/data' / RPS_DIRECTORY
+DESTINATION = ROOT / '02-cv-object-detection/data' / RPS_DIRECTORY
 
 
 def prepare_export(source, destination=DESTINATION, class_names=None, archive_sha256=None):

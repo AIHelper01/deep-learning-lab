@@ -164,8 +164,8 @@ VEHICLE_RULES = [
 ]
 
 TARGETS = [
-    ("02-object-detection/notebooks/01-yolo26-rock-paper-scissors.ipynb", RPS_RULES),
-    ("02-object-detection/notebooks/02-yolo26-vehicle-counting.ipynb", VEHICLE_RULES),
+    ("02-cv-object-detection/notebooks/01-yolo26-rock-paper-scissors.ipynb", RPS_RULES),
+    ("02-cv-object-detection/notebooks/02-yolo26-vehicle-counting.ipynb", VEHICLE_RULES),
 ]
 
 

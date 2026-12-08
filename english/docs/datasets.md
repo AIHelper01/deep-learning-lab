@@ -16,7 +16,7 @@ The mirror revision and SHA-256 values are fixed in common/vision_data.py, and b
 counts and class IDs are checked. The mirror preserves the official 50,000/10,000 split.
 The custom-folder lesson exports
 MNIST images to English-named folders and writes CSV indexes; it does not require LEDNUM.
-The course keeps data in `01-image-classification/data/` and outputs separately.
+The course keeps data in `01-cv-image-classification/data/` and outputs separately.
 MNIST is 28 x 28 grayscale with 60,000/10,000 source training/test images; CIFAR-10
 is 32 x 32 RGB with 50,000/10,000. These are source sizes, not classroom subset sizes.
 The English CIFAR directory is lowercase `cifar10/`; MNIST uses `MNIST/`.
@@ -31,7 +31,7 @@ Maas et al. (2011), *Learning Word Vectors for Sentiment Analysis*.
 
 The source contains 25,000 labeled training and 25,000 labeled test reviews.
 Both frameworks read the same prepared IMDb JSONL files under
-`03-sentiment-analysis/data/imdb/`, with `0=negative` and `1=positive` labels. The preparation helper:
+`03-nlp-sentiment-analysis/data/imdb/`, with `0=negative` and `1=positive` labels. The preparation helper:
 
 1. Downloads the official archive, retaining its source URL and SHA-256.
 2. Reads only labeled review files and removes HTML tags.
@@ -66,7 +66,7 @@ uv run python .\english\scripts\fetch_rps.py --archive C:/Users/will/Downloads/R
 
 The importer extracts safely into a temporary directory, checks official v1 metadata,
 assigns verified names without changing IDs, validates all annotations and exact split
-duplicates, and writes a fresh isolated `02-object-detection/data/rock-paper-scissors-ishcs-v1/`
+duplicates, and writes a fresh isolated `02-cv-object-detection/data/rock-paper-scissors-ishcs-v1/`
 under `english/`. It refuses overwriting existing data. Keep the export's original
 READMEs and CC BY 4.0 attribution. The supplied archive SHA-256 is
 `2cf65dffbaa92483bbf99e7903f7c23c934ccf57d1cb097a66b7d38eadac0e59`.
@@ -88,15 +88,15 @@ it does not silently accept the previous mirror or flattened VOC package. Near-d
 or video leakage in the upstream split is still a limitation; exact duplicate checks do
 not detect it. No boxes or splits were modified in the official v1 export.
 
-The historical mirror-trained notebook is in `02-object-detection/archive/` and its
+The historical mirror-trained notebook is in `02-cv-object-detection/archive/` and its
 execution report is `reports/detection-legacy-executed.json`. `scripts/fetch_rps_legacy.py`
 is an explicitly historical helper. Their mAP values are not results on the current data.
 
-Conversion is a separate [YOLO / VOC / COCO topic](../02-object-detection/dataset-formats/README.md),
+Conversion is a separate [YOLO / VOC / COCO topic](../02-cv-object-detection/dataset-formats/README.md),
 with runnable conversions and Xiaotudui Labs viewer steps. Training consumes YOLO directly.
 
 `COURSE_SMOKE=1` deliberately switches to [COCO8](https://docs.ultralytics.com/datasets/detect/coco8/)
-in `02-object-detection/data/coco8/`: eight images, four training and four validation.
+in `02-cv-object-detection/data/coco8/`: eight images, four training and four validation.
 This is a software check, not hand-gesture evaluation.
 
 ## Vehicle Counting (Traffic Flow)
@@ -112,7 +112,7 @@ pins `lapx` so ByteTrack has the `lap` module.
 
 Roboflow exports belong to an account: use the browser download, or call the export REST
 endpoint with a personal API key. Both commands are in
-`02-object-detection/data/README.md`; keep the key outside the repository. Datasets live
+`02-cv-object-detection/data/README.md`; keep the key outside the repository. Datasets live
 outside the repository in a DataSet staging folder (classroom mirror
 `/workspace/DataSet/yolo/`); the importer copies the ZIP, verifies it, and records
 provenance. From the repository root:
@@ -133,7 +133,7 @@ or point at any archive with `--archive /path/to/vehicle counting.v4i.yolo26.zip
 already unpacked export with `--export-dir`. The importer verifies embedded workspace/project
 version metadata (`vehicle-counting-rtvul` / `vehicle-counting-tksu5` / 4), the exact class
 set, split independence, cross-split duplicates, and box geometry, then writes
-`02-object-detection/data/vehicle-counting-tksu5-v4/` with `provenance.json`; the classroom
+`02-cv-object-detection/data/vehicle-counting-tksu5-v4/` with `provenance.json`; the classroom
 archive SHA-256 is `3945432ed7ce76c9af3b83db7f0ee68ad898b0996bd7577f88a3b6ee6f0cea20`.
 Existing destinations are refused. Three label lines in the source package were segmentation
 polygons; the importer rewrites each to its enclosing detection box and records the count.

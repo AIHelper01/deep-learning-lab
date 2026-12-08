@@ -57,16 +57,16 @@ MD_EN = {
 }
 
 MD_EN_BY_FILE = {
-    "03-sentiment-analysis/pytorch/notebooks/02-word-embeddings.ipynb": {
+    "03-nlp-sentiment-analysis/notebooks/pytorch/02-word-embeddings.ipynb": {
         "## 练习": "## Exercises\n\nCompare CBOW (`sg=0`) and Skip-gram (`sg=1`). Increase training data before interpreting\nneighbors. Test an unknown word and explain why it has no trained vector. Compare\nsentence averaging with an order-sensitive LSTM in the next lesson.",
     },
-    "03-sentiment-analysis/pytorch/notebooks/03-lstm-sentiment.ipynb": {
+    "03-nlp-sentiment-analysis/notebooks/pytorch/03-lstm-sentiment.ipynb": {
         "## 练习": "## Exercises\n\nCompare a unidirectional and bidirectional model. Change the maximum length and\nmeasure truncation frequency. Inspect negation and mixed reviews. Keep all tuning\non the validation set. To reproduce predictions later, restore the vocabulary,\nmaximum length, architecture, class mapping, and weights together.\n\nFor an already fine-tuned English transformer, use the optional pretrained-model\nlesson in the PyTorch route. Its SST-2 training task differs from this IMDb experiment;\nits published scores are not this course's results.",
     },
-    "03-sentiment-analysis/paddle/notebooks/02-word-embeddings.ipynb": {
+    "03-nlp-sentiment-analysis/notebooks/paddle/02-word-embeddings.ipynb": {
         "## 练习": "## Exercises\n\nCompare CBOW (`sg=0`) and Skip-gram (`sg=1`). Increase training data before interpreting\nneighbors. Test an unknown word and explain why it has no trained vector. Compare\nsentence averaging with an order-sensitive LSTM in the next lesson.",
     },
-    "03-sentiment-analysis/paddle/notebooks/03-lstm-sentiment.ipynb": {
+    "03-nlp-sentiment-analysis/notebooks/paddle/03-lstm-sentiment.ipynb": {
         "## 练习": "## Exercises\n\nCompare a unidirectional and bidirectional model. Change the maximum length and\nmeasure truncation frequency. Inspect negation and mixed reviews. Keep all tuning\non the validation set. To reproduce predictions later, restore the vocabulary,\nmaximum length, architecture, class mapping, and weights together.\n\nFor an already fine-tuned English transformer, use the optional pretrained-model\nlesson in the PyTorch route. Its SST-2 training task differs from this IMDb experiment;\nits published scores are not this course's results.",
     },
 }
@@ -126,31 +126,31 @@ LINE_EN = {
 }
 
 LINE_EN_BY_FILE = {
-    "01-image-classification/notebooks/01-lenet-mnist.ipynb": {
+    "01-cv-image-classification/notebooks/01-lenet-mnist.ipynb": {
         "print(f\"第 {epoch + 1}/{EPOCHS} 轮 | 训练损失 {train_loss:.4f} | \"": "print(f\"Epoch {epoch + 1}/{EPOCHS} | train loss {train_loss:.4f} | \"",
     },
-    "01-image-classification/notebooks/02-lenet-cifar10.ipynb": {
+    "01-cv-image-classification/notebooks/02-lenet-cifar10.ipynb": {
         "print(f\"第 {epoch + 1}/{EPOCHS} 轮 | 训练损失 {train_loss:.4f} | \"": "print(f\"Epoch {epoch + 1}/{EPOCHS} | train loss {train_loss:.4f} | \"",
     },
-    "01-image-classification/notebooks/03-resnet-cifar10.ipynb": {
+    "01-cv-image-classification/notebooks/03-resnet-cifar10.ipynb": {
         "print(f\"第 {epoch + 1}/{EPOCHS} 轮 | 训练损失 {train_loss:.4f} | \"": "print(f\"Epoch {epoch + 1}/{EPOCHS} | train loss {train_loss:.4f} | \"",
     },
-    "01-image-classification/notebooks/extensions/04-lenet-custom-data.ipynb": {
+    "01-cv-image-classification/notebooks/04-lenet-custom-data.ipynb": {
         "print(f\"第 {epoch + 1}/{EPOCHS} 轮 | 训练损失 {train_loss:.4f} | \"": "print(f\"Epoch {epoch + 1}/{EPOCHS} | train loss {train_loss:.4f} | \"",
     },
-    "03-sentiment-analysis/pytorch/notebooks/03-lstm-sentiment.ipynb": {
+    "03-nlp-sentiment-analysis/notebooks/pytorch/03-lstm-sentiment.ipynb": {
         "print(f\"第 {epoch + 1}/{EPOCHS} 轮 | 训练损失 {train_loss:.4f} | \"": "print(f\"Epoch {epoch + 1}/{EPOCHS} | training loss {train_loss:.4f} | \"",
     },
-    "03-sentiment-analysis/paddle/notebooks/03-lstm-sentiment.ipynb": {
+    "03-nlp-sentiment-analysis/notebooks/paddle/03-lstm-sentiment.ipynb": {
         "print(f\"第 {epoch + 1}/{EPOCHS} 轮 | 训练损失 {train_loss:.4f} | \"": "print(f\"Epoch {epoch + 1}/{EPOCHS} | training loss {train_loss:.4f} | \"",
     },
 }
 
 BLOCKS_EN_BY_FILE = {
-    "01-image-classification/notebooks/extensions/04-lenet-custom-data.ipynb": {
+    "01-cv-image-classification/notebooks/04-lenet-custom-data.ipynb": {
         "DIGIT_CN = {\"zero\": \"零\", \"one\": \"一\", \"two\": \"二\", \"three\": \"三\", \"four\": \"四\",\n            \"five\": \"五\", \"six\": \"六\", \"seven\": \"七\", \"eight\": \"八\", \"nine\": \"九\"}\n# 文件夹名保持英文，ImageFolder 按字母序编号；下面的中文类别名按同一顺序对齐。\nCLASS_NAMES = [\"zero\", \"one\", \"two\", \"three\", \"four\", \"five\", \"six\", \"seven\", \"eight\", \"nine\"]\nCHANNELS, IMAGE_SIZE = 1, 28\nsource_train = datasets.MNIST(DATA, train=True, download=True)\nsource_test = datasets.MNIST(DATA, train=False, download=True)\nfolder = DATA / (\"custom-digits-balanced-smoke\" if SMOKE else \"custom-digits-balanced\")\nimport csv\n# Stable source indices keep exported train and validation images disjoint.\nfor split, source, start_index, end_index, per_class in [\n    (\"train\", source_train, 0, 50000, 6 if SMOKE else 200),\n    (\"validation\", source_train, 50000, 60000, 3 if SMOKE else 50),\n    (\"test\", source_test, 0, 10000, 3 if SMOKE else 50)]:\n    for name in CLASS_NAMES:\n        (folder / split / name).mkdir(parents=True, exist_ok=True)\n    rows = []\n    # Select every class explicitly, including in a tiny smoke run.\n    selected = []\n    for category in range(len(CLASS_NAMES)):\n        candidates = [i for i in range(start_index, end_index)\n                      if int(source.targets[i]) == category]\n        selected.extend(candidates[:per_class])\n    for index in selected:\n        image, label = source[index]\n        target = folder / split / CLASS_NAMES[label] / f\"digit_{index:05d}.png\"\n        if not target.exists():\n            image.save(target)\n        rows.append([target.relative_to(folder).as_posix(), CLASS_NAMES[label]])\n    with (folder / f\"{split}.csv\").open(\"w\", newline=\"\", encoding=\"utf-8\") as handle:\n        writer = csv.writer(handle)\n        writer.writerow([\"image_path\", \"label\"])\n        writer.writerows(rows)\n\ntransform = transforms.Compose([transforms.Grayscale(), transforms.ToTensor(),\n                                transforms.Normalize((0.1307,), (0.3081,))])\ntrain_set = datasets.ImageFolder(folder / \"train\", transform=transform)\nval_set = datasets.ImageFolder(folder / \"validation\", transform=transform)\ntest_set = datasets.ImageFolder(folder / \"test\", transform=transform)\n# ImageFolder 按文件夹名的字母顺序编号，不要假设按数字顺序排列。\nFOLDER_CLASSES = train_set.classes\nassert train_set.class_to_idx == val_set.class_to_idx == test_set.class_to_idx\nCLASS_NAMES = [DIGIT_CN[name] for name in FOLDER_CLASSES]\nprint(\"文件夹与类别编号映射：\", {DIGIT_CN[name]: index for name, index in train_set.class_to_idx.items()})": "CLASS_NAMES = [\"zero\", \"one\", \"two\", \"three\", \"four\", \"five\", \"six\", \"seven\", \"eight\", \"nine\"]\nCHANNELS, IMAGE_SIZE = 1, 28\nsource_train = datasets.MNIST(DATA, train=True, download=True)\nsource_test = datasets.MNIST(DATA, train=False, download=True)\nfolder = DATA / (\"custom-digits-balanced-smoke\" if SMOKE else \"custom-digits-balanced\")\nimport csv\n# Stable source indices keep exported train and validation images disjoint.\nfor split, source, start_index, end_index, per_class in [\n    (\"train\", source_train, 0, 50000, 6 if SMOKE else 200),\n    (\"validation\", source_train, 50000, 60000, 3 if SMOKE else 50),\n    (\"test\", source_test, 0, 10000, 3 if SMOKE else 50)]:\n    for name in CLASS_NAMES:\n        (folder / split / name).mkdir(parents=True, exist_ok=True)\n    rows = []\n    # Select every class explicitly, including in a tiny smoke run.\n    selected = []\n    for category in range(len(CLASS_NAMES)):\n        candidates = [i for i in range(start_index, end_index)\n                      if int(source.targets[i]) == category]\n        selected.extend(candidates[:per_class])\n    for index in selected:\n        image, label = source[index]\n        target = folder / split / CLASS_NAMES[label] / f\"digit_{index:05d}.png\"\n        if not target.exists():\n            image.save(target)\n        rows.append([target.relative_to(folder).as_posix(), CLASS_NAMES[label]])\n    with (folder / f\"{split}.csv\").open(\"w\", newline=\"\", encoding=\"utf-8\") as handle:\n        writer = csv.writer(handle)\n        writer.writerow([\"image_path\", \"label\"])\n        writer.writerows(rows)\n\ntransform = transforms.Compose([transforms.Grayscale(), transforms.ToTensor(),\n                                transforms.Normalize((0.1307,), (0.3081,))])\ntrain_set = datasets.ImageFolder(folder / \"train\", transform=transform)\nval_set = datasets.ImageFolder(folder / \"validation\", transform=transform)\ntest_set = datasets.ImageFolder(folder / \"test\", transform=transform)\n# ImageFolder sorts folder names alphabetically; do not assume numeric order.\nCLASS_NAMES = train_set.classes\nassert train_set.class_to_idx == val_set.class_to_idx == test_set.class_to_idx\nprint(\"Folder label mapping:\", train_set.class_to_idx)",
     },
-    "03-sentiment-analysis/pytorch/notebooks/04-pretrained-chinese-sentiment.ipynb": {
+    "03-nlp-sentiment-analysis/notebooks/pytorch/04-pretrained-chinese-sentiment.ipynb": {
         "from transformers import pipeline\nimport torch\nmodel_id = \"uer/roberta-base-finetuned-jd-binary-chinese\"\nDEVICE = (\"cuda\" if torch.cuda.is_available()\n          else \"mps\" if torch.backends.mps.is_available()\n          else \"cpu\")\nclassifier = pipeline(\"sentiment-analysis\", model=model_id, device=DEVICE)\nLABEL_CN = {\"negative\": \"负面\", \"positive\": \"正面\", \"0\": \"负面\", \"1\": \"正面\",\n            \"LABEL_0\": \"负面\", \"LABEL_1\": \"正面\",\n            \"positive (stars 4 and 5)\": \"正面\", \"negative (stars 1, 2 and 3)\": \"负面\"}\nreviews = [\"房间干净，位置方便，前台服务也很热情。\",\n           \"隔音很差，房间又小，下次不会再来住了。\"]\nfor text, result in zip(reviews, classifier(reviews, truncation=True, max_length=512)):\n    label = LABEL_CN.get(result[\"label\"].lower(), result[\"label\"])\n    print(f\"{label}（{result['score']:.3f}）：{text}\")": "from transformers import pipeline\nimport torch\nmodel_id = \"distilbert/distilbert-base-uncased-finetuned-sst-2-english\"\nDEVICE = (\"cuda\" if torch.cuda.is_available()\n          else \"mps\" if torch.backends.mps.is_available()\n          else \"cpu\")\nclassifier = pipeline(\"sentiment-analysis\", model=model_id, device=DEVICE)\nreviews = [\"The movie was engaging and beautifully acted.\",\n           \"The story was dull and the ending made no sense.\"]\nfor text, result in zip(reviews, classifier(reviews, truncation=True, max_length=512)):\n    print(f\"{result['label'].lower()} ({result['score']:.3f}): {text}\")",
     },
 }

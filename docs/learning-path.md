@@ -2,10 +2,10 @@
 
 English mirror · [中文（母本）](learning-path.zh-CN.md)
 
-1. [LeNet on MNIST](../english/01-image-classification/notebooks/01-lenet-mnist.ipynb): inspect data, understand tensor shapes, train, evaluate, save and reload a model.
-2. [LeNet on CIFAR-10](../english/01-image-classification/notebooks/02-lenet-cifar10.ipynb): move to color images.
-3. [ResNet18 on CIFAR-10](../english/01-image-classification/notebooks/03-resnet-cifar10.ipynb): transfer learning and validation checkpoint selection.
-4. Choose [object detection](../english/02-object-detection/README.md) or [sentiment analysis](../english/03-sentiment-analysis/README.md). Neither branch requires the other.
+1. [LeNet on MNIST](../english/01-cv-image-classification/notebooks/01-lenet-mnist.ipynb): inspect data, understand tensor shapes, train, evaluate, save and reload a model.
+2. [LeNet on CIFAR-10](../english/01-cv-image-classification/notebooks/02-lenet-cifar10.ipynb): move to color images.
+3. [ResNet18 on CIFAR-10](../english/01-cv-image-classification/notebooks/03-resnet-cifar10.ipynb): transfer learning and validation checkpoint selection.
+4. Choose [object detection](../english/02-cv-object-detection/README.md) or [sentiment analysis](../english/03-nlp-sentiment-analysis/README.md). Neither branch requires the other.
 
 Custom image folders, the compact MNIST archive, and pretrained DistilBERT are optional. For NLP, finish one framework route before comparing PyTorch with Paddle.
 
@@ -15,4 +15,4 @@ For Chinese explanations and Chinese sentiment data, use the [Chinese course](..
 
 ## Parallel data topic
 
-Study [YOLO / VOC / COCO conversion and Xiaotudui Labs inspection](../english/02-object-detection/dataset-formats/README.md) independently of the model-training route.
+Study [YOLO / VOC / COCO conversion and Xiaotudui Labs inspection](../english/02-cv-object-detection/dataset-formats/README.md) independently of the model-training route.

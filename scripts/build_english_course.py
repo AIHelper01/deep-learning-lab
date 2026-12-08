@@ -34,7 +34,7 @@ CJK = re.compile(r"[\u3400-\u9fff\uf900-\ufaff]")
 GENERATED_TAGS = {"course-runtime-info", "course-expected-output"}
 # 中文母本 -> 该课的英文译文表。新增中文母本课时在这里登记一张新表。
 TABLES = {
-    "00-machine-learning/notebooks/01_Titanic-Case.ipynb": {
+    "00-ml-classification/notebooks/01_Titanic-Case.ipynb": {
         "md": TITANIC_MD_EN,
         "line": TITANIC_LINE_EN,
     },

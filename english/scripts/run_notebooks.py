@@ -37,11 +37,11 @@ def main():
         child(Path(args.child).resolve())
         return
     groups = {
-        'vision': sorted((ROOT/'01-image-classification').rglob('*.ipynb')),
-        'torch-nlp': sorted((ROOT/'03-sentiment-analysis/pytorch/notebooks').glob('0[1-3]*.ipynb')),
-        'paddle-nlp': sorted((ROOT/'03-sentiment-analysis/paddle/notebooks').glob('*.ipynb')),
-        'detection': sorted((ROOT/'02-object-detection/notebooks').glob('*.ipynb')),
-        'pretrained': sorted((ROOT/'03-sentiment-analysis/pytorch/notebooks').glob('04*.ipynb')),
+        'vision': sorted((ROOT/'01-cv-image-classification').rglob('*.ipynb')),
+        'torch-nlp': sorted((ROOT/'03-nlp-sentiment-analysis/notebooks/pytorch').glob('0[1-3]*.ipynb')),
+        'paddle-nlp': sorted((ROOT/'03-nlp-sentiment-analysis/notebooks/paddle').glob('*.ipynb')),
+        'detection': sorted((ROOT/'02-cv-object-detection/notebooks').glob('*.ipynb')),
+        'pretrained': sorted((ROOT/'03-nlp-sentiment-analysis/notebooks/pytorch').glob('04*.ipynb')),
     }
     if not args.group:
         parser.error('--group is required')

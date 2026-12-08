@@ -24,8 +24,8 @@
       "epoch_seconds_last": 1143.0,
       "test_map50": 0.9409942451806544,
       "test_map50_95": 0.7467232233704099,
-      "checkpoint": "english/02-object-detection/outputs/runs/rps-ishcs-v1-yolo26n-2/weights/best.pt",
-      "notebook": "english/02-object-detection/notebooks/01-yolo26-rock-paper-scissors.ipynb",
+      "checkpoint": "english/02-cv-object-detection/outputs/runs/rps-ishcs-v1-yolo26n-2/weights/best.pt",
+      "notebook": "english/02-cv-object-detection/notebooks/01-yolo26-rock-paper-scissors.ipynb",
       "saved_figures": 4
     },
     "zh-CN": {
@@ -37,8 +37,8 @@
       "seconds_end_to_end": 1163.89,
       "test_map50": 0.9409942451806544,
       "test_map50_95": 0.7467232233704099,
-      "checkpoint": "02-object-detection/outputs/runs/rps-ishcs-v1-yolo26n-3/weights/best.pt",
-      "notebook": "02-object-detection/notebooks/01-yolo26-rock-paper-scissors.ipynb",
+      "checkpoint": "02-cv-object-detection/outputs/runs/rps-ishcs-v1-yolo26n-3/weights/best.pt",
+      "notebook": "02-cv-object-detection/notebooks/01-yolo26-rock-paper-scissors.ipynb",
       "saved_figures": 4
     }
   },

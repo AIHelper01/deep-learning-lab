@@ -9,9 +9,9 @@ from PIL import Image
 from dataset_formats import load_dataset, save_dataset, check_box
 
 # Course layout: this script lives in english/scripts, the topic it validates lives in
-# english/02-object-detection/dataset-formats, and generated reports land in english/reports.
+# english/02-cv-object-detection/dataset-formats, and generated reports land in english/reports.
 ENGLISH = Path(__file__).resolve().parents[1]
-TOPIC_DATA = ENGLISH / '02-object-detection' / 'dataset-formats' / 'data'
+TOPIC_DATA = ENGLISH / '02-cv-object-detection' / 'dataset-formats' / 'data'
 REPORTS = ENGLISH / 'reports'
 
 

@@ -5,7 +5,7 @@
   "executable": "/Users/will/env_dl_uv/.venv/bin/python",
   "results": [
     {
-      "notebook": "../03-sentiment-analysis/pytorch/notebooks/01-nlp-overview.ipynb",
+      "notebook": "../03-nlp-sentiment-analysis/notebooks/pytorch/01-nlp-overview.ipynb",
       "status": "passed",
       "run_mode": "Default classroom training parameters",
       "seconds": 1.42,
@@ -14,7 +14,7 @@
       "png_outputs": 0
     },
     {
-      "notebook": "../03-sentiment-analysis/pytorch/notebooks/02-word-embeddings.ipynb",
+      "notebook": "../03-nlp-sentiment-analysis/notebooks/pytorch/02-word-embeddings.ipynb",
       "status": "passed",
       "run_mode": "Default classroom training parameters",
       "seconds": 6.48,
@@ -23,7 +23,7 @@
       "png_outputs": 1
     },
     {
-      "notebook": "../03-sentiment-analysis/pytorch/notebooks/03-lstm-sentiment.ipynb",
+      "notebook": "../03-nlp-sentiment-analysis/notebooks/pytorch/03-lstm-sentiment.ipynb",
       "status": "passed",
       "run_mode": "Default classroom training parameters",
       "seconds": 120.25,
@@ -32,7 +32,7 @@
       "png_outputs": 1
     },
     {
-      "notebook": "../03-sentiment-analysis/pytorch/notebooks/04-pretrained-chinese-sentiment.ipynb",
+      "notebook": "../03-nlp-sentiment-analysis/notebooks/pytorch/04-pretrained-chinese-sentiment.ipynb",
       "status": "passed",
       "run_mode": "Default classroom training parameters",
       "seconds": 8.33,

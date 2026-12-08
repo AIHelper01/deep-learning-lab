@@ -88,8 +88,8 @@ DEVICE = torch.device(
     else "mps" if torch.backends.mps.is_available()
     else "cpu"
 )
-DATA = COURSE / "01-image-classification" / "data"
-OUTPUT = COURSE / "01-image-classification" / "outputs" / EXPERIMENT
+DATA = COURSE / "01-cv-image-classification" / "data"
+OUTPUT = COURSE / "01-cv-image-classification" / "outputs" / EXPERIMENT
 DATA.mkdir(parents=True, exist_ok=True)
 OUTPUT.mkdir(parents=True, exist_ok=True)
 SMOKE = os.environ.get("COURSE_SMOKE", "0") == "1"
@@ -212,7 +212,7 @@ print(f"Prediction: {CLASS_NAMES[prediction]} | confidence: {probabilities[predi
 '''
 
 
-def cv_notebook(path, title, experiment, dataset='mnist', custom=False, compact=False):
+def cv_notebook(path, title, experiment, dataset='mnist', custom=False):
     cells = [md(f'''# {title}
 
     **Learning outcomes:** prepare a reproducible dataset, inspect tensor shapes,
@@ -332,8 +332,7 @@ def cv_notebook(path, title, experiment, dataset='mnist', custom=False, compact=
     and switches dropout/batch normalization to evaluation behavior. Save the checkpoint
     with the highest validation accuracy; never choose it using test accuracy.
     '''), code(CV_LOOP), md('## 4. Evaluate the saved checkpoint'), code(CV_EVAL)]
-    if not compact:
-        cells += [md('## 5. Inspect errors and predict one image'), code(CV_ERRORS)]
+    cells += [md('## 5. Inspect errors and predict one image'), code(CV_ERRORS)]
     cells += [md('''## Exercises and discussion
 
     1. Predict each tensor shape before running the model.
@@ -382,7 +381,7 @@ def cv_notebook(path, title, experiment, dataset='mnist', custom=False, compact=
 
 
 def overview(framework):
-    notebook(f'03-sentiment-analysis/{framework}/notebooks/01-nlp-overview.ipynb', [
+    notebook(f'03-nlp-sentiment-analysis/notebooks/{framework}/01-nlp-overview.ipynb', [
         md('''# Natural Language Processing: an English-language introduction
 
         **Learning outcomes:** distinguish NLP tasks, explain tokenization and ambiguity,
@@ -440,8 +439,8 @@ SEED = 42
 random.seed(SEED)
 np.random.seed(SEED)
 SMOKE = os.environ.get("COURSE_SMOKE", "0") == "1"
-DATA = COURSE / "03-sentiment-analysis" / "data"
-OUTPUT = COURSE / "03-sentiment-analysis" / "outputs" / FRAMEWORK / EXPERIMENT
+DATA = COURSE / "03-nlp-sentiment-analysis" / "data"
+OUTPUT = COURSE / "03-nlp-sentiment-analysis" / "outputs" / FRAMEWORK / EXPERIMENT
 OUTPUT.mkdir(parents=True, exist_ok=True)
 train_rows = load_reviews(DATA, "train", 64 if SMOKE else 4000)
 validation_rows = load_reviews(DATA, "validation", 32 if SMOKE else 1000)
@@ -532,7 +531,7 @@ def embeddings(framework):
     neighbors. Test an unknown word and explain why it has no trained vector. Compare
     sentence averaging with an order-sensitive LSTM in the next lesson.
     ''')]
-    notebook(f'03-sentiment-analysis/{framework}/notebooks/02-word-embeddings.ipynb',cells)
+    notebook(f'03-nlp-sentiment-analysis/notebooks/{framework}/02-word-embeddings.ipynb',cells)
 
 
 TORCH_TEXT = '''
@@ -782,7 +781,7 @@ def sentiment(framework):
     lesson in the PyTorch route. Its SST-2 training task differs from this IMDb experiment;
     its published scores are not this course's results.
     ''')]
-    notebook(f'03-sentiment-analysis/{framework}/notebooks/03-lstm-sentiment.ipynb',cells)
+    notebook(f'03-nlp-sentiment-analysis/notebooks/{framework}/03-lstm-sentiment.ipynb',cells)
 
 
 def main():
@@ -790,16 +789,14 @@ def main():
     if any(any(c.get('execution_count') is not None for c in json.loads(p.read_text(encoding='utf-8'))['cells']) for p in existing):
         raise RuntimeError('Executed notebooks already exist. Edit them in place to preserve saved outputs.')
     write('COURSE_ROOT','English deep-learning training course')
-    cv_notebook('01-image-classification/notebooks/01-lenet-mnist.ipynb',
+    cv_notebook('01-cv-image-classification/notebooks/01-lenet-mnist.ipynb',
                 'LeNet: handwritten digit classification','lenet-mnist')
-    cv_notebook('01-image-classification/notebooks/02-lenet-cifar10.ipynb',
+    cv_notebook('01-cv-image-classification/notebooks/02-lenet-cifar10.ipynb',
                 'LeNet: CIFAR-10 image classification','lenet-cifar10',dataset='cifar10')
-    cv_notebook('01-image-classification/notebooks/03-resnet-cifar10.ipynb',
+    cv_notebook('01-cv-image-classification/notebooks/03-resnet-cifar10.ipynb',
                 'ResNet18: transfer learning on CIFAR-10','resnet-cifar10',dataset='resnet')
-    cv_notebook('01-image-classification/notebooks/extensions/04-lenet-custom-data.ipynb',
+    cv_notebook('01-cv-image-classification/notebooks/04-lenet-custom-data.ipynb',
                 'Custom digit classification with ImageFolder','custom-digits',custom=True)
-    cv_notebook('01-image-classification/archive/01-lenet-mnist-copy1.ipynb',
-                'LeNet MNIST: compact comparison edition','lenet-mnist-compact',compact=True)
     for framework in ('pytorch','paddle'):
         overview(framework)
         embeddings(framework)

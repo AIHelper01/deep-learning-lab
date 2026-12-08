@@ -1,7 +1,7 @@
 """Author the English vehicle-counting notebook from the Chinese master notebook.
 
 The detection lesson is taught in both languages from one code path: the Chinese notebook in
-``02-object-detection/notebooks/`` is the master for this experiment, its code cells already print
+``02-cv-object-detection/notebooks/`` is the master for this experiment, its code cells already print
 English (Ultralytics metric names and class names are English), and the English edition differs only in
 prose plus the outputs directory. Keeping one master prevents the two editions from drifting apart.
 
@@ -12,15 +12,15 @@ Run from the repository root:
 The generated notebook has no outputs; execute it with
 ``python english/scripts/execute_and_save.py --group detection --notebook 02-yolo26-vehicle-counting``
 and then refresh its expected-output cells with
-``python 02-object-detection/scripts/embed_expected_outputs.py``.
+``python 02-cv-object-detection/scripts/embed_expected_outputs.py``.
 """
 from pathlib import Path
 import json
 import re
 
 ROOT = Path(__file__).resolve().parents[1]
-MASTER = ROOT.parent / "02-object-detection/notebooks/02-yolo26-vehicle-counting.ipynb"
-TARGET = ROOT / "02-object-detection/notebooks/02-yolo26-vehicle-counting.ipynb"
+MASTER = ROOT.parent / "02-cv-object-detection/notebooks/02-yolo26-vehicle-counting.ipynb"
+TARGET = ROOT / "02-cv-object-detection/notebooks/02-yolo26-vehicle-counting.ipynb"
 EXPECTED_OUTPUT_CELLS = "course-expected-output"
 
 # English prose, in the order the master notebook's markdown cells appear.
@@ -158,7 +158,7 @@ CHINESE_ONLY_BLOCKS = (
 )
 
 CODE_EDITS = (
-    ('OUTPUT = COURSE.parent / "02-object-detection" / "outputs"',
+    ('OUTPUT = COURSE.parent / "02-cv-object-detection" / "outputs"',
      'OUTPUT = MODULE / "outputs"'),
 )
 
@@ -227,7 +227,7 @@ def main():
             missing.append(label)
     if missing:
         raise SystemExit(f"{len(missing)} edits no longer match the Chinese master: {missing[:6]}. "
-                         "Update this deriver together with 02-object-detection/notebooks/.")
+                         "Update this deriver together with 02-cv-object-detection/notebooks/.")
     notebook = {"cells": cells,
                 "metadata": master["metadata"] | {"kernelspec": {"display_name": "Python 3",
                                                                   "language": "python",

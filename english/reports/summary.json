@@ -30,7 +30,7 @@
     "real_rps_dataset": "prepared by scripts/fetch_rps.py from the CC BY 4.0 mirror: train 1485 images/1973 boxes, valid 50/80, test 50/80; one mirrored box was clamped into the image; mirror cache kept in data/rps-mirror",
     "full_training_and_gpu": "Classification, NLP, and detection all ran with default classroom parameters on CPU. GPU is not tested.",
     "source_notebook_outputs": "All 13 notebooks executed end to end; saved-output-checks.json reports no unexecuted cells, no errors, and completed execution environments.",
-    "cleanup": "Unreferenced CIFAR-10 download fragments remain in 01-image-classification/data/cifar10 (59.9 MB), and superseded folders remain in 02-object-detection/outputs/runs. reports/README.md lists the exact removal commands; the agent sandbox blocks recursive deletion. None of these paths are tracked by Git.",
+    "cleanup": "Unreferenced CIFAR-10 download fragments remain in 01-cv-image-classification/data/cifar10 (59.9 MB), and superseded folders remain in 02-cv-object-detection/outputs/runs. reports/README.md lists the exact removal commands; the agent sandbox blocks recursive deletion. None of these paths are tracked by Git.",
     "run_status": "completed",
     "environment_manager": "uv 0.13.1",
     "python": "3.12.15",

@@ -32,19 +32,19 @@ Notebooks locate the course root through the `CHINESE_COURSE_ROOT` and `english/
 
 The root launcher defaults to `-Language zh-CN -Module vision`, matching the Chinese masters at the repository root. The legacy `english/start-notebooks.ps1` remains available as a thin shim that forwards to the root launcher and keeps the `en` default with image classification.
 
-The [dataset-format topic](../english/02-object-detection/dataset-formats/README.md) reuses the root environment for its conversion scripts; training does not require conversion.
+The [dataset-format topic](../english/02-cv-object-detection/dataset-formats/README.md) reuses the root environment for its conversion scripts; training does not require conversion.
 
 ## One kernel for the whole course
 
 The `.venv` created at the repository root is that single interpreter: after `uv sync` it covers
 image classification, object detection (including the vehicle-counting notebook), the
 dataset-format topic, the PyTorch NLP track, and the classical-ML Titanic lesson
-`00-machine-learning/` (a CPU scikit-learn/XGBoost/LightGBM stack), for both language editions:
+`00-ml-classification/` (a CPU scikit-learn/XGBoost/LightGBM stack), for both language editions:
 
 ```bash
 cd /path/to/deep-learning-lab
 uv sync --locked
-uv run jupyter lab --notebook-dir english/01-image-classification/notebooks
+uv run jupyter lab --notebook-dir english/01-cv-image-classification/notebooks
 ```
 
 `uv run` starts JupyterLab with only this environment's own kernel. To select it from another
@@ -63,9 +63,8 @@ English notebooks resolve `english/COURSE_ROOT` and Chinese notebooks resolve
 
 `paddlenlp` and `visualdl` are deliberately not in the root manifest or installed: they pin `protobuf 3.20.x`
 and target Paddle 2.x, which conflicts with the pinned `paddlepaddle==3.3.1` used by the
-validated runs. The current Chinese Paddle lessons (`03-sentiment-analysis/paddle/notebooks/`)
-only need `paddlepaddle` plus `gensim` and run in this environment; the old `paddlenlp`/ERNIE
-version is archived under `03-sentiment-analysis/paddle/archive/legacy-notebooks/`.
+validated runs. The current Chinese Paddle lessons (`03-nlp-sentiment-analysis/notebooks/paddle/`)
+only need `paddlepaddle` plus `gensim` and run in this environment.
 
 ## Device selection
 
@@ -98,7 +97,7 @@ state the consequence instead - a rerun matches the recorded metrics in aggregat
 
 | Purpose | Command (repository root) |
 |---|---|
-| Execute a notebook and keep real outputs | `uv run python english/scripts/execute_and_save.py --group vision\|pytorch\|paddle\|detection\|ml [--language zh-CN] [--notebook <name>] [--cwd root\|notebook\|module] [--include-legacy]` |
+| Execute a notebook and keep real outputs | `uv run python english/scripts/execute_and_save.py --group vision\|pytorch\|paddle\|detection\|ml [--language zh-CN] [--notebook <name>] [--cwd root\|notebook\|module]` |
 | Quote executed results back into the notebook (`Expected output` + `assets` figures) | `uv run python scripts/embed_expected_outputs.py [--module <module>] [--notebook <name>] [--include-archive] [--include-legacy]` |
 | Derive the English mirror from a Chinese master | `uv run python scripts/build_english_course.py [--check] [--force]` |
 | Derive the vision/NLP English mirrors from the Chinese masters | `uv run python scripts/build_chinese_course.py [--check] [--force]` |
@@ -113,16 +112,8 @@ state the consequence instead - a rerun matches the recorded metrics in aggregat
 state the run configuration.
 
 Course notebooks run with the repository root as the working directory (`--cwd root`, the default).
-The Copy1 comparison notebook in `01-image-classification/archive/` follows the convention written
-at the top of the file itself and is executed with `--cwd notebook`, so `../data` and `../outputs`
-land in `01-image-classification/` while `assets/` stays inside `archive/`. Its `Expected output`
-blocks need `--include-archive` to be refreshed. The pre-rebuild lessons in
-`archive/legacy-notebooks/` stay out of default course runs and output verification; `--include-legacy`
-re-executes them with the same `--cwd notebook` convention and embeds what the run produced, except for
-cells tagged `skip-execution` because they need assets that were never part of the repository.
-The `00-machine-learning` lesson lives in `<module>/notebooks/` but reads `titanic/` and writes
-`models/` and `result/` from the module directory, so it runs with `--cwd module`. The lesson exists
-on both sides and `--group ml` follows `--language`: `--language zh-CN --cwd module` executes the
-Chinese master, omitting `--language` executes the English mirror under `english/`. After
+The Titanic notebook in `00-ml-classification/notebooks/` locates its module from the repository
+root, reads `data/titanic/`, and writes to `outputs/`. Use `--group ml --language zh-CN` or
+`--group ml --language en` to run the chosen edition. After
 `scripts/build_english_course.py --force` clears the mirror's outputs, refresh it in this order:
 build, execute, embed.

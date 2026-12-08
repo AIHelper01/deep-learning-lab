@@ -5,16 +5,7 @@
   "executable": "/Users/will/env_dl_uv/.venv/bin/python",
   "results": [
     {
-      "notebook": "01-image-classification/archive/01-lenet-mnist-copy1.ipynb",
-      "status": "passed",
-      "run_mode": "Default classroom training parameters",
-      "seconds": 5.03,
-      "code_cells": 8,
-      "output_items": 11,
-      "png_outputs": 2
-    },
-    {
-      "notebook": "01-image-classification/notebooks/01-lenet-mnist.ipynb",
+      "notebook": "01-cv-image-classification/notebooks/01-lenet-mnist.ipynb",
       "status": "passed",
       "run_mode": "Default classroom training parameters",
       "seconds": 4.95,
@@ -23,7 +14,7 @@
       "png_outputs": 3
     },
     {
-      "notebook": "01-image-classification/notebooks/02-lenet-cifar10.ipynb",
+      "notebook": "01-cv-image-classification/notebooks/02-lenet-cifar10.ipynb",
       "status": "passed",
       "run_mode": "Default classroom training parameters",
       "seconds": 6.16,
@@ -32,7 +23,7 @@
       "png_outputs": 3
     },
     {
-      "notebook": "01-image-classification/notebooks/03-resnet-cifar10.ipynb",
+      "notebook": "01-cv-image-classification/notebooks/03-resnet-cifar10.ipynb",
       "status": "passed",
       "run_mode": "Default classroom training parameters",
       "seconds": 78.57,
@@ -41,7 +32,7 @@
       "png_outputs": 3
     },
     {
-      "notebook": "01-image-classification/notebooks/extensions/04-lenet-custom-data.ipynb",
+      "notebook": "01-cv-image-classification/notebooks/04-lenet-custom-data.ipynb",
       "status": "passed",
       "run_mode": "Default classroom training parameters",
       "seconds": 5.47,

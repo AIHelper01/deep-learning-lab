@@ -3,7 +3,7 @@
 param(
     [ValidateSet('en', 'zh-CN')]
     [string]$Language = 'zh-CN',
-    [ValidateSet('vision', 'pytorch', 'paddle', 'detection')]
+    [ValidateSet('vision', 'pytorch', 'paddle', 'detection', 'ml')]
     [string]$Module = 'vision',
     [switch]$DryRun
 )
@@ -12,14 +12,18 @@ $ErrorActionPreference = 'Stop'
 # One uv project for the whole course: this repository root. Both language
 # editions share the root .venv, so `uv sync` once and every module runs.
 $modulePaths = @{
-    vision = '01-image-classification'
-    pytorch = '03-sentiment-analysis/pytorch'
-    paddle = '03-sentiment-analysis/paddle'
-    detection = '02-object-detection'
+    ml = '00-ml-classification'
+    vision = '01-cv-image-classification'
+    pytorch = '03-nlp-sentiment-analysis'
+    paddle = '03-nlp-sentiment-analysis'
+    detection = '02-cv-object-detection'
 }
 $sideRoot = if ($Language -eq 'en') { Join-Path $PSScriptRoot 'english' } else { $PSScriptRoot }
 $moduleRoot = Join-Path $sideRoot $modulePaths[$Module]
 $notebookRoot = Join-Path $moduleRoot 'notebooks'
+if ($Module -in @('pytorch', 'paddle')) {
+    $notebookRoot = Join-Path $notebookRoot $Module
+}
 
 if ($DryRun) {
     [pscustomobject]@{

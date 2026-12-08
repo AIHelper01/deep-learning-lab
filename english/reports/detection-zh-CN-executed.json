@@ -6,7 +6,7 @@
   "environment_note": "Both rows ran in the single classroom interpreter ~/env_dl_uv (Python 3.12.12, torch 2.14.1, ultralytics 8.4.177) on Apple silicon MPS, with the classroom default epochs, imgsz 320 and seed 42. CUDA has not been validated. On MPS the Ultralytics determinism switch reaches index_put_with_accumulate_mps, which has no deterministic implementation, so a rerun agrees in aggregate rather than bit for bit.",
   "results": [
     {
-      "notebook": "../02-object-detection/notebooks/01-yolo26-rock-paper-scissors.ipynb",
+      "notebook": "../02-cv-object-detection/notebooks/01-yolo26-rock-paper-scissors.ipynb",
       "status": "passed",
       "run_mode": "Default classroom training parameters",
       "seconds": 1163.89,
@@ -15,7 +15,7 @@
       "png_outputs": 4
     },
     {
-      "notebook": "../02-object-detection/notebooks/02-yolo26-vehicle-counting.ipynb",
+      "notebook": "../02-cv-object-detection/notebooks/02-yolo26-vehicle-counting.ipynb",
       "status": "passed",
       "run_mode": "Default classroom training parameters",
       "seconds": 940.47,

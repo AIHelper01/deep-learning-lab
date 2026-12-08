@@ -4,17 +4,17 @@ version = "0.1.0"
 description = "Bilingual deep-learning teaching notebooks: one uv environment for every module on both language sides"
 requires-python = ">=3.12,<3.13"
 dependencies = [
-  # Core deep-learning stack (01-image-classification, 02-object-detection, 03-sentiment-analysis)
+  # Core deep-learning stack (01-cv-image-classification, 02-cv-object-detection, 03-nlp-sentiment-analysis)
   "torch==2.14.1",
   "torchvision==0.29.1",
   "paddlepaddle==3.3.1",
   "setuptools>=68,<81",
-  # Object detection (02-object-detection, incl. ByteTrack tracking)
+  # Object detection (02-cv-object-detection, incl. ByteTrack tracking)
   "ultralytics==8.4.177",
   "lapx>=0.5.9",
   "pyyaml>=6,<7",
   "opencv-python>=4.10,<5",
-  # NLP (03-sentiment-analysis: gensim word2vec, jieba, HF transformers)
+  # NLP (03-nlp-sentiment-analysis: gensim word2vec, jieba, HF transformers)
   "gensim==4.4.0",
   "transformers>=4.45,<5",
   "jieba>=0.42,<1",
@@ -25,7 +25,7 @@ dependencies = [
   "pillow>=10,<13",
   "matplotlib>=3.8,<4",
   "requests>=2.32,<3",
-  # Classical ML (00-machine-learning: Titanic lesson, ONNX export)
+  # Classical ML (00-ml-classification: Titanic lesson, ONNX export)
   "seaborn>=0.13,<1",
   "scikit-learn>=1.5,<1.8",
   "joblib>=1.3,<2",
