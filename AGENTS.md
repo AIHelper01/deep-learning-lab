@@ -35,7 +35,7 @@ From the repository root:
 .\start-notebooks.ps1 -DryRun                       # No setup or server
 ```
 
-The root launcher still defaults to `en` / `vision`, a leftover from the English-first period; switching the default is a separate decision because `tests/check-launcher.ps1` pins the routing. **The repository root is the course's only uv project**: `pyproject.toml`, `uv.lock`, and `.python-version` live at the root and cover every module on both language sides; module directories must not carry their own `pyproject.toml`, `uv.lock`, `.python-version`, or `requirements.txt` (the launcher test guards this). The launcher runs `uv sync --locked` at the root and then `uv run jupyter lab --notebook-dir <module>/notebooks`; `english/start-notebooks.ps1` is a shim that forwards to it. `uv run` resolves the root project from any subdirectory, so never add `--project`.
+The root launcher defaults to `zh-CN` / `vision`; the English shim defaults to `en` / `vision`. **The repository root is the course's only uv project**: `pyproject.toml`, `uv.lock`, and `.python-version` live at the root and cover every module on both language sides; module directories must not carry their own `pyproject.toml`, `uv.lock`, `.python-version`, or `requirements.txt` (the launcher test guards this). The launcher runs `uv sync --locked` at the root and then `uv run jupyter lab --notebook-dir <module>/notebooks`; `english/start-notebooks.ps1` is a shim that forwards to it. `uv run` resolves the root project from any subdirectory, so never add `--project`.
 
 The Chinese tree locates its root through the `CHINESE_COURSE_ROOT` marker file at the repository root, and its `sys.path` combines the repository `common/` (Chinese helpers) with `english/common/` (shared loaders); model caches are shared with the English course. In the Chinese mirrored BOOT cell, `COURSE` is the repository root, so `DATA`/`OUTPUT` land inside the Chinese module tree.
 
@@ -59,7 +59,7 @@ Describe content/task, source links, download method, paths, splits/labels, tran
 
 The requested RPS source is [melikeavan / rock-paper-scissors-ishcs](https://universe.roboflow.com/melikeavan/rock-paper-scissors-ishcs). The supplied official YOLO26 v1 ZIP was verified by embedded metadata, counts, and SHA-256. Visually verified mapping is 0=paper, 1=rock, 2=scissors. `fetch_rps.py` imports official YOLO exports into `rock-paper-scissors-ishcs-v1` and rejects other sources; the prior mirror helper is `fetch_rps_legacy.py`. Keep old mirror metrics historical and never merge the superseded flattened VOC archive. Preserve annotation IDs.
 
-Data, environments, caches, and trained artifacts stay out of Git. Retain provenance and attribution with local exports. A loader's software license does not establish a dataset license. The documented PaddleNLP ChnSentiCorp test distribution has no gold labels; do not compute accuracy against missing labels. LEDNUM has no verified public download in this repository.
+The two Titanic CSVs per language edition are included. Other datasets, environments, caches, and trained artifacts stay out of Git. Retain provenance and attribution with local exports. A loader's software license does not establish a dataset license. The documented PaddleNLP ChnSentiCorp test distribution has no gold labels; do not compute accuracy against missing labels. LEDNUM has no verified public download in this repository.
 
 ## Verification and handoff
 

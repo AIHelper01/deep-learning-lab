@@ -54,10 +54,11 @@ Jupyter installation, register it once:
 uv run python -m ipykernel install --user --name deep-learning-lab --display-name deep-learning-lab
 ```
 
-The uv project `~/env_dl_uv` outside the repository (kernel name `env_dl_uv`) is retired: it is
-the interpreter that actually produced every saved `Expected output` block and run report now
-committed here, on the same locked versions. Nothing executes there any more, and a new machine
-does not need it.
+Every saved `Expected output` block and `*-executed.json` report committed here was produced by
+this repository's own `.venv` with the default classroom parameters (2026-12-08, all 14 current
+lessons on both language sides). The uv project `~/env_dl_uv` outside the repository (kernel name
+`env_dl_uv`) is retired: it ran the same lessons on the same locked versions on 2026-10-18 and is
+kept only as provenance. Nothing executes there any more, and a new machine does not need it.
 English notebooks resolve `english/COURSE_ROOT` and Chinese notebooks resolve
 `CHINESE_COURSE_ROOT` at the repository root, so opening the course from either directory works.
 

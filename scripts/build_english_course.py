@@ -118,7 +118,7 @@ def build_notebook(key, problems):
 
 def main():
     parser = argparse.ArgumentParser()
-    parser.add_argument("--check", action="store_true", help="只校验译文覆盖，不写文件")
+    parser.add_argument("--check", action="store_true", help="校验译文覆盖及现有英文镜像，不写文件")
     parser.add_argument("--force", action="store_true",
                         help="覆盖已带实跑输出的英文镜像（覆盖后必须重新执行并内嵌输出）")
     parser.add_argument("--only", action="append",
@@ -135,6 +135,17 @@ def main():
             problems.append(f"缺少中文母本：{key}")
             continue
         target = ROOT / "english" / key
+        if args.check and target.is_file():
+            saved = json.loads(target.read_text(encoding="utf-8"))
+            committed = [(cell["cell_type"], "".join(cell["source"]).strip())
+                         for cell in saved["cells"]
+                         if not GENERATED_TAGS & set(cell.get("metadata", {}).get("tags", []))]
+            derived = [(cell["cell_type"], "".join(cell["source"]).strip())
+                       for cell in notebook["cells"]]
+            if committed != derived:
+                problems.append(f"{key}: 英文镜像与当前母本派生结果不一致")
+        elif args.check:
+            problems.append(f"{key}: 缺少英文镜像")
         if not args.check and target.exists() and not args.force:
             saved = json.loads(target.read_text(encoding="utf-8"))
             executed = any(cell.get("outputs") or cell.get("execution_count")

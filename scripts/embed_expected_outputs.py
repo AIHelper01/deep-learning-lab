@@ -173,9 +173,10 @@ OVERRIDES = {
             "and figures are exported to this module's `assets/` directory and referenced by relative path, so "
             "this run stays visible after **Kernel -> Clear All Outputs**.",
             ">",
-            "> The saved output comes from a **real run in the classroom environment `~/env_dl_uv` "
-            "(Python 3.12.12 + scikit-learn 1.7.2, XGBoost 3.4.1 / LightGBM 4.7.0)**: default classroom "
-            "parameters, CPU, a fixed random seed per model, **85.02 s** end to end. "
+            "> The saved output comes from a **real run in the course environment**: the repository "
+            "root uv project `.venv` (Python 3.12.12, scikit-learn 1.7.2, XGBoost 3.4.1, LightGBM 4.7.0), "
+            "default classroom parameters, CPU, a fixed random seed per model, "
+            "**93.92 s** end to end. "
             "Top of the model comparison table: **SVM (10-fold CV 0.8146)**; GridSearchCV confirms the defaults "
             "`C=1, gamma='scale', kernel='rbf'` are already optimal (CV 82.13%, test set 81.78%); "
             "Pipeline + GridSearchCV reaches **82.18%** best CV; XGBoost CV **82.38%**, LightGBM CV **82.71%**; "
@@ -197,9 +198,9 @@ OVERRIDES = {
             "> **有实跑结果的代码单元后面附有「预期输出」**：文字输出逐字摘录，图片导出到本目录 `assets/` "
             "并以相对路径引用，因此执行 **Kernel → Clear All Outputs** 之后仍然看得见这次实跑的结果。",
             ">",
-            "> 这里保存的输出来自**课堂环境 `~/env_dl_uv`（Python 3.12.12 + scikit-learn 1.7.2，"
-            "XGBoost 3.4.1 / LightGBM 4.7.0）的实跑**：课堂默认参数、CPU、各模型固定随机种子，"
-            "端到端 **84.82 s**。模型对比表第一名 **SVM（10 折 CV 0.8146）**；"
+            "> 这里保存的输出来自**课程自带环境的实跑**（仓库根 uv 工程的 `.venv`：Python 3.12.12、"
+            "scikit-learn 1.7.2、XGBoost 3.4.1、LightGBM 4.7.0）：课堂默认参数、CPU、各模型固定随机种子，"
+            "端到端 **95.48 s**。模型对比表第一名 **SVM（10 折 CV 0.8146）**；"
             "GridSearchCV 调优确认默认 `C=1, gamma='scale', kernel='rbf'` 已是最优（CV 82.13%，测试集 81.78%）；"
             "Pipeline + GridSearchCV 最佳 CV **82.18%**；XGBoost CV **82.38%**、LightGBM CV **82.71%**；"
             "ONNX 导出后用 onnxruntime 推理，与 sklearn 原生预测逐位一致。",
@@ -217,16 +218,17 @@ OVERRIDES = {
             1: "训练曲线：课堂默认 10 轮，横轴是累计到该轮的秒数",
             2: "test 划分归一化混淆矩阵（10 轮后对角线已明显收紧）",
             3: "test 划分预测样例（白色为真值框，彩色为预测）",
-            4: "第一张 test 图片的单图预测：`paper`，置信度 0.874",
+            4: "第一张 test 图片的单图预测：`paper`，置信度 0.897",
         },
         "intro": "\n".join([
             "> **每个代码单元后面都跟着一个「预期输出」单元**：文字输出逐字摘录，图片以 `../assets/` "
             "相对路径引用。因此即使执行 **Kernel → Clear All Outputs**（或第一次打开时没有输出），"
             "也能对照本实验的真实结果；重新执行后两者应当一致。",
             ">",
-            "> 这里保存的输出来自 **课堂默认 10 轮的全量数据实跑**：Apple 芯片 MPS、`seed=42`、"
-            "`imgsz=320`、端到端 1163.89 s，test mAP50 **0.9410** / mAP50-95 **0.7467**，"
-            "英文版同参数同种子跑出的成绩一致（1161.8 s）。",
+            "> 这里保存的输出来自 **课堂默认 10 轮的全量数据实跑**（2026-12-08，课程自带环境：仓库根 uv 工程的 "
+            "`.venv`）：Apple 芯片 MPS、`seed=42`、`imgsz=320`、端到端 1426.10 s，"
+            "test mAP50 **0.9537** / mAP50-95 **0.7601**，单图预测 `paper` 0.897；"
+            "英文版同参数同种子在同一台机器上跑出完全相同的这三项数字（1445.70 s）。",
             ">",
             "> 复现方式：把 `Rock-Paper-Scissors.v1i.yolo26.zip` 放进 `/workspace/DataSet/yolo/`，"
             "按本模块 `data/README.md` 的 cp 方式或下载方式导入，再在**未设置 `COURSE_EPOCHS`** "
@@ -252,7 +254,7 @@ OVERRIDES = {
             1: "Training curves from this run (ten epochs, default classroom parameters)",
             2: "Normalized confusion matrix on the test split",
             3: "Prediction samples on the test split (white ground-truth boxes, coloured predictions)",
-            4: "Single-image prediction on the first test image: `paper` at 0.874 confidence",
+            4: "Single-image prediction on the first test image: `paper` at 0.897 confidence",
         },
         "intro": "\n".join([
             "> **Every code cell is followed by an \"Expected output\" cell**: text output is quoted "
@@ -260,10 +262,12 @@ OVERRIDES = {
             "results stay visible after **Kernel -> Clear All Outputs** (or on a first open). "
             "Re-running the notebook should reproduce them.",
             ">",
-            "> The saved outputs here are the **default ten-epoch classroom run** on Apple silicon "
-            "MPS (`seed=42`, 1161.8 s end to end, test mAP50 0.9410 / mAP50-95 0.7467). The Chinese "
-            "edition runs the same defaults on the same machine, so each notebook should be read "
-            "against its own quoted numbers.",
+            "> The saved outputs here are the **default ten-epoch classroom run** of 2026-12-08, in the "
+            "course's own environment (the repository root uv project's `.venv`) on Apple silicon MPS "
+            "(`seed=42`, 1445.70 s end to end, test mAP50 0.9537 / mAP50-95 0.7601, single-image `paper` "
+            "at 0.897). The Chinese edition ran the same defaults on the same machine and reports the "
+            "same three numbers (1426.10 s), so each notebook should still be read against its own "
+            "quoted numbers.",
         ]),
     },
     "english/02-cv-object-detection/notebooks/02-yolo26-vehicle-counting.ipynb": {

@@ -183,6 +183,33 @@ def visible_strings(source):
                 yield from literals(arg)
 
 
+def notebook_layout(cells, relative, problems):
+    """Record course-cell order and the position and figure count of each output block."""
+    cell_types, expected = [], {}
+    previous = None
+    for cell in cells:
+        tags = cell.get("metadata", {}).get("tags", [])
+        if "course-expected-output" in tags:
+            source = "".join(cell["source"])
+            if not source.startswith(("**预期输出", "**Expected output")):
+                continue  # Run summary, separate from the recorded code-cell output.
+            if previous is None or previous["cell_type"] != "code":
+                problems.append(f"预期输出没有紧跟代码单元: {relative}")
+                continue
+            runtime = "course-runtime-info" in previous.get("metadata", {}).get("tags", [])
+            position = (len(cell_types), runtime)
+            if position in expected:
+                problems.append(f"预期输出单元重复: {relative}, position {position}")
+            expected[position] = len(re.findall(r"!\[[^\]]*\]\(", source))
+            continue
+        previous = cell
+        if "course-runtime-info" not in tags:
+            cell_types.append(cell["cell_type"])
+    if not expected:
+        problems.append(f"现行课件缺少预期输出: {relative}")
+    return cell_types, expected
+
+
 def check_notebook(language, path, relative, problems, rows, archived=False):
     notebook = json.loads(path.read_text(encoding="utf-8"))
     cells = notebook["cells"]
@@ -225,6 +252,8 @@ def check_notebook(language, path, relative, problems, rows, archived=False):
     if language == "zh" and english_strings:
         row["examples"] = english_strings[:6]
     rows.append(row)
+    if not archived:
+        return notebook_layout(notebook["cells"], relative, problems)
 
 
 def main():
@@ -265,6 +294,7 @@ def main():
             else:
                 pairs.append({"module": module, "file": item, "status": "paired"})
 
+    layouts = {}
     for module in MODULES:
         for language, base in (("zh", ROOT), ("en", ROOT / "english")):
             for path in sorted((base / module).rglob("*.ipynb") if (base / module).is_dir() else []):
@@ -273,31 +303,26 @@ def main():
                     continue
                 relative = path.relative_to(base).as_posix()
                 archived = is_history(relative)
-                check_notebook(language, path, relative,
-                               [] if archived else problems, rows, archived=archived)
+                layout = check_notebook(language, path, relative,
+                                        [] if archived else problems, rows, archived=archived)
+                if not archived and "/notebooks/" in f"/{relative}":
+                    key = pair_key("zh", relative) if language == "zh" else relative
+                    layouts.setdefault(key, {})[language] = layout
 
     for row in rows:
         if row["error_outputs"] and not is_history(row["file"]):
             label = "English" if row["language"] == "en" else "Chinese"
             problems.append(f"{label} notebook has saved errors: {row['file']}")
 
-    # 单元数量对齐：同一门课的同一本 notebook 必须逐单元对应。
-    by_key = {}
-    for row in rows:
-        if "/notebooks/" not in f"/{row['file']}":
-            continue                          # 只对齐课程 notebook
-        if is_history(row["file"]):
-            continue
-        key = pair_key(row["language"], row["file"])
-        by_key.setdefault(key, {})[row["language"]] = row
-    for key, sides in sorted(by_key.items()):
+    for key, sides in sorted(layouts.items()):
         if "zh" not in sides or "en" not in sides:
             continue
-        zh_row, en_row = sides["zh"], sides["en"]
-        if (zh_row["code_cells"], zh_row["markdown_cells"]) != (en_row["code_cells"], en_row["markdown_cells"]):
-            problems.append(
-                f"单元数不对齐: {key} 中文 {zh_row['code_cells']}code/{zh_row['markdown_cells']}md"
-                f" vs 英文 {en_row['code_cells']}code/{en_row['markdown_cells']}md")
+        zh_cells, zh_outputs = sides["zh"]
+        en_cells, en_outputs = sides["en"]
+        if zh_cells != en_cells:
+            problems.append(f"单元顺序或类型不对齐: {key}")
+        if zh_outputs != en_outputs:
+            problems.append(f"预期输出位置或配图数量不对齐: {key}")
 
     zh_rows = [row for row in rows if row["language"] == "zh" and row["english_only_outputs"]]
     report = {

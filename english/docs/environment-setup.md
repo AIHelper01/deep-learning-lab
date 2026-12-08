@@ -10,9 +10,10 @@ The lock pins Python 3.12, PyTorch 2.14.1, torchvision 0.29.1, PaddlePaddle 3.3.
 Ultralytics 8.4.177, the versions used for the current validation, and records macOS
 arm64, manylinux x86_64, and Windows amd64 wheels (see
 [One kernel for the whole course](../../docs/environment-setup.md#one-kernel-for-the-whole-course)).
-There is no second environment: `~/env_dl_uv` and its `env_dl_uv` kernel are retired and
-kept only as provenance, because they produced the saved outputs committed here, on the
-same locked versions.
+There is no second environment: the saved outputs committed here were produced by this
+repository's own `.venv` on the locked versions above, and `~/env_dl_uv` with its
+`env_dl_uv` kernel is retired - it ran the same lessons on 2026-10-18 and stays only as
+provenance.
 
 From the project root in PowerShell, start the English image-classification course with:
 

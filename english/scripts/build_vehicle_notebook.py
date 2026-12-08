@@ -45,8 +45,9 @@ Three ideas that must not be mixed up:
 > **Every code cell is followed by an "Expected output" cell**: text is quoted verbatim and figures are
 > exported to `assets/` and linked with relative paths, so the recorded results stay readable after
 > **Kernel -> Clear All Outputs**. Re-running should reproduce them. The recorded run is the Apple silicon
-> MPS execution of 2026-10-18 on the `env_dl_uv` kernel (5 epochs, 320 px, `seed=42`, 940.21 s end to end,
-> and the Chinese edition under the same parameters and seed matches it cell for cell); the full write-up
+> MPS execution of 2026-12-08 in the course's own environment (the repository root uv project's `.venv`;
+> 5 epochs, 320 px, `seed=42`, 1144.93 s end to end, and the Chinese edition under the same parameters and
+> seed reports identical metrics at 1142.70 s); the full write-up
 > is the [run report](../lessons/05-vehicle-counting-run-report.md).
 
 Place the dataset in the course data directory first. Classroom data is staged outside the repository in

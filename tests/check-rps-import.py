@@ -34,7 +34,8 @@ def main():
         assert not output.exists(),'Failed import published a dataset.'
         names,counts=prepare_export(source,output,['paper','rock','scissors'])
         assert names==['paper','rock','scissors']
-        assert all(r=={'images':1,'boxes':1} for r in counts.values())
+        assert all(counts[split]=={'images':1,'boxes':1} for split in ('train','val','test'))
+        assert counts['segmentation_lines_normalised']==0,'Fixture has no segmentation lines to normalise'
         assert yaml.safe_load((source/'data.yaml').read_text())['names']==['0','1','2'],'Source changed.'
         assert yaml.safe_load((output/'data.yaml').read_text())['train']=='train/images'
         expect_error(FileExistsError,lambda:prepare_export(source,output,['paper','rock','scissors']))

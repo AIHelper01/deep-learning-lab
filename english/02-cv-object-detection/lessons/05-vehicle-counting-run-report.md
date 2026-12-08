@@ -10,19 +10,25 @@ the outputs saved in that notebook, and the figures come from the same run; they
 
 | Item | Value |
 |---|---|
-| Date | 2026-10-18 |
-| Kernel | `env_dl_uv` (the classroom uv project at the time, now retired; current setup: [environment setup](../../docs/environment-setup.md)) |
+| Date | 2026-12-08 |
+| Kernel | the repository root uv project's `.venv` (after `uv sync --locked` this is the only course environment; see [environment setup](../../docs/environment-setup.md)) |
 | Python / torch / ultralytics | 3.12.12 / 2.14.1 / 8.4.177 |
 | Device and parameters | Apple Silicon **MPS**, `epochs=5`, `imgsz=320`, `batch=8`, `seed=42` (classroom defaults, not a smoke test) |
-| End-to-end time | 940.21 s (the five training epochs took 896 s of it, about 179 s per epoch) |
+| End-to-end time | 1144.93 s (the five training epochs took 1096 s of it, about 219 s per epoch) |
 | How it was run | `english/scripts/execute_and_save.py --group detection --language en --notebook 02-yolo26-vehicle-counting` |
 | Execution record | `english/reports/detection-executed.json` (`status: passed`) |
 
-Artifacts under `english/02-cv-object-detection/outputs/`: `runs/vehicle-counting-v4-yolo26n-2/` (weights and training
-plots), `runs/evaluation-vehicle-3/` (test-split evaluation), `vehicle-counting-data.yaml`,
+Artifacts under `english/02-cv-object-detection/outputs/`: `runs/vehicle-counting-v4-yolo26n-4/` (weights and training
+plots), `runs/evaluation-vehicle-4/` (test-split evaluation), `vehicle-counting-data.yaml`,
 `vehicle-counting-metrics.json`, `traffic-demo.mp4`, `traffic-demo.ground-truth.json`, `vehicle-flow-report.json`.
-The `-2` suffix is Ultralytics' collision handling: it appends a counter whenever a run folder of that name already
+The `-4` suffix is Ultralytics' collision handling: it appends a counter whenever a run folder of that name already
 exists, so earlier attempts on this machine remain as sibling folders.
+
+Device selection is CUDA → MPS → CPU, and this machine took MPS. Ultralytics turns on the "warnings-only"
+determinism switch with `seed=42`, but the MPS autograd kernel `index_put_with_accumulate_mps` has no deterministic
+implementation, so a rerun reproduces the run overall rather than bit for bit; the setup cell only silences the
+repeated warning, it does not change that. The Chinese edition ran the same data, seed and parameters, and its test
+metrics are identical to the ones below.
 
 ## 1 Dataset and class mapping
 
@@ -82,18 +88,18 @@ Training starts from `yolo26n.pt` for five epochs at 320 pixels with `workers=0`
 Expected output:
 
 ```text
-Saved checkpoint: …/deep-learning-lab/english/02-cv-object-detection/outputs/runs/vehicle-counting-v4-yolo26n-2/weights/best.pt
+Saved checkpoint: …/deep-learning-lab/english/02-cv-object-detection/outputs/runs/vehicle-counting-v4-yolo26n-4/weights/best.pt
 ```
 
 Validation metrics rise every epoch, with no plateau after five epochs:
 
 | epoch | cumulative time (s) | mAP50 (val) | mAP50-95 (val) |
 |---:|---:|---:|---:|
-| 1 | 182 | 0.4933 | 0.2624 |
-| 2 | 361 | 0.5645 | 0.2972 |
-| 3 | 539 | 0.6207 | 0.3378 |
-| 4 | 717 | 0.6368 | 0.3448 |
-| 5 | 896 | 0.6407 | 0.3582 |
+| 1 | 229 | 0.4786 | 0.2546 |
+| 2 | 449 | 0.5485 | 0.2920 |
+| 3 | 666 | 0.6337 | 0.3384 |
+| 4 | 881 | 0.6482 | 0.3595 |
+| 5 | 1096 | 0.6599 | 0.3672 |
 
 ![Training curves from this run](../assets/vehicle-counting-3.png)
 
@@ -104,18 +110,18 @@ Evaluation runs on the **held-out test split**, which never overlaps with traini
 Expected output:
 
 ```text
-test precision: 0.7308
-test recall:    0.6444
-test mAP50:     0.6983
-test mAP50-95:  0.4071
+test precision: 0.8024
+test recall:    0.6242
+test mAP50:     0.7017
+test mAP50-95:  0.4012
 Metric report written: …/deep-learning-lab/english/02-cv-object-detection/outputs/vehicle-counting-metrics.json
 ```
 
 ![Normalised confusion matrix on the test split](../assets/vehicle-counting-4.png)
 
 The per-class breakdown says where the loss is (mAP50 / mAP50-95 from `vehicle-counting-metrics.json`):
-`car` 0.8439 / 0.5747, `bicycle` 0.7297 / 0.3128, `truck` 0.7118 / 0.4274, `bus` 0.6994 / 0.4847, and
-`motorcycle` 0.5069 / 0.2360. Small, thin objects plus class imbalance are the bottleneck, not a detector that fails
+`car` 0.8444 / 0.5738, `bicycle` 0.7248 / 0.2951, `truck` 0.7066 / 0.4315, `bus` 0.7059 / 0.4803, and
+`motorcycle` 0.5266 / 0.2256. Small, thin objects plus class imbalance are the bottleneck, not a detector that fails
 to see the scene: the detector finds vehicles, it just confuses which class and misses the smallest ones.
 
 Prediction samples on the test split (blue ground truth, cyan predictions):
@@ -129,19 +135,19 @@ Four test images are detected and tallied per class, compared against their anno
 Expected output:
 
 ```text
-000000021136_jpg.rf.591a09eb79057b4a8139188b25aabd95.jpg: predicted {'bus': 4, 'truck': 3} | ground truth {'bus': 4, 'truck': 1}
-000000279222_jpg.rf.fb7dc97a15f0d237311be501e45f110a.jpg: predicted {'bus': 3, 'truck': 2, 'car': 1} | ground truth {'bus': 3, 'truck': 1}
-000000305803_jpg.rf.a12ac5644291b03859ee97bf32999079.jpg: predicted {'motorcycle': 1} | ground truth {'motorcycle': 13}
+000000021136_jpg.rf.591a09eb79057b4a8139188b25aabd95.jpg: predicted {'truck': 3, 'bus': 3} | ground truth {'bus': 4, 'truck': 1}
+000000279222_jpg.rf.fb7dc97a15f0d237311be501e45f110a.jpg: predicted {'bus': 3, 'truck': 2} | ground truth {'bus': 3, 'truck': 1}
+000000305803_jpg.rf.a12ac5644291b03859ee97bf32999079.jpg: predicted {} | ground truth {'motorcycle': 13}
 000000306789_jpg.rf.fbe2b1ca62b53abcb7fb9fbc765b29e0.jpg: predicted {'motorcycle': 1} | ground truth {'motorcycle': 1}
-Fine-tuned mean absolute counting error: 4.0 vehicles/image on these four test images
+Fine-tuned mean absolute counting error: 4.25 vehicles/image on these four test images
 ```
 
 ![Detection and counting on four test images](../assets/vehicle-counting-6.png)
 
-How to read it: on the first two images (large vehicles) every vehicle is detected - the totals are 7 against 5 and 6
-against 4 - and the remaining error is class assignment and duplicated boxes, not missing objects. On the last two,
-the motorcycle cluster is still mostly lost at 320 pixels: 13 → 1 alone contributes 12 of the 16 total absolute error,
-which is why the mean sits at 4.0.
+How to read it: on the first two images (large vehicles) every vehicle is detected - the totals are 6 against 5 and 5
+against 4 - and the remaining error is class assignment, not missing objects. On the third, none of the 13 motorcycles
+survives at 320 pixels, and that single image contributes 13 of the 17 absolute errors summed over the four images,
+which is why the mean sits at 4.25.
 
 ## 6 Counting vehicles in a video: tracking plus line crossings
 
@@ -164,9 +170,9 @@ Ground truth for that clip: `expected_total_crossings: 6`, split as
 
 ```text
 Analysed frames: 108 of declared 108 | fps: 12.0
-forward  crossings:   4  per class: {'truck': 1, 'motorcycle': 1, 'bus': 2}
-backward crossings:   2  per class: {'bus': 2}
-Unique counted vehicles: 6 | vehicle tracks ever seen: 10
+forward  crossings:   5  per class: {'car': 1, 'truck': 1, 'motorcycle': 1, 'bus': 2}
+backward crossings:   1  per class: {'bus': 1}
+Unique counted vehicles: 6 | vehicle tracks ever seen: 13
 Flow: {'duration_seconds': 9.0, 'total_crossings': 6, 'vehicles_per_minute': 40.0}
 Ground-truth crossings: 6 -> detector/tracker deviation: +0
 ```
@@ -175,27 +181,28 @@ Ground-truth crossings: 6 -> detector/tracker deviation: +0
 {
   "counts": {
     "forward": {
-      "crossings": 4,
+      "crossings": 5,
       "per_class": {
+        "car": 1,
         "truck": 1,
         "motorcycle": 1,
         "bus": 2
       },
       "last_crossing": {
         "class": "bus",
-        "track_id": 61,
+        "track_id": 44,
         "frame": 78,
         "timestamp": 6.5
       }
     },
     "backward": {
-      "crossings": 2,
+      "crossings": 1,
       "per_class": {
-        "bus": 2
+        "bus": 1
       },
       "last_crossing": {
         "class": "bus",
-        "track_id": 25,
+        "track_id": 21,
         "frame": 52,
         "timestamp": 4.333333333333333
       }
@@ -212,13 +219,17 @@ Ground-truth crossings: 6 -> detector/tracker deviation: +0
 
 ![Tracked frames and line crossings (yellow line at y=320)](../assets/vehicle-counting-7.png)
 
-Tracking turns "how many vehicles in this frame" into "how many distinct vehicles": 10 tracks were seen, 6 of them
+Tracking turns "how many vehicles in this frame" into "how many distinct vehicles": 13 tracks were seen, 6 of them
 crossed the line, and `unique_vehicles_counted` does not double-count a vehicle that appears in many frames.
 `vehicles_per_minute` is derived from the clip's own frame rate, so it can be used directly as a flow metric.
 
-The total deviation is **0**, but the class split is not perfect: the clip spawns one `car` and one forward `bus`,
-and the detector reported `bus: 2` forward with no `car`, so it called the car a bus. Total flow is right, class
-attribution is not - consistent with the per-class AP in section 4.
+This time the total deviation is **0** and the class attribution matches ground truth as well: the clip's ground truth
+is `{'truck': 1, 'bicycle': 0, 'bus': 3, 'car': 1, 'motorcycle': 1}`, and detection plus tracking gave `car: 1, truck: 1,
+motorcycle: 1, bus: 2` forward plus `bus: 1` backward, so the `car` was no longer folded into `bus`. The direction split
+is the one place where the two still disagree: the clip spawns four forward and two backward crossings, the run reported
+five and one, so one backward crossing was credited to the forward direction. Two things are still imperfect - that
+direction swap, and the tracking identity (only 6 of the 13 tracks were judged to cross, so one vehicle can be split
+across several ids, consistent with `motorcycle` being the lowest AP in section 4).
 
 ## 7 Fair comparison on the same four images
 
@@ -229,14 +240,14 @@ the comparison that actually supports a conclusion:
 | Weights | Mean absolute counting error, same four images |
 |---|---:|
 | Zero-shot `yolo11n.pt` (COCO 80 classes mapped to five) | 3.75 vehicles/image |
-| Fine-tuned `best.pt` (this course's five classes, five epochs at 320 px) | 4.00 vehicles/image |
+| Fine-tuned `best.pt` (this course's five classes, five epochs at 320 px) | 4.25 vehicles/image |
 
-In other words, **on these four images the zero-shot model still counts slightly better in total**, even though the
-fine-tuned model narrowed the gap from the earlier CPU run (4.75) to 4.00. Both models lose most of the 13-motorcycle
-cluster, which alone contributes 12 of the fine-tuned model's 16 absolute error. What fine-tuning did buy is visible
-on the whole test split (mAP50 0.6983 against the zero-shot baseline) and in class consistency, not in a four-image
-count dominated by one small-object failure. To improve counting, raise `imgsz` (320 → 640) and `epochs` before
-reaching for a bigger backbone.
+In other words, **on these four images the zero-shot model still counts slightly better in total** (3.75 against 4.25;
+for reference the 2026-10-18 MPS run was 3.75 against 4.00). Both models lose the 13-motorcycle cluster, which alone
+contributes 13 of the fine-tuned model's 17 absolute errors. What fine-tuning did buy is visible on the whole test split
+(mAP50 0.7017 and precision 0.8024 against the zero-shot baseline) and in class consistency, not in a four-image count
+dominated by one small-object failure. To improve counting, raise `imgsz` (320 → 640) and `epochs` before reaching for
+a bigger backbone.
 
 ## 8 Reproducing
 
@@ -250,10 +261,10 @@ uv run python english/scripts/build_traffic_demo_video.py \
   --export-dir english/02-cv-object-detection/data/vehicle-counting-tksu5-v4 \
   --output     english/02-cv-object-detection/outputs/traffic-demo.mp4 --fps 12 --frames 108
 
-# 3) Execute and save the outputs (classroom defaults; about 16 minutes on Apple silicon MPS)
-cd english
-uv run python scripts/execute_and_save.py \
+# 3) Execute and save the outputs (classroom defaults; about 19 minutes on Apple silicon MPS)
+uv run python english/scripts/execute_and_save.py \
   --group detection --language en --notebook 02-yolo26-vehicle-counting
+uv run python scripts/embed_expected_outputs.py --module 02-cv-object-detection
 
 # The whole-course environment is recreated from the repository root with: uv sync --locked
 ```
@@ -265,9 +276,10 @@ dataset. `COURSE_EPOCHS=1` only proves the pipeline is wired together.
 
 - Five epochs at 320 pixels did not converge (validation mAP50 was still climbing). Every number here describes
   *this run under the classroom defaults*, not the ceiling of this dataset.
-- The video is synthetic with known ground-truth crossings, which is what makes the deviation meaningful here -
-  this run hit exactly 0, while the class split still confused one `car` for a `bus`. Use `TRAFFIC_VIDEO` to point at
-  a real road clip instead.
+- The video is synthetic (six vehicles, each crossing once) with known ground-truth crossings, which is what makes the
+  deviation meaningful here - this run hit exactly 0 and every class was attributed correctly, with one backward
+  crossing credited to the forward direction. Tracking still reported 13 tracks (10 in the previous run) for six real
+  vehicles, so tracking ids do split. Use `TRAFFIC_VIDEO` to point at a real road clip instead.
 - Tracking on Apple silicon MPS runs through the same `index_put_with_accumulate_mps` path noted in the setup cell, so
   a rerun can differ by one crossing; the total here is what this delivered run produced.
 - `bicycle` and `bus` have very few test-split samples, so their per-class intervals are wide.

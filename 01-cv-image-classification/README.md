@@ -16,6 +16,8 @@
 | [03 ResNet18 与 CIFAR-10](notebooks/03-resnet-cifar10.ipynb) | 与 02 同用 CIFAR-10，ResNet18 | 冻结预训练主干，只训练分类头，用同一数据集对照迁移学习与从头训练 |
 | [04 LeNet 与自定义图像文件夹](notebooks/04-lenet-custom-data.ipynb) | MNIST 导出为按类别组织的文件夹，LeNet 从头训练 | 重点是用 ImageFolder 加载自定义目录、核对类别索引和生成数据清单 |
 
+四份课件采用同一条学习主线。正文涵盖数据和 EDA、前向维度检查、训练和评估、错误分析、部署准备与单图推理。附录提供可选的继续训练面板。
+
 ## 与英文课程的关系
 
 仓库规则是中文课件为母本、`english/` 为派生镜像（见 `../AGENTS.md`），本模块已完全按此方向工作：

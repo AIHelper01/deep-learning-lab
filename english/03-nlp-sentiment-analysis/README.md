@@ -26,6 +26,8 @@ and outputs/paddle/. Do not run dataset preparation concurrently from both kerne
 The optional pretrained-model lesson uses the PyTorch environment and an English SST-2
 checkpoint. It is a separate inference demonstration, not a substitute for training LSTM.
 
+The Chinese word-embedding lessons also print the font selected for Chinese plot labels. Both editions show the projection at the same step.
+
 ## Relationship to the Chinese course
 
 The Chinese lessons in `03-nlp-sentiment-analysis/` pair one file per file with these notebooks. The

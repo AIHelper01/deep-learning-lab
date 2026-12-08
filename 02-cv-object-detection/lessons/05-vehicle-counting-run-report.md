@@ -6,15 +6,15 @@
 
 | 项目 | 值 |
 |---|---|
-| 日期 | 2026-10-18 |
-| 内核 | `env_dl_uv`（当时的课堂 uv 项目，现已退役；现行环境见[环境准备](../../docs/environment-setup.zh-CN.md)） |
+| 日期 | 2026-12-08 |
+| 内核 | 仓库根 uv 工程的 `.venv`（`uv sync --locked` 之后课程唯一的环境，见[环境准备](../../docs/environment-setup.zh-CN.md)） |
 | Python / torch / ultralytics | 3.12.12 / 2.14.1 / 8.4.177 |
 | 设备与参数 | Apple 芯片 **MPS**，`epochs=5`、`imgsz=320`、`batch=8`、`seed=42`（课堂默认参数，非 smoke） |
-| 端到端耗时 | 940.47 s（其中训练 5 轮累计 897 s，约 180 s/轮） |
+| 端到端耗时 | 1142.70 s（其中训练 5 轮累计 1086 s，约 217 s/轮） |
 | 执行方式 | `english/scripts/execute_and_save.py --group detection --language zh-CN` |
 | 执行记录 | `english/reports/detection-zh-CN-executed.json`（`status: passed`） |
 
-产物目录 `02-cv-object-detection/outputs/`：`runs/vehicle-counting-v4-yolo26n-3/`（本次权重与训练图）、`vehicle-counting-data.yaml`、`vehicle-counting-metrics.json`、`traffic-demo.mp4`、`traffic-demo.ground-truth.json`、`vehicle-flow-report.json`。
+产物目录 `02-cv-object-detection/outputs/`：`runs/vehicle-counting-v4-yolo26n-4/`（本次权重与训练图）、`vehicle-counting-data.yaml`、`vehicle-counting-metrics.json`、`traffic-demo.mp4`、`traffic-demo.ground-truth.json`、`vehicle-flow-report.json`。
 
 设备选择按 CUDA → MPS → CPU 顺序判定，本机命中 MPS。Ultralytics 会用 `seed=42` 打开「仅告警」的确定性开关，但 MPS 上的自动微分算子 `index_put_with_accumulate_mps` 没有确定性实现，所以重跑整体一致、不保证逐位复现；Notebook 的 setup 单元只吞掉这条重复告警，不改变上述事实。与英文版同数据、同种子、同参数，test 指标完全一致。
 
@@ -69,18 +69,18 @@ GT 取自 YOLO 布局的 `test/labels/*.txt`（**不是**图片同目录）。�
 预期输出：
 
 ```text
-已保存检查点： .../deep-learning-lab/02-cv-object-detection/outputs/runs/vehicle-counting-v4-yolo26n-3/weights/best.pt
+已保存检查点： .../deep-learning-lab/02-cv-object-detection/outputs/runs/vehicle-counting-v4-yolo26n-4/weights/best.pt
 ```
 
 验证集指标逐轮上升，5 轮结束时仍未见平台期：
 
 | epoch | 累计时间 (s) | mAP50 (val) | mAP50-95 (val) |
 |---:|---:|---:|---:|
-| 1 | 182 | 0.4933 | 0.2624 |
-| 2 | 363 | 0.5645 | 0.2972 |
-| 3 | 541 | 0.6207 | 0.3378 |
-| 4 | 719 | 0.6368 | 0.3448 |
-| 5 | 897 | 0.6407 | 0.3582 |
+| 1 | 226 | 0.4786 | 0.2546 |
+| 2 | 437 | 0.5485 | 0.2920 |
+| 3 | 648 | 0.6337 | 0.3384 |
+| 4 | 864 | 0.6482 | 0.3595 |
+| 5 | 1086 | 0.6599 | 0.3672 |
 
 ![本次训练的曲线](../assets/vehicle-counting-3.png)
 
@@ -91,16 +91,16 @@ GT 取自 YOLO 布局的 `test/labels/*.txt`（**不是**图片同目录）。�
 预期输出：
 
 ```text
-test 划分精确率 precision：0.7308
-test 划分召回率 recall：0.6444
-test 划分 mAP50：0.6983
-test 划分 mAP50-95：0.4071
+test 划分精确率 precision：0.8024
+test 划分召回率 recall：0.6242
+test 划分 mAP50：0.7017
+test 划分 mAP50-95：0.4012
 指标报告已写出： .../deep-learning-lab/02-cv-object-detection/outputs/vehicle-counting-metrics.json
 ```
 
 ![test 划分归一化混淆矩阵](../assets/vehicle-counting-4.png)
 
-逐类 AP50 / AP 分别取自 `vehicle-counting-metrics.json`：`car` 0.8439 / 0.5747、`bicycle` 0.7297 / 0.3128、`truck` 0.7118 / 0.4274、`bus` 0.6994 / 0.4847、`motorcycle` 0.5069 / 0.2360。瓶颈是小目标与类别不均衡——检测器能看见车，只是认错类别、漏掉最小的那些，而不是“看不见”。
+逐类 AP50 / AP 分别取自 `vehicle-counting-metrics.json`：`car` 0.8444 / 0.5738、`bicycle` 0.7248 / 0.2951、`truck` 0.7066 / 0.4315、`bus` 0.7059 / 0.4803、`motorcycle` 0.5266 / 0.2256。瓶颈是小目标与类别不均衡——检测器能看见车，只是认错类别、漏掉最小的那些，而不是“看不见”。
 
 test 划分预测样例（蓝色为 GT，青色为预测）：
 
@@ -113,16 +113,16 @@ test 划分预测样例（蓝色为 GT，青色为预测）：
 预期输出：
 
 ```text
-000000021136_jpg.rf.591a09eb79057b4a8139188b25aabd95.jpg：预测 {'bus': 4, 'truck': 3} | 真实 {'bus': 4, 'truck': 1}
-000000279222_jpg.rf.fb7dc97a15f0d237311be501e45f110a.jpg：预测 {'bus': 3, 'truck': 2, 'car': 1} | 真实 {'bus': 3, 'truck': 1}
-000000305803_jpg.rf.a12ac5644291b03859ee97bf32999079.jpg：预测 {'motorcycle': 1} | 真实 {'motorcycle': 13}
+000000021136_jpg.rf.591a09eb79057b4a8139188b25aabd95.jpg：预测 {'truck': 3, 'bus': 3} | 真实 {'bus': 4, 'truck': 1}
+000000279222_jpg.rf.fb7dc97a15f0d237311be501e45f110a.jpg：预测 {'bus': 3, 'truck': 2} | 真实 {'bus': 3, 'truck': 1}
+000000305803_jpg.rf.a12ac5644291b03859ee97bf32999079.jpg：预测 {} | 真实 {'motorcycle': 13}
 000000306789_jpg.rf.fbe2b1ca62b53abcb7fb9fbc765b29e0.jpg：预测 {'motorcycle': 1} | 真实 {'motorcycle': 1}
-微调后平均绝对计数误差： 4.0 辆/张图片（这四张测试图）
+微调后平均绝对计数误差： 4.25 辆/张图片（这四张测试图）
 ```
 
 ![四张 test 图片的检测与计数](../assets/vehicle-counting-6.png)
 
-读数要点：前两张大车图每辆车都被检出了（总数 7 对 5、6 对 4），剩下的误差来自类别分配和重复框，不是漏检；后两张在 320 像素下整群摩托车仍然几乎全丢，仅 13 → 1 就贡献了 16 个绝对误差中的 12 个，所以平均值停在 4.0。
+读数要点：前两张大车图每辆车都被检出了（总数 6 对 5、5 对 4），剩下的误差来自类别分配，不是漏检；第三张在 320 像素下 13 辆摩托车一个都没检出，仅此一张就贡献了 17 个逐类绝对误差中的 13 个，所以平均值停在 4.25。
 
 ## 6 视频车流量：跟踪 + 过线判定
 
@@ -141,9 +141,9 @@ test 划分预测样例（蓝色为 GT，青色为预测）：
 
 ```text
 实际分析帧数： 108 ，声明总帧数 108 | 帧率： 12.0
-forward 过线：  4  各类别：{'truck': 1, 'motorcycle': 1, 'bus': 2}
-backward 过线：  2  各类别：{'bus': 2}
-已计数车辆（去重）： 6 | 出现过的车辆跟踪轨迹数： 10
+forward 过线：  5  各类别：{'car': 1, 'truck': 1, 'motorcycle': 1, 'bus': 2}
+backward 过线：  1  各类别：{'bus': 1}
+已计数车辆（去重）： 6 | 出现过的车辆跟踪轨迹数： 13
 过线流向： {'duration_seconds': 9.0, 'total_crossings': 6, 'vehicles_per_minute': 40.0}
 标注真实过线数量： 6 ，检测与跟踪偏差：+0
 ```
@@ -152,27 +152,28 @@ backward 过线：  2  各类别：{'bus': 2}
 {
   "counts": {
     "forward": {
-      "crossings": 4,
+      "crossings": 5,
       "per_class": {
+        "car": 1,
         "truck": 1,
         "motorcycle": 1,
         "bus": 2
       },
       "last_crossing": {
         "class": "bus",
-        "track_id": 61,
+        "track_id": 44,
         "frame": 78,
         "timestamp": 6.5
       }
     },
     "backward": {
-      "crossings": 2,
+      "crossings": 1,
       "per_class": {
-        "bus": 2
+        "bus": 1
       },
       "last_crossing": {
         "class": "bus",
-        "track_id": 25,
+        "track_id": 21,
         "frame": 52,
         "timestamp": 4.333333333333333
       }
@@ -189,9 +190,9 @@ backward 过线：  2  各类别：{'bus': 2}
 
 ![跟踪帧与过线（黄线 y=320）](../assets/vehicle-counting-7.png)
 
-跟踪把“每帧多少辆”变成“多少个不同车辆”：出现 10 条轨迹，其中 6 辆完成过线，`unique_vehicles_counted` 不会因为一辆车在多帧出现而被重复计数；`vehicles_per_minute` 由视频自身帧率换算，可直接作为流量指标。
+跟踪把“每帧多少辆”变成“多少个不同车辆”：出现 13 条轨迹，其中 6 辆完成过线，`unique_vehicles_counted` 不会因为一辆车在多帧出现而被重复计数；`vehicles_per_minute` 由视频自身帧率换算，可直接作为流量指标。
 
-这次总数偏差是 **0**，但类别分配仍不完美：片段里放了 1 辆 `car` 和 1 辆正向 `bus`，检测器给出的是正向 `bus: 2`、没有 `car`，也就是把轿车判成了公交车。总流量对、类别归属错，这与第 4 节的逐类 AP 一致。
+这次总数偏差是 **0**，类别归属也对上了：真值 `{'truck': 1, 'bicycle': 0, 'bus': 3, 'car': 1, 'motorcycle': 1}`，检测与跟踪给出正向 `car: 1, truck: 1, motorcycle: 1, bus: 2` 加反向 `bus: 1`，`car` 不再被并进 `bus`。唯一还不一致的是方向：片段真值是 4 次正向、2 次反向，本次判成 5 次正向、1 次反向，即有一次反向过线被记到了正向。另外 13 条轨迹里只有 6 条被判定过线，说明跟踪身份仍会分裂——这与第 4 节 `motorcycle` 仍是最低 AP 一致。
 
 ## 7 同一批图片的公平对照
 
@@ -200,9 +201,9 @@ Notebook 里两次计数用的是**不同图片数**（零样本 6 张、微调 
 | 权重 | 同 4 张图平均绝对计数误差 |
 |---|---:|
 | 零样本 `yolo11n.pt`（COCO 80 类映射） | 3.75 辆/图 |
-| 微调 `best.pt`（本课 5 类，5 轮 320 像素） | 4.00 辆/图 |
+| 微调 `best.pt`（本课 5 类，5 轮 320 像素） | 4.25 辆/图 |
 
-也就是说：**在这 4 张图上零样本权重的总计数误差仍然略小**，即便微调模型已经把早前 CPU 那次运行的 4.75 缩小到 4.00。两个模型都丢了那 13 辆摩托车的大部分，仅此一项就占掉微调模型 16 个绝对误差里的 12 个。微调的收益体现在 test 集整体（mAP50 0.6983，优于零样本基线）和类别一致性上，而不是这个被单个小目标失败主导的四图计数上。要改善计数，优先提高 `imgsz`（320 → 640）与 `epochs`，其次才是换更大的骨干。
+也就是说：**在这 4 张图上零样本权重的总计数误差仍然更小**（3.75 对 4.25，历史对照：2026-10-18 那次 MPS 实跑是 3.75 对 4.00）。两个模型都几乎丢掉了那 13 辆摩托车，仅此一项就占掉微调模型 17 个逐类绝对误差里的 13 个。微调的收益体现在 test 集整体（mAP50 0.7017、precision 0.8024，明显优于零样本基线）和类别一致性上，而不是这个被单个小目标失败主导的四图计数上。要改善计数，优先提高 `imgsz`（320 → 640）与 `epochs`，其次才是换更大的骨干。
 
 ## 8 复现
 
@@ -216,12 +217,12 @@ uv run python english/scripts/build_traffic_demo_video.py \
   --export-dir english/02-cv-object-detection/data/vehicle-counting-tksu5-v4 \
   --output     02-cv-object-detection/outputs/traffic-demo.mp4 --fps 12 --frames 108
 
-# 3) 执行并保存输出（课堂默认参数，Apple 芯片 MPS 约 16 分钟）
-cd english
-uv run python scripts/execute_and_save.py \
+# 3) 执行并保存输出（课堂默认参数，Apple 芯片 MPS 约 19 分钟）
+uv run python english/scripts/execute_and_save.py \
   --group detection --language zh-CN --notebook 02-yolo26-vehicle-counting
+uv run python scripts/embed_expected_outputs.py --module 02-cv-object-detection
 
-# 全课环境在仓库根用 uv sync --locked 重建
+# 课程环境本身就用仓库根的 uv 工程重建：uv sync --locked
 ```
 
 `COURSE_SMOKE=1` 会切换到 COCO8 流程检查，其数字**不能**当作本案例的车流量结果；`COURSE_EPOCHS=1` 只验证流程连通性。
@@ -229,6 +230,6 @@ uv run python scripts/execute_and_save.py \
 ## 已知限制
 
 - 5 轮 320 像素未收敛（val mAP50 仍在上升），本报告数字是“课堂默认参数下的这次实跑”，不是该数据集可达上限。
-- 视频为合成片段、过线真值已知，偏差指标才有意义——这次总数正好为 0，但类别上仍把 1 辆 `car` 判成了 `bus`。真实道路视频需自备并用 `TRAFFIC_VIDEO` 指定。
+- 视频为合成片段（6 辆车，各过线一次）、过线真值已知，偏差指标才有意义——这次总数正好为 0，类别归属也全对，只有一次反向过线被记成正向；但跟踪给出的轨迹数是 13（上一次实跑为 10），明显多于片段里真实存在的 6 辆车，轨迹身份仍会分裂。真实道路视频需自备并用 `TRAFFIC_VIDEO` 指定。
 - MPS 上的跟踪同样会经过 setup 单元提到的 `index_put_with_accumulate_mps` 路径，重跑可能差 1 次过线；这里记录的是当前交付这次实跑的结果。
 - `bicycle`/`bus` 在 test 划分样本极少，单类指标置信区间宽。

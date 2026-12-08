@@ -1,8 +1,8 @@
 # Deep Learning Lab
 
-Deep learning lessons written in Chinese first, with an English mirror of every lesson: the same lessons cell by cell, in English prose, with English output, and Chinese datasets where the language matters. The Chinese notebooks at the repository root are the masters; `scripts/build_english_course.py` derives this side's notebooks from them.
+Deep learning lessons written in Chinese first, with an English mirror of every current lesson: the same lessons cell by cell, in English prose, with English output, and Chinese datasets where the language matters. The Chinese notebooks at the repository root are the masters. The [English course map](english/README.md) lists the corresponding lessons.
 
-[中文课程（母本）](README.zh-CN.md) · English mirror
+[中文课程（母本）](README.zh-CN.md) · [English course](english/README.md)
 
 ## Start here
 
@@ -24,7 +24,7 @@ the repository root and opens JupyterLab. English learners can start with
 .\start-notebooks.ps1 -Language zh-CN -Module vision
 ```
 
-The course is **one uv project: the repository root**. English requires uv (or `python -m uv`); `uv sync` there installs all four modules for both language editions into one `.venv`, and first setup may download Python and dependencies. The retired classroom interpreter `~/env_dl_uv` carries the same locked versions and is what actually produced the saved outputs, so nothing executes there any more; see [setup](docs/environment-setup.md).
+The course is **one uv project: the repository root**. English requires uv (or `python -m uv`); `uv sync` there installs all four modules for both language editions into one `.venv`, and first setup may download Python and dependencies. The saved outputs quoted inside the notebooks were produced by that same root `.venv` (2026-12-08, default classroom parameters, both language editions). The retired classroom interpreter `~/env_dl_uv` carries the same locked versions and is kept only as provenance for the earlier run, so nothing executes there any more; see [setup](docs/environment-setup.md).
 
 Execute a lesson and keep its real output with:
 
@@ -50,15 +50,16 @@ Follow the [learning path](docs/learning-path.md), [environment setup](docs/envi
 
 English is the default documentation language; the root launcher defaults to `zh-CN` because the Chinese lessons at the repository root are the masters. English lessons remain in `english/`; the Chinese modules retain their existing root-level paths so existing notebooks, environments, and local data continue to work. Choose a course by language; changing language does not translate a notebook or switch its dataset in place.
 
-Classification/NLP keep language-specific data processing, vocabularies and caches, and sentiment datasets differ by language, while detection shares YOLO26n and the official RPS v1 export; see the [adaptation map](english/docs/adaptation-map.md). Both languages now run in the same interpreter, and every delivered Chinese notebook was re-executed in it on 2026-10-18. Model outputs always stay separate by language.
+Classification/NLP keep language-specific data processing, vocabularies and caches, and sentiment datasets differ by language, while detection shares YOLO26n and the official RPS v1 export; see the [adaptation map](english/docs/adaptation-map.md). Both languages now run in the same interpreter, and every delivered notebook on both sides was re-executed in it on 2026-12-08. Model outputs always stay separate by language.
 
 ## Validation and maintenance
 
-Every current lesson notebook (13 per language) carries outputs from a real kernel run, quoted back into the
-notebook as `**Expected output:**` / `**预期输出：**` blocks and `assets/*.png` figures. YOLO26n detection runs on
-the official exports: rock-paper-scissors v1 reached test mAP50 0.9410 / mAP50-95 0.7467 in the English ten-epoch
-lesson run, and the vehicle-counting lesson reached test mAP50 0.6983 / mAP50-95 0.4071 with real tracking and
-line-crossing counts that matched the video ground truth exactly. Classroom runs use Apple Silicon MPS in the
+Every current lesson notebook (14 per language) carries outputs from a real kernel run in the repository root
+`.venv`, quoted back into the notebook as `**Expected output:**` / `**预期输出：**` blocks and `assets/*.png` figures.
+YOLO26n detection runs on the official exports: rock-paper-scissors v1 reached test mAP50 0.9537 / mAP50-95 0.7601
+in the ten-epoch lesson run (identical in both language editions), and the vehicle-counting lesson reached test
+mAP50 0.7017 / mAP50-95 0.4012 with real tracking whose line-crossing total and per-class counts
+matched the video's ground truth (one backward crossing was credited to the forward direction). Classroom runs use Apple Silicon MPS in the
 single course environment; CUDA has not been validated. Historical mirror scores describe a different
 dataset. See [execution evidence and limits](english/reports/README.md).
 

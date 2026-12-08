@@ -25,6 +25,8 @@ Notebook 内嵌了实跑「预期输出」与相关配图，清除 Jupyter 原�
   `load_reviews / tokenize / build_vocab / encode / LABELS`，与
   `../english/common/course_data.py` 一一对应，因此两侧 notebook 的单元结构能够逐格对齐。
 
+词向量课的中文版额外打印绘图字体，以便确认中文标签能正常显示。两版都在同一单元展示投影图。
+
 ## 与英文课程的关系
 
 `notebooks/pytorch/` 与 `notebooks/paddle/` 与英文侧同名课程逐单元对应：单元数量与训练逻辑一致，

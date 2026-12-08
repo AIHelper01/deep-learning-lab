@@ -1,5 +1,5 @@
 {
-  "date": "2026-10-18",
+  "date": "2026-12-08",
   "source": "https://universe.roboflow.com/melikeavan/rock-paper-scissors-ishcs/dataset/1",
   "archive_sha256": "2cf65dffbaa92483bbf99e7903f7c23c934ccf57d1cb097a66b7d38eadac0e59",
   "class_order": [
@@ -12,7 +12,7 @@
     "validation": 338,
     "test": 186
   },
-  "scope": "Full lesson run with the classroom default ten epochs in each language, plus held-out test evaluation and prediction; not COCO8 smoke mode.",
+  "scope": "Full lesson run with the classroom default ten epochs in each language, plus held-out test evaluation and prediction; not COCO8 smoke mode. Executed serially with english/scripts/execute_and_save.py and re-embedded with scripts/embed_expected_outputs.py.",
   "runs": {
     "en": {
       "status": "passed",
@@ -20,13 +20,14 @@
       "image_size": 320,
       "batch": 8,
       "device": "mps",
-      "seconds_end_to_end": 1161.8,
-      "epoch_seconds_last": 1143.0,
-      "test_map50": 0.9409942451806544,
-      "test_map50_95": 0.7467232233704099,
-      "checkpoint": "english/02-cv-object-detection/outputs/runs/rps-ishcs-v1-yolo26n-2/weights/best.pt",
+      "seconds_end_to_end": 1445.7,
+      "epoch_seconds_last": 1421.71,
+      "test_map50": 0.9537154002860141,
+      "test_map50_95": 0.7600674634333032,
+      "checkpoint": "english/02-cv-object-detection/outputs/runs/rps-ishcs-v1-yolo26n-3/weights/best.pt",
       "notebook": "english/02-cv-object-detection/notebooks/01-yolo26-rock-paper-scissors.ipynb",
-      "saved_figures": 4
+      "saved_figures": 4,
+      "single_image_prediction": "paper at 0.897"
     },
     "zh-CN": {
       "status": "passed",
@@ -34,15 +35,18 @@
       "image_size": 320,
       "batch": 8,
       "device": "mps",
-      "seconds_end_to_end": 1163.89,
-      "test_map50": 0.9409942451806544,
-      "test_map50_95": 0.7467232233704099,
-      "checkpoint": "02-cv-object-detection/outputs/runs/rps-ishcs-v1-yolo26n-3/weights/best.pt",
+      "seconds_end_to_end": 1426.1,
+      "test_map50": 0.9537154002860141,
+      "test_map50_95": 0.7600674634333032,
+      "checkpoint": "02-cv-object-detection/outputs/runs/rps-ishcs-v1-yolo26n-4/weights/best.pt",
       "notebook": "02-cv-object-detection/notebooks/01-yolo26-rock-paper-scissors.ipynb",
-      "saved_figures": 4
+      "saved_figures": 4,
+      "epoch_seconds_last": 1392.88,
+      "single_image_prediction": "paper at 0.897"
     }
   },
   "format_conversion_report": "english/reports/dataset-formats-validation.json",
-  "device_note": "Runs used Apple silicon MPS; CUDA has not been validated. Ultralytics reports non-deterministic index_put accumulation on MPS, so totals agree without guaranteeing bit-identical metrics.",
-  "agreement_note": "Both languages report the same test metrics to the printed precision (mAP50 0.9410, mAP50-95 0.7467) and the same single-image prediction, paper at 0.874."
+  "device_note": "Both runs used Apple silicon MPS; CUDA has not been validated. Ultralytics reports non-deterministic index_put accumulation on MPS, so a rerun is not guaranteed to repeat these metrics - the 2026-10-18 run in the retired ~/env_dl_uv interpreter measured mAP50 0.9410 / mAP50-95 0.7467 for the same lesson and dataset.",
+  "agreement_note": "Both languages report the same test metrics to the printed precision (mAP50 0.9537, mAP50-95 0.7601) and the same single-image prediction, paper at 0.897.",
+  "environment": "repository root uv project `.venv` (uv sync --locked), Python 3.12.12, torch 2.14.1, ultralytics 8.4.177, Apple silicon MPS"
 }

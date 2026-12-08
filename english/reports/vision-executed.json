@@ -2,43 +2,43 @@
   "group": "vision",
   "language": "en",
   "python": "3.12.12",
-  "executable": "/Users/will/env_dl_uv/.venv/bin/python",
+  "executable": "/Users/will/workspace/deep-learning-lab/.venv/bin/python3",
   "results": [
     {
       "notebook": "01-cv-image-classification/notebooks/01-lenet-mnist.ipynb",
       "status": "passed",
       "run_mode": "Default classroom training parameters",
-      "seconds": 4.95,
-      "code_cells": 9,
-      "output_items": 13,
-      "png_outputs": 3
+      "seconds": 6.31,
+      "code_cells": 17,
+      "output_items": 21,
+      "png_outputs": 5
     },
     {
       "notebook": "01-cv-image-classification/notebooks/02-lenet-cifar10.ipynb",
       "status": "passed",
       "run_mode": "Default classroom training parameters",
-      "seconds": 6.16,
-      "code_cells": 9,
-      "output_items": 13,
-      "png_outputs": 3
+      "seconds": 7.43,
+      "code_cells": 17,
+      "output_items": 21,
+      "png_outputs": 5
     },
     {
       "notebook": "01-cv-image-classification/notebooks/03-resnet-cifar10.ipynb",
       "status": "passed",
       "run_mode": "Default classroom training parameters",
-      "seconds": 78.57,
-      "code_cells": 9,
-      "output_items": 13,
-      "png_outputs": 3
+      "seconds": 80.17,
+      "code_cells": 17,
+      "output_items": 21,
+      "png_outputs": 5
     },
     {
       "notebook": "01-cv-image-classification/notebooks/04-lenet-custom-data.ipynb",
       "status": "passed",
       "run_mode": "Default classroom training parameters",
-      "seconds": 5.47,
-      "code_cells": 9,
-      "output_items": 14,
-      "png_outputs": 3
+      "seconds": 6.57,
+      "code_cells": 17,
+      "output_items": 22,
+      "png_outputs": 5
     }
   ]
 }

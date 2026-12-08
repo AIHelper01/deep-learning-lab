@@ -2,13 +2,13 @@
   "group": "pytorch",
   "language": "en",
   "python": "3.12.12",
-  "executable": "/Users/will/env_dl_uv/.venv/bin/python",
+  "executable": "/Users/will/workspace/deep-learning-lab/.venv/bin/python3",
   "results": [
     {
       "notebook": "03-nlp-sentiment-analysis/notebooks/pytorch/01-nlp-overview.ipynb",
       "status": "passed",
       "run_mode": "Default classroom training parameters",
-      "seconds": 0.86,
+      "seconds": 0.96,
       "code_cells": 3,
       "output_items": 3,
       "png_outputs": 0
@@ -17,7 +17,7 @@
       "notebook": "03-nlp-sentiment-analysis/notebooks/pytorch/02-word-embeddings.ipynb",
       "status": "passed",
       "run_mode": "Default classroom training parameters",
-      "seconds": 13.68,
+      "seconds": 14.37,
       "code_cells": 7,
       "output_items": 11,
       "png_outputs": 1
@@ -26,7 +26,7 @@
       "notebook": "03-nlp-sentiment-analysis/notebooks/pytorch/03-lstm-sentiment.ipynb",
       "status": "passed",
       "run_mode": "Default classroom training parameters",
-      "seconds": 122.86,
+      "seconds": 191.65,
       "code_cells": 8,
       "output_items": 12,
       "png_outputs": 1
@@ -35,7 +35,7 @@
       "notebook": "03-nlp-sentiment-analysis/notebooks/pytorch/04-pretrained-english-sentiment.ipynb",
       "status": "passed",
       "run_mode": "Default classroom training parameters",
-      "seconds": 15.2,
+      "seconds": 8.98,
       "code_cells": 3,
       "output_items": 5,
       "png_outputs": 0

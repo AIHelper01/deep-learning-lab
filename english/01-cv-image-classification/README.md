@@ -18,6 +18,8 @@ selection, evaluation, and inference. The custom-folder experiment also writes C
 Outputs are separated by experiment name. Use validation data for model selection; hold
 test data back for final evaluation. The default short runs prioritize teaching flow.
 
+All four lessons cover data and EDA, a forward-pass shape check, training and evaluation, error analysis, deployment preparation, and single-image inference. Each appendix includes a dashboard with an optional continued-training run.
+
 ## Relationship to the Chinese course
 
 The repository rule is that the Chinese lessons are the masters and this side is the derived mirror

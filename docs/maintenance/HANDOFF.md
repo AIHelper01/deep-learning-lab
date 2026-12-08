@@ -1,7 +1,110 @@
 # Project handoff
 
-Updated: 2026-10-19 (Asia/Shanghai). Session 21 is committed on `main` together with its entry and has not been pushed; Sessions 18, 19 and 20 are committed together as `750f381` on main and have not been pushed; Session 15 is committed on main together with its entry and has not been pushed.
+Updated: 2026-12-08 (Asia/Shanghai). The three topic entries below this line - starting with the course re-execution - are local and uncommitted; `HEAD` is `73247bc`, which already contains "Course-layout submission" and everything after it. Session 21 is committed on `main` together with its entry and has not been pushed; Sessions 18, 19 and 20 are committed together as `750f381` on main and have not been pushed; Session 15 is committed on main together with its entry and has not been pushed.
 Each earlier session states its own commit state in its closing line.
+
+## Full course re-executed in the repository root `.venv` (2026-12-08)
+
+Every current lesson notebook on both language sides (14 pairs) was executed end to end with the default
+classroom parameters in the course's own environment - the repository root uv project's `.venv` after
+`uv sync --locked` (Python 3.12.12, torch 2.14.1 on MPS, ultralytics 8.4.177, paddle 3.3.1) - and every
+`预期输出` / `Expected output` cell plus its exported figures was re-embedded from that run with
+`scripts/embed_expected_outputs.py`. All 28 rows in `english/reports/*-executed.json` now record
+`"executable": ".../deep-learning-lab/.venv/bin/python3"` instead of the retired `~/env_dl_uv` interpreter.
+Runs were serial: MPS for PyTorch/Ultralytics, CPU for Paddle and scikit-learn.
+
+What the fresh run proved and what it changed:
+
+- **Reproduced exactly:** the four image-classification lessons and the Titanic lesson (vision held-out accuracy
+  0.893 / 0.371 / 0.836 / 0.762 on both sides; Titanic SVM CV 81.46%, GridSearchCV 82.13% CV / 81.78% test,
+  pipeline 82.18%, XGBoost CV 82.38%, LightGBM CV 82.71%, ONNX predictions identical to sklearn). Only timings
+  moved. The English PyTorch LSTM scored 0.744 (0.736 before) and the Chinese one 0.834 (0.840 before): seeded,
+  but MPS reductions are not bit-reproducible, so both documents now quote this run.
+- **Genuine contradictions fixed:** in `01-cv-image-classification` the added diagnostics (sections 4.1/8.1/9/13)
+  had quoted a *separate* three-epoch small-sample run and contradicted each lesson's own test accuracy -
+  "错分总数 26" against 107 mistakes on 1,000 test images, a dashboard peak of 0.219 against a 0.901 run. They now
+  come from the same single run as the rest of the notebook, and the note cell that excused the mismatch was
+  rewritten in the four Chinese masters, the four English mirrors and the `scripts/course_en.py` translation
+  table (`build_chinese_course.py --check`: 11 mirrors OK). Quoted warning paths fold to
+  `…/deep-learning-lab/.venv/...` instead of exposing an absolute `~/env_dl_uv` path.
+- **Detection, MPS, classroom defaults, `seed=42`.** Rock-Paper-Scissors, ten epochs: Chinese 1426.10 s and
+  English 1445.70 s, both reaching test mAP50 **0.9537** / mAP50-95 **0.7601** with the single-image prediction
+  `paper` at 0.897 - previously 0.9410 / 0.7467 / 0.874. Vehicle counting, five epochs: Chinese 1142.70 s and
+  English 1144.93 s, and this time the two languages agree on every metric - test precision 0.8024, recall 0.6242,
+  mAP50 0.7017, mAP50-95 0.4012, per-epoch validation mAP50 0.4786 → 0.6599. Fine-tuned counting error is 4.25
+  vehicles/image on the four lesson images against 3.75 zero-shot, and 13 of those 17 absolute errors come from one
+  image whose 13 motorcycles are missed by both weight sets at 320 pixels. Tracking now reports 5 forward plus 1 backward crossing
+  out of 13 tracks against a ground truth of 6, so the deviation is still 0 **and** every class is attributed correctly
+  (`car` is no longer folded into `bus`); the direction split, though, was 5 forward/1 backward against a ground truth
+  of 4 forward/2 backward.
+- **Documents refreshed to this run:** both run reports
+  (`02-cv-object-detection/lessons/05-vehicle-counting-run-report.md` and its English twin),
+  `english/reports/README.md`, `summary.json`, `rps-v1-run-summary.json`, both `detection-*-executed.json`
+  environment notes, `dataset-formats-validation.json`, `README.md` / `README.zh-CN.md` / `english/README.md`
+  (which still carried literal `VEHICLE_MAP50` placeholders), the three `environment-setup` documents, the
+  embedding-script intros and both vehicle notebooks' provenance sentence.
+- **Tooling:** `tests/check-rps-import.py` asserted an exact split-count dictionary and failed on the provenance key
+  the importer adds; it now asserts the train/val/test counts plus `segmentation_lines_normalised == 0`.
+  `english/reports/saved-output-checks.json` had been written before the Chinese detection notebook was saved and
+  so still listed two problems; re-running the verifier gives 28 notebooks, 0 problems.
+
+Checks after the run, from the repository root: `english/scripts/check_course.py` (0 problems),
+`english/scripts/verify_saved_outputs.py` (28 notebooks, 0 problems), `scripts/check_parity.py`,
+`scripts/check_docs_assets.py`, `english/scripts/check_dataset_formats.py --source
+english/02-cv-object-detection/data/rock-paper-scissors-ishcs-v1` (fixture six directions + real
+186-image/204-box round trips), `tests/check-rps-import.py`, `scripts/build_english_course.py --check`,
+`scripts/build_chinese_course.py --check` and `git diff --check`. `tests/check-launcher.ps1` was **not** re-run:
+this machine has no `pwsh`, and the launcher itself was not touched.
+`02-cv-object-detection/notebooks/01-yolo11-rock-paper-scissors.ipynb` stays unexecuted by design: it drives the
+external PaddleYOLO project, and both `execute_and_save.py` and `verify_saved_outputs.py` exclude it.
+
+**Known issue, deliberately left open:** the detection setup cells set
+`YOLO_CONFIG_DIR = OUTPUT / "ultralytics-config"` before importing ultralytics but create `OUTPUT` afterwards, so on
+a fresh clone Ultralytics prints `WARNING ⚠️ user config directory ... is not writable, using '/tmp/Ultralytics'`
+(quoted in this run's saved output). The fix is one `OUTPUT.mkdir(parents=True, exist_ok=True)` above the
+environment variable, but changing the cell now would desync the code from the outputs recorded in this same run, so
+it is left for the next re-execution.
+
+中文小结：按用户要求用课程自带的本地 dl 环境（仓库根 uv 工程的 `.venv`，Python 3.12.12 + torch 2.14.1 + MPS）把中英
+两侧 14 本现行课件全部重跑（课堂默认参数、串行执行），再用 `scripts/embed_expected_outputs.py` 把真实文字输出与图片
+重新内嵌回「预期输出」。图像分类四节课与 Titanic 的数字逐位复现，说明记录可信；图像分类里原先「补充单元来自另一次
+小样本跑」造成的自相矛盾（错分 26 对比 107、面板峰值 0.219 对比 0.901）已改为同一次实跑，说明单元、`course_en.py`
+译表与英文镜像同步更新。MPS 不可逐位复现的部分（LSTM 0.840→0.834、检测 mAP 与跟踪逐类别计数）全部换成这次实测数字，
+两份实跑报告、reports 索引与 summary、README（原来还留着 `VEHICLE_MAP50` 占位符）、环境文档和内嵌脚本的说明单元都跟着
+改了。遗留两点：检测 setup 单元把 `YOLO_CONFIG_DIR` 指向尚未创建的 `outputs/ultralytics-config`，会打印回退到
+`/tmp/Ultralytics` 的告警（修法是先 `mkdir`，但会让代码与本次记录的输出不一致，留给下次重跑）；本机没有 `pwsh`，
+启动器测试未重跑（启动器本身没改）。改动均在本地，未提交、未推送。
+
+## Complete image-classification workflow (2026-12-08)
+
+The four Chinese and four English lessons now use a 13-section outline adapted from the AI
+Showcase course. The lessons cover setup, data, image EDA, model and forward-pass shapes,
+training and checkpoint selection, curves, held-out evaluation, image error analysis,
+checkpoint reload and inference settings, single-file prediction, experiment extensions,
+a summary, and a dashboard. The optional continued-training dashboard uses a separate
+checkpoint and model. The ResNet lesson retains frozen-backbone training, and the custom
+lesson retains ImageFolder classes and CSV indexes.
+
+The original classroom metrics, predictions, and figure bytes were preserved as recorded.
+New diagnostics use separate three-epoch small-sample results. Both languages were exercised
+in an isolated Python 3.12 environment, including file inference and optional continued
+training. The work is local and uncommitted.
+
+## Full bilingual course audit (2026-12-08)
+
+All 14 current Chinese/English notebook pairs have the same cell-type order and expected-output
+positions. Each edition has 166 recorded output blocks and 55 output figures. Saved text excerpts
+match the corresponding native outputs, and embedded figures match the saved image bytes.
+The two Chinese word-embedding lessons also report the Chinese plot font. The sentiment routes
+keep language-specific datasets and optional pretrained checkpoints.
+
+Aligned the English course map with all four current modules, corrected launcher defaults in
+the documentation, and added checks for output position and image counts. The Titanic builder
+now verifies the saved English mirror against the generated source. Both mirror builders,
+PowerShell launcher routing, saved-output and link checks passed. The dataset-format fixture
+passed all six directions, with both real YOLO round trips verified on 186 images and 204 boxes.
+Historical detection materials and previously uncommitted notebook edits were preserved.
+No full training run or remote push was needed for this audit.
 
 ## Course-layout submission (2026-12-08)
 

@@ -69,10 +69,11 @@ uv run jupyter lab --notebook-dir english/01-cv-image-classification/notebooks
 uv run python -m ipykernel install --user --name deep-learning-lab --display-name deep-learning-lab
 ```
 
-仓库外的 `~/env_dl_uv`（内核名 `env_dl_uv`）是本仓库现有全部「预期输出」与执行报告的实际运行环境，
-它已退役，如今只作溯源记录，不再承接任何执行；新机器也不需要它，用上面的 `.venv` 即可。英文 notebook
-自行定位 `english/COURSE_ROOT`，中文 notebook 定位仓库根的 `CHINESE_COURSE_ROOT`，因此从仓库根目录或
-`english/` 目录打开都能运行。
+本仓库现有的全部「预期输出」与 `*-executed.json` 执行报告，都是由上面这个仓库根 `.venv` 用课堂默认参数
+实跑产出的（2026-12-08，中英两侧 14 本现行课件）。仓库外的 `~/env_dl_uv`（内核名 `env_dl_uv`）已退役：
+它在 2026-10-18 用同一套锁定版本跑过同样的课件，如今只作溯源记录，不再承接任何执行，新机器也不需要它。
+英文 notebook 自行定位 `english/COURSE_ROOT`，中文 notebook 定位仓库根的 `CHINESE_COURSE_ROOT`，因此从仓库
+根目录或 `english/` 目录打开都能运行。
 
 根清单同样刻意不装 `paddlenlp` 与 `visualdl`：它们锁定 `protobuf 3.20.x` 并面向 Paddle 2.x，会与实跑验证所用的
 `paddlepaddle==3.3.1` 冲突。现行中文 Paddle 课程（`03-nlp-sentiment-analysis/notebooks/paddle/`）只用

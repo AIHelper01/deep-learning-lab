@@ -2,13 +2,13 @@
   "group": "paddle",
   "language": "en",
   "python": "3.12.12",
-  "executable": "/Users/will/env_dl_uv/.venv/bin/python",
+  "executable": "/Users/will/workspace/deep-learning-lab/.venv/bin/python3",
   "results": [
     {
       "notebook": "03-nlp-sentiment-analysis/notebooks/paddle/01-nlp-overview.ipynb",
       "status": "passed",
       "run_mode": "Default classroom training parameters",
-      "seconds": 1.0,
+      "seconds": 1.1,
       "code_cells": 3,
       "output_items": 3,
       "png_outputs": 0
@@ -17,16 +17,16 @@
       "notebook": "03-nlp-sentiment-analysis/notebooks/paddle/02-word-embeddings.ipynb",
       "status": "passed",
       "run_mode": "Default classroom training parameters",
-      "seconds": 20.08,
+      "seconds": 16.04,
       "code_cells": 7,
-      "output_items": 13,
+      "output_items": 12,
       "png_outputs": 1
     },
     {
       "notebook": "03-nlp-sentiment-analysis/notebooks/paddle/03-lstm-sentiment.ipynb",
       "status": "passed",
       "run_mode": "Default classroom training parameters",
-      "seconds": 21.24,
+      "seconds": 22.99,
       "code_cells": 8,
       "output_items": 13,
       "png_outputs": 1

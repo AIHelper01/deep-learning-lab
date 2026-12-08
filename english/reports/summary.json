@@ -1,25 +1,28 @@
 {
-  "date": "2026-10-18",
+  "date": "2026-12-08",
   "run_status": "completed",
   "notebooks_total": 14,
   "notebooks_passed": 14,
-  "scope": "13 English course notebooks have verified saved outputs; the current English and Chinese detection notebooks were re-executed end to end on official RPS v1 with the classroom default ten epochs on Apple silicon MPS. Other saved course runs remain historical.",
+  "notebooks_executed_this_run": 28,
+  "environment": "the repository root uv project's .venv (uv sync --locked): Python 3.12.12, torch 2.14.1, ultralytics 8.4.177, paddle 3.3.1. The retired ~/env_dl_uv interpreter contributed no part of this run.",
+  "scope": "All 14 English and 14 Chinese current lesson notebooks carry saved outputs from the 2026-12-08 runs in that one interpreter. Both detection lessons re-trained end to end with classroom defaults on Apple silicon MPS: official RPS v1 for ten epochs and vehicle-counting v4 for five epochs, and the two languages produced identical test metrics in both.",
   "current_detection_source": "https://universe.roboflow.com/melikeavan/rock-paper-scissors-ishcs/dataset/1",
   "real_rps_dataset": "Official v1 YOLO26 export, train 3939 images/4610 boxes, validation 338/400, test 186/204; original splits and boxes preserved.",
-  "detection_scope": "Classroom defaults: ten epochs, 320 pixels, batch 8, seed 42, device mps; all 3,939 training images. Not smoke mode.",
+  "detection_scope": "RPS lesson: ten epochs, 320 pixels, batch 8, seed 42, device mps, all 3,939 training images. Vehicle lesson: five epochs, 320 pixels, batch 8, seed 42, device mps. Neither is smoke mode.",
   "detection_runs": "rps-v1-run-summary.json",
-  "detection_test_map50": 0.9409942451806544,
-  "detection_test_map50_95": 0.7467232233704099,
+  "detection_test_map50": 0.9537154002860141,
+  "detection_test_map50_95": 0.7600674634333032,
   "python_detection": "3.12.12",
   "torch_detection": "2.14.1",
   "ultralytics_detection": "8.4.177",
   "gpu_tested": false,
   "static_checks": {
-    "files": 75,
-    "notebooks": 14,
+    "files": 86,
+    "notebooks": 15,
     "problems": 0
   },
   "saved_output_problems": 0,
+  "saved_output_notebooks": 28,
   "format_conversion_validation": "english/reports/dataset-formats-validation.json",
   "original_course_integrity": "original-course-integrity.json is historical and does not describe current documentation changes.",
   "cleanup": "No local dataset or run cleanup was performed. The superseded VOC conversion is excluded from default training.",
@@ -50,8 +53,21 @@
   },
   "device_detection": "mps",
   "detection_seconds": {
-    "en": 1161.8,
-    "zh-CN": 1163.89
+    "en": 1445.7,
+    "zh-CN": 1426.1
   },
-  "device_note": "The notebooks choose cuda, then mps, then cpu. Apple silicon MPS is verified; CUDA has not been validated. On MPS the Ultralytics determinism switch hits index_put_with_accumulate_mps, which has no deterministic implementation, so reruns agree in aggregate rather than bit for bit."
+  "device_note": "The notebooks choose cuda, then mps, then cpu. Apple silicon MPS is verified; CUDA has not been validated. On MPS the Ultralytics determinism switch hits index_put_with_accumulate_mps, which has no deterministic implementation, so reruns agree in aggregate rather than bit for bit. In the 2026-12-08 pair the two languages matched to four decimals on both detection lessons.",
+  "detection_prediction": "single test-split image predicted paper at 0.897 confidence, identical in the English and Chinese runs",
+  "vehicle_counting": {
+    "dataset": "Roboflow vehicle-counting-rtvul/vehicle-counting-tksu5 v4 (CC BY 4.0), official YOLO export",
+    "seconds": {
+      "en": 1144.93,
+      "zh-CN": 1142.7
+    },
+    "test_precision": 0.8023752089000389,
+    "test_recall": 0.6241673228962724,
+    "test_map50": 0.701672659235679,
+    "test_map50_95": 0.4012415963518254,
+    "note": "identical in both languages; counting error still dominated by one image with 13 undetected motorcycles - 13 of 17 absolute errors over the four compared images. Narrative report: english/02-cv-object-detection/lessons/05-vehicle-counting-run-report.md"
+  }
 }
