@@ -30,7 +30,7 @@ Source: [Stanford Large Movie Review Dataset](https://ai.stanford.edu/~amaas/dat
 Maas et al. (2011), *Learning Word Vectors for Sentiment Analysis*.
 
 The source contains 25,000 labeled training and 25,000 labeled test reviews.
-Both frameworks read the same prepared IMDb JSONL files under
+The PyTorch lessons read prepared IMDb JSONL files under
 `03-nlp-sentiment-analysis/data/imdb/`, with `0=negative` and `1=positive` labels. The preparation helper:
 
 1. Downloads the official archive, retaining its source URL and SHA-256.
@@ -61,7 +61,7 @@ Labeled crop inspection confirms numeric class order: 0=paper, 1=rock, 2=scissor
 From the repository root, after preparing the detection environment:
 
 ```powershell
-uv run python .\english\scripts\fetch_rps.py --archive C:/Users/will/Downloads/Rock-Paper-Scissors.v1i.yolo26.zip --class-names paper rock scissors
+uv run python .\english\scripts\fetch_rps.py --archive C:/path/to/Rock-Paper-Scissors.v1i.yolo26.zip --class-names paper rock scissors
 ```
 
 The importer extracts safely into a temporary directory, checks official v1 metadata,

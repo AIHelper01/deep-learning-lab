@@ -24,6 +24,10 @@ Thumbs.db
 !/00-ml-classification/data/titanic/
 !/00-ml-classification/data/titanic/LabeledData.csv
 !/00-ml-classification/data/titanic/UnlabeledData.csv
+!/00-ml-regression/data/
+!/00-ml-regression/data/auto-mpg.csv
+!/00-ml-regression/data/LabeledData.csv
+!/00-ml-regression/data/UnlabeledData.csv
 datasets/
 **/*.parquet
 **/*.cache
@@ -36,6 +40,9 @@ datasets/
 !**/outputs/README.md
 !**/outputs/**/
 !**/outputs/**/README.md
+# PaddleDetection upstream checkout and all staged dependencies are local only.
+**/outputs/paddle-ppyoloe/**
+**/outputs/paddle-yolo11-original/**
 *.pt
 *.pth
 *.onnx

@@ -13,11 +13,9 @@ import re
 import sys
 
 ROOT = Path(__file__).resolve().parents[1]
-CJK = re.compile(r'[\u3400-\u9fff\uf900-\ufaff]')
-# The course runner must be able to write Chinese runtime cells into the mirrored Chinese
-# course, so Chinese literals are allowed in that one tool (recorded here on purpose).
-BILINGUAL_TOOLS = {'scripts/execute_and_save.py'}
-
+CJK = re.compile(r'[\u3400-\u9fff\uf900-\ufaff\U00020000-\U000323af]')
+TEXT_FILES = {'.py', '.md', '.ipynb', '.json', '.jsonl', '.toml', '.txt',
+              '.csv', '.tsv', '.xml', '.yaml', '.yml', '.ps1', '.html', '.log', '.names'}
 
 
 def main():
@@ -25,20 +23,26 @@ def main():
     paths = []
     for directory, folders, files in os.walk(ROOT):
         folders[:] = [name for name in folders if not name.startswith('.venv')
-                      and name not in {'data', 'outputs', '__pycache__', 'logs', '.ipynb_checkpoints'}]
+                      and name != '__pycache__']
         paths.extend(Path(directory) / name for name in files)
     for path in paths:
         relative = path.relative_to(ROOT)
-        if any(part.startswith('.venv') or part in {'data','outputs','__pycache__','logs','.ipynb_checkpoints'}
+        if any(part.startswith('.venv') or part == '__pycache__'
                for part in relative.parts):
             continue
-        if not path.is_file() or path.suffix not in {'.py','.md','.ipynb','.json','.toml','.txt'}:
+        if not path.is_file() or path.suffix not in TEXT_FILES:
             continue
         if not relative.as_posix().isascii():
             problems.append(f'Non-ASCII filename: {relative}')
         text = path.read_text(encoding='utf-8')
-        if CJK.search(text) and relative.as_posix() not in BILINGUAL_TOOLS:
+        if path.suffix in {'.json', '.jsonl', '.ipynb'} and '\\u' in text:
+            text_for_scan = re.sub(r'\\u([0-9a-fA-F]{4})', lambda m: chr(int(m[1], 16)), text)
+        else:
+            text_for_scan = text
+        if CJK.search(text_for_scan):
             problems.append(f'CJK text in course source: {relative}')
+        if '.ipynb_checkpoints' in relative.parts:
+            continue
         checked += 1
         markdown = []
         if path.suffix == '.ipynb':
@@ -72,7 +76,7 @@ def main():
                 if not (path.parent/link.split('#')[0]).exists():
                     problems.append(f'Broken local link: {relative}: {link}')
     report = {'source_files_checked':checked,'notebooks':notebooks,'problems':problems,
-              'scope':'Authored course sources; virtual environments, raw data, and generated outputs excluded.'}
+              'scope':'English sources, notebooks, prepared datasets, annotations and generated text outputs. Images and binary artifacts excluded.'}
     (ROOT/'reports').mkdir(exist_ok=True)
     (ROOT/'reports/static-checks.json').write_text(json.dumps(report,indent=2)+'\n',encoding='utf-8')
     print(json.dumps(report,indent=2))

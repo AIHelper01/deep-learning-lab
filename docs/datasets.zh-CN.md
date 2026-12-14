@@ -40,7 +40,7 @@
 - **获取方式**：在 Roboflow 网页下载 v1 的 YOLO26 导出，或用个人 API key 调用导出 REST 接口取同一个包（两种方式的具体命令见 `02-cv-object-detection/data/README.md`）。下载后先放入仓库外的 DataSet 暂存区（课堂镜像 `/workspace/DataSet/yolo/`），再从暂存区导入：
 
 ```powershell
-uv run python .\english\scripts\fetch_rps.py --archive C:/Users/will/Downloads/Rock-Paper-Scissors.v1i.yolo26.zip --class-names paper rock scissors
+uv run python .\english\scripts\fetch_rps.py --archive C:/path/to/Rock-Paper-Scissors.v1i.yolo26.zip --class-names paper rock scissors
 ```
 ```bash
 # macOS/Linux，仓库根目录，仓库根环境（先 `uv sync`）
@@ -82,7 +82,7 @@ uv run python english/scripts/import_vehicle_counting.py --from-staging
 
 - **数据内容与用途**：英文影评正负情感二分类；来源提供训练 25,000 条、测试 25,000 条带标签评论，另有本课程未使用的无标签部分。用于英文 Word2Vec、Embedding 与 LSTM。
 - **来源地址**：[Stanford 数据集介绍](https://ai.stanford.edu/~amaas/data/sentiment/)、[官方压缩包](https://ai.stanford.edu/~amaas/data/sentiment/aclImdb_v1.tar.gz)。
-- **获取方式与路径**：运行英文词向量或 LSTM Notebook，由 `english/common/course_data.py` 下载到 `english/03-nlp-sentiment-analysis/data/imdb/`，生成 `train.jsonl`、`validation.jsonl`、`test.jsonl` 与 `provenance.json`，两套框架共用。
+- **获取方式与路径**：运行英文词向量或 LSTM Notebook，由 `english/common/course_data.py` 将原包下载到仓库根目录的 `data/imdb/`，在 `english/03-nlp-sentiment-analysis/data/imdb/` 生成 `train.jsonl`、`validation.jsonl`、`test.jsonl` 与 `provenance.json`，两套框架共用。
 - **处理与使用**：清除 HTML、跨划分完全重复文本、含中日韩汉字区字符或无英文词元的文本；按 seed 42 从原训练数据划出验证集。标签为 `0=负面`、`1=正面`。实际过滤数量见 provenance，课堂平衡子集数量见 Notebook；词表和 Word2Vec 只用训练集拟合。
 - **署名**：引用来源页的 Maas 等人 2011 年论文，保留压缩包 README 与相关条款。经筛选后的课堂结果不等同于未修改 IMDb 基准成绩。
 
@@ -90,7 +90,7 @@ uv run python english/scripts/import_vehicle_counting.py --from-staging
 
 - **数据内容与用途**：中文评论二分类，用于中文 NLP 教程，课程解释的标签为 `0=负面`、`1=正面`。
 - **来源地址**：[PaddleNLP 数据集实现与字段定义](https://github.com/PaddlePaddle/PaddleNLP/blob/develop/paddlenlp/datasets/chnsenticorp.py)、[课程下载包](https://bj.bcebos.com/paddlenlp/datasets/ChnSentiCorp.zip)。
-- **获取方式与路径**：中文 Notebook 自动下载解压，共用 `03-nlp-sentiment-analysis/data/ChnSentiCorp.zip` 与 `03-nlp-sentiment-analysis/data/ChnSentiCorp/`；不要同时运行两套框架的解压步骤。
+- **获取方式与路径**：中文 Notebook 自动下载解压，共用 `03-nlp-sentiment-analysis/data/ChnSentiCorp.zip` 与 `03-nlp-sentiment-analysis/data/ChnSentiCorp/`。
 - **格式与划分**：带表头的 TSV；PaddleNLP 发行包训练字段为 `label,text`，验证字段为 `qid,label,text`，测试字段为 `qid,text`，测试无真实标签。解压后核对嵌套层级及 Notebook 路径，按实际文件统计数量，不直接套用其他镜像的数据规模。无标签测试预测不能用于计算准确率，应使用带标签验证集或明确记录的带标签评估划分。
 - **课程处理与划分口径**：`common/sentiment_cn.py` 读取源 TSV，剔除不含中文的记录、跨划分去掉完全重复的文本，写出可复现的 JSONL 划分到 `03-nlp-sentiment-analysis/data/chnsentiment/{train,validation,test}.jsonl`，并把条数、剔除数量、去重数量与源文件 SHA-256 写入同目录 `provenance.json`。验证集按标签各取官方 `train.tsv` 的 20%；**最终评估使用带标签的官方 `dev.tsv`**，因为发行包的 `test.tsv` 没有标签。分词使用 jieba 词级切分且不使用停用词表。
 - **复制到本机**：源数据已在 `/workspace/DataSet/nlp/ChnSentiCorp/` 时可直接复制，避免重复下载：
@@ -115,4 +115,4 @@ uv run python english/scripts/import_vehicle_counting.py --from-staging
 
 ResNet18 的 ImageNet 权重、YOLO 权重和可选 [SST-2 微调 DistilBERT](https://huggingface.co/distilbert/distilbert-base-uncased-finetuned-sst-2-english) 属于模型资源。SST-2 与 IMDb 不同，课程不会额外下载 SST-2 进行训练；模型卡指标不能作为本地测量结果。
 
-英文缓存包括 `english/data/torch-cache/`、`english/data/huggingface/` 和 `english/02-cv-object-detection/outputs/weights/`。上课前下载数据与权重，离线分发时保留来源、版本、可用校验和、真实划分数量、类别映射和处理记录；虚拟环境按平台重新建立。数据集和训练产物继续不提交到 Git。
+英文缓存包括 `english/data/torch-cache/`、`data/huggingface/` 和 `english/02-cv-object-detection/outputs/weights/`。上课前下载数据与权重，离线分发时保留来源、版本、可用校验和、真实划分数量、类别映射和处理记录；虚拟环境按平台重新建立。数据集和训练产物继续不提交到 Git。

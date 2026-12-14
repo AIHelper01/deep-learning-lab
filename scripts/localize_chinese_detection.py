@@ -13,33 +13,7 @@ import sys
 
 ROOT = Path(__file__).resolve().parents[1]
 
-RPS_RULES = [
-    ('print("Ultralytics version:", ultralytics.__version__)',
-     'print("Ultralytics 版本：", ultralytics.__version__)'),
-    ('print("Device:", DEVICE)',
-     'print("计算设备：", DEVICE)'),
-    ('print("SMOKE TEST ONLY: COCO8 pipeline check; not hand-gesture training.")',
-     'print("这只是冒烟测试：用 COCO8 检查流程能否跑通，不是手势检测训练。")'),
-    ('print("English class mapping:", dict(enumerate(config["names"])))',
-     'print("类别映射：", dict(enumerate(config["names"])))'),
-    ('print("Validated split sizes:", counts)',
-     'print("校验后的划分规模：", counts)'),
-    ('print(f"Epochs: {EPOCHS}; image size: {IMGSZ}; smoke: {SMOKE}")',
-     'print(f"训练轮数：{EPOCHS} | 输入尺寸：{IMGSZ} | 冒烟测试：{SMOKE}")'),
-    ('print("Saved checkpoint:", best.name)',
-     'print("保存的权重：", best.name)'),
-    ('print("Expected plot not found:", curves)',
-     'print("未找到预期图表：", curves)'),
-    ('print("Expected plot not found:", figure_path)',
-     'print("未找到预期图表：", figure_path)'),
-    ('print(f"{split} mAP50: {metrics.box.map50:.4f}")',
-     'print(f"{split} 集 mAP50：{metrics.box.map50:.4f}")'),
-    ('print(f"{split} mAP50-95: {metrics.box.map:.4f}")',
-     'print(f"{split} 集 mAP50-95：{metrics.box.map:.4f}")'),
-    ('print(f"Class: {prediction.names[int(box.cls.item())]}; confidence: {float(box.conf.item()):.3f}")',
-     'print(f"类别：{prediction.names[int(box.cls.item())]}；置信度：{float(box.conf.item()):.3f}")'),
-]
-
+# RPS now derives its English notebook from the Chinese master.
 VEHICLE_RULES = [
     # The runtime-check cell is shared with the English edition through the Chinese master,
     # so its three user-visible strings need rules as well.
@@ -164,7 +138,6 @@ VEHICLE_RULES = [
 ]
 
 TARGETS = [
-    ("02-cv-object-detection/notebooks/01-yolo26-rock-paper-scissors.ipynb", RPS_RULES),
     ("02-cv-object-detection/notebooks/02-yolo26-vehicle-counting.ipynb", VEHICLE_RULES),
 ]
 

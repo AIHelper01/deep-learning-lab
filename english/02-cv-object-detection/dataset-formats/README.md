@@ -13,7 +13,7 @@ Labeled crops were visually reviewed: original ID **0=paper, 1=rock, 2=scissors*
 From the repository root, after `uv sync` described in [setup](../../docs/environment-setup.md):
 
 ```powershell
-uv run python .\english\scripts\fetch_rps.py --archive C:/Users/will/Downloads/Rock-Paper-Scissors.v1i.yolo26.zip --class-names paper rock scissors
+uv run python .\english\scripts\fetch_rps.py --archive C:/path/to/Rock-Paper-Scissors.v1i.yolo26.zip --class-names paper rock scissors
 ```
 
 macOS/Linux with the root uv environment (`uv sync` first), after staging the archive in the DataSet folder (see the
@@ -117,3 +117,16 @@ uv run python english/scripts/check_dataset_formats.py --source english/02-cv-ob
 ```
 
 The second command creates the example output folders above and refuses existing destinations. For a repeat run, choose a new empty `--output-root`; do not delete or overwrite source data.
+
+## Expected outputs and local verification
+
+Local verification passed all six conversion directions between YOLO, VOC and COCO.
+The RPS v1 test split contained 186 images and 204 boxes. Both YOLO → VOC → YOLO and
+YOLO → COCO → YOLO preserved image bytes and class identities. Bounding boxes matched
+within 0.001 pixels. Conversions write images, target-format annotations, and the
+dataset index or class mapping used by that format. The converter rejects existing output directories.
+[Measured validation report](../../reports/dataset-formats-validation.json)
+
+**Theoretical viewer output.** Load the export for the selected format to see the
+corresponding images, boxes and classes. Compare the same image across formats to
+check box placement and class labels.

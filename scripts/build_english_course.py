@@ -26,6 +26,8 @@ import sys
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 
+from auto_mpg_en import LINE_EN as AUTO_MPG_LINE_EN
+from auto_mpg_en import MD_EN as AUTO_MPG_MD_EN
 from titanic_en import LINE_EN as TITANIC_LINE_EN
 from titanic_en import MD_EN as TITANIC_MD_EN
 
@@ -34,6 +36,7 @@ CJK = re.compile(r"[\u3400-\u9fff\uf900-\ufaff]")
 GENERATED_TAGS = {"course-runtime-info", "course-expected-output"}
 # 中文母本 -> 该课的英文译文表。新增中文母本课时在这里登记一张新表。
 TABLES = {
+    "00-ml-regression/notebooks/01_Auto-MPG-Regression.ipynb": {"md": AUTO_MPG_MD_EN, "line": AUTO_MPG_LINE_EN},
     "00-ml-classification/notebooks/01_Titanic-Case.ipynb": {
         "md": TITANIC_MD_EN,
         "line": TITANIC_LINE_EN,

@@ -1,0 +1,34 @@
+{
+  "run_date_local": "2026-12-14",
+  "model": "Ultralytics YOLO11n",
+  "platform": "Apple Silicon macOS",
+  "dataset": "rock-paper-scissors-ishcs-v1",
+  "training_images": 128,
+  "validation_images": 338,
+  "test_images": 186,
+  "epochs": 3,
+  "imgsz": 320,
+  "cls_remap": false,
+  "reason": "COCO tool scissors and RPS scissors gesture share a name but differ in meaning.",
+  "results": [
+    {
+      "language": "zh-CN",
+      "device": "mps",
+      "map50": 0.24685244156105046,
+      "map50_95": 0.13730574912759227,
+      "cohort_sha256": "5aa195bf427c39778019d28282ebac4bc7ec2ba732ca13e772bb852f7b3a2cba",
+      "original_model_same_photo": "[('person', 0.952)]",
+      "fine_tuned_same_photo": "20220216_221550_jpg.rf.e6e8f9f810374c8510b5232411723992.jpg | boxes shown: 7\nrock confidence 0.823\n  No ground-truth box with this class on this image.\nrock confidence 0.597\n  No ground-truth box with this class on this image.\nscissors confidence 0.568\n  Intersection 62252.0 px\u00b2 / union 191966.0 px\u00b2 = IoU 0.324\nrock confidence 0.459\n  No ground-truth box with this class on this image.\nrock confidence 0.331\n  No ground-truth box with this class on this image.\npaper confidence 0.272\n  No ground-truth box with this class on this image.\nscissors confidence 0.266\n  Intersection 62252.0 px\u00b2 / union 128244.4 px\u00b2 = IoU 0.485"
+    },
+    {
+      "language": "en",
+      "device": "mps",
+      "map50": 0.24685244156105046,
+      "map50_95": 0.13730574912759227,
+      "cohort_sha256": "5aa195bf427c39778019d28282ebac4bc7ec2ba732ca13e772bb852f7b3a2cba",
+      "original_model_same_photo": "[('person', 0.952)]",
+      "fine_tuned_same_photo": "20220216_221550_jpg.rf.e6e8f9f810374c8510b5232411723992.jpg | boxes shown: 7\nrock confidence 0.823\n  No ground-truth box with this class on this image.\nrock confidence 0.597\n  No ground-truth box with this class on this image.\nscissors confidence 0.568\n  Intersection 62252.0 px\u00b2 / union 191966.0 px\u00b2 = IoU 0.324\nrock confidence 0.459\n  No ground-truth box with this class on this image.\nrock confidence 0.331\n  No ground-truth box with this class on this image.\npaper confidence 0.272\n  No ground-truth box with this class on this image.\nscissors confidence 0.266\n  Intersection 62252.0 px\u00b2 / union 128244.4 px\u00b2 = IoU 0.485"
+    }
+  ],
+  "limits": "Short teaching run on the original source splits; not a comparison with YOLO26 defaults."
+}

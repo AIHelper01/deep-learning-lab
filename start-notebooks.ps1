@@ -3,7 +3,7 @@
 param(
     [ValidateSet('en', 'zh-CN')]
     [string]$Language = 'zh-CN',
-    [ValidateSet('vision', 'pytorch', 'paddle', 'detection', 'ml')]
+    [ValidateSet('vision', 'pytorch', 'detection', 'ml', 'regression')]
     [string]$Module = 'vision',
     [switch]$DryRun
 )
@@ -13,18 +13,14 @@ $ErrorActionPreference = 'Stop'
 # editions share the root .venv, so `uv sync` once and every module runs.
 $modulePaths = @{
     ml = '00-ml-classification'
+    regression = '00-ml-regression'
     vision = '01-cv-image-classification'
     pytorch = '03-nlp-sentiment-analysis'
-    paddle = '03-nlp-sentiment-analysis'
     detection = '02-cv-object-detection'
 }
 $sideRoot = if ($Language -eq 'en') { Join-Path $PSScriptRoot 'english' } else { $PSScriptRoot }
 $moduleRoot = Join-Path $sideRoot $modulePaths[$Module]
 $notebookRoot = Join-Path $moduleRoot 'notebooks'
-if ($Module -in @('pytorch', 'paddle')) {
-    $notebookRoot = Join-Path $notebookRoot $Module
-}
-
 if ($DryRun) {
     [pscustomobject]@{
         Language = $Language

@@ -1,0 +1,2 @@
+# Preserve the published checksum and original CRLF bytes.
+/00-ml-regression/data/auto-mpg.csv -text whitespace=cr-at-eol

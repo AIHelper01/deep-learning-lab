@@ -1,0 +1,140 @@
+{
+  "run_date_local": "2026-12-14",
+  "platform": "Apple Silicon macOS",
+  "dataset": {
+    "source": "https://universe.roboflow.com/melikeavan/rock-paper-scissors-ishcs",
+    "version": 1,
+    "source_identity_verified": true,
+    "archive_sha256": "2cf65dffbaa92483bbf99e7903f7c23c934ccf57d1cb097a66b7d38eadac0e59",
+    "version_url": "https://universe.roboflow.com/melikeavan/rock-paper-scissors-ishcs/dataset/1",
+    "source_class_names": [
+      "0",
+      "1",
+      "2"
+    ],
+    "class_order": [
+      "paper",
+      "rock",
+      "scissors"
+    ],
+    "splits": {
+      "train": {
+        "images": 3939,
+        "boxes": 4610
+      },
+      "val": {
+        "images": 338,
+        "boxes": 400
+      },
+      "test": {
+        "images": 186,
+        "boxes": 204
+      },
+      "segmentation_lines_normalised": 0
+    },
+    "transformations": "Verified semantic names assigned at original IDs; annotations and source splits preserved without clipping.",
+    "license": "CC BY 4.0"
+  },
+  "used_images": {
+    "train": 128,
+    "valid": 338,
+    "test": 186
+  },
+  "used_boxes": {
+    "train": 149,
+    "valid": 400,
+    "test": 204
+  },
+  "cohort_sha256": "5aa195bf427c39778019d28282ebac4bc7ec2ba732ca13e772bb852f7b3a2cba",
+  "ultralytics": {
+    "map50": 0.12818791735633814,
+    "map50_95": 0.05821206432780635,
+    "device": "mps",
+    "imgsz": 320,
+    "epochs": 1,
+    "seed": 42,
+    "ultralytics_version": "8.4.177",
+    "demo": {
+      "image": "20220216_221550_jpg.rf.e6e8f9f810374c8510b5232411723992.jpg",
+      "class": "scissors",
+      "confidence": 0.52309250831604,
+      "iou": 0.4234069572479652
+    },
+    "pretrained_bus_photo": {
+      "bus": 0.881,
+      "people": [
+        0.872,
+        0.861,
+        0.846,
+        0.656
+      ]
+    },
+    "same_photo_prior_full_data": {
+      "epochs": 10,
+      "class": "scissors",
+      "confidence": 0.793,
+      "intersection_px2": 61312.3,
+      "union_px2": 63408.0,
+      "iou": 0.967
+    }
+  },
+  "paddle": {
+    "metrics": {
+      "ap50": 0.0017701139891100764,
+      "ap50_95": 0.0004047498323476281
+    },
+    "epochs": 6,
+    "image_size": 320,
+    "checkpoint": "weights/model_final.pdparams",
+    "paddle_detection_revision": "b25522a0f4bde8c80603f3ba5e3472059972e3b5",
+    "pretrained_sha256": "9ab2b1fb7ddec42a0bb6cb544b0ac627c2d0054f0655bf402cf7c8f4def3219c",
+    "counts": {
+      "train": 128,
+      "valid": 338,
+      "test": 186
+    },
+    "cohort_sha256": "5aa195bf427c39778019d28282ebac4bc7ec2ba732ca13e772bb852f7b3a2cba",
+    "demo": {
+      "image": "20220216_221550_jpg.rf.e6e8f9f810374c8510b5232411723992.jpg",
+      "threshold": 0.25,
+      "true_classes": [
+        "scissors"
+      ],
+      "count_above_threshold": 0,
+      "shown": 0,
+      "predictions": [],
+      "highest_raw_score": 0.1242
+    },
+    "device": "cpu",
+    "framework_version": "3.3.1",
+    "model": "PP-YOLOE+ S",
+    "notebook_execution": "Both language notebooks replay the same actual trainer run; fresh runs are supported.",
+    "train_only_diagnostic": {
+      "counts": {
+        "train": 12
+      },
+      "metrics": {
+        "ap50": 1.0,
+        "ap50_95": 0.9327793493635077
+      },
+      "epochs": 20,
+      "image_size": 160,
+      "evaluation_split": "train",
+      "cohort_sha256": "98b0392a390d93d1fbd6661af1098bafbb30d127acf623ced76f2c638df14017"
+    },
+    "pretrained_bus_photo": {
+      "bus": 0.8982532024383545,
+      "people": [
+        0.926417350769043,
+        0.9230062961578369,
+        0.9101027250289917,
+        0.6612161993980408
+      ]
+    }
+  },
+  "limits": [
+    "The source split contains near-duplicates.",
+    "Different models, schedules and evaluators; not a framework benchmark.",
+    "The brief Paddle run provides end-to-end pipeline evidence, not a production-quality detector."
+  ]
+}

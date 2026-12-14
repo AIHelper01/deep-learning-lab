@@ -1,0 +1,240 @@
+{
+  "backend": "PaddleYOLO YOLO11-s",
+  "source_commit": "d33257e0b91566006807094a7ea7c09a0a5491be",
+  "official_weight_sha256": "53d24eb97f1fcb20acda0f265e3949423f8f46209c465ea7c2860fc8f953fa7a",
+  "date": "2026-12-14",
+  "runtime": "PaddlePaddle 3.3.1; Python 3.12.12; Apple Silicon CPU",
+  "dataset": {
+    "archive_sha256": "a64a1ee10c96eddc62a61f86dd01f04ae2d50c33c7653294adf0228057cd63d1",
+    "images_in_archive": 6455,
+    "excluded_empty_xml": 2516,
+    "clipped_boxes": 709,
+    "seed": 42,
+    "grouping": "Roboflow suffix stripped and exact JPEG SHA-256; anchor group assigned to validation",
+    "historical_split": false,
+    "splits": {
+      "train": {
+        "images": 3543,
+        "source_groups": 1145,
+        "boxes": {
+          "Rock": 1739,
+          "Paper": 1212,
+          "Scissors": 1190
+        }
+      },
+      "valid": {
+        "images": 396,
+        "source_groups": 129,
+        "boxes": {
+          "Rock": 185,
+          "Paper": 137,
+          "Scissors": 147
+        }
+      },
+      "smoke": {
+        "images": 192,
+        "source_groups": 179,
+        "boxes": {
+          "Rock": 73,
+          "Paper": 71,
+          "Scissors": 73
+        }
+      }
+    },
+    "validation_example": "Photo-on-2-16-22-at-10-19-AM-9_jpg.rf.79e2cf3a561a19b33a74e9ea9477df76.jpg"
+  },
+  "full": {
+    "train": "train",
+    "epochs": 1,
+    "imgsz": 192,
+    "batch": 4,
+    "device": "CPU",
+    "frozen": "stem and first CSP stage",
+    "validation_source": "training-time validation; checkpoint reloaded in a new process for sample inference",
+    "validation_images": 396,
+    "AP50": "0.303",
+    "AP50_95": "0.178",
+    "example": {
+      "image": "Photo-on-2-16-22-at-10-19-AM-9_jpg.rf.79e2cf3a561a19b33a74e9ea9477df76.jpg",
+      "confidence_threshold": 0.2,
+      "ground_truth": [
+        {
+          "image_id": 2261,
+          "category_id": 1,
+          "bbox": [
+            444,
+            152,
+            102,
+            126
+          ],
+          "area": 12852,
+          "iscrowd": 0,
+          "id": 192
+        }
+      ],
+      "pretrained": [
+        {
+          "image_id": 0,
+          "category_id": 1,
+          "bbox": [
+            91.6809310913086,
+            152.926025390625,
+            516.8774795532227,
+            486.423828125
+          ],
+          "score": 0.9488340020179749,
+          "label": "person"
+        },
+        {
+          "image_id": 0,
+          "category_id": 85,
+          "bbox": [
+            148.8019256591797,
+            220.17445373535156,
+            74.61297607421875,
+            137.00990295410156
+          ],
+          "score": 0.22920836508274078,
+          "label": "clock"
+        }
+      ],
+      "finetuned": [
+        {
+          "image_id": 0,
+          "category_id": 1,
+          "bbox": [
+            442.0010070800781,
+            153.37071228027344,
+            93.26364135742188,
+            118.78770446777344
+          ],
+          "score": 0.2673988342285156,
+          "label": "Rock"
+        }
+      ],
+      "best_iou_same_class": 0.8282329127345374
+    },
+    "checkpoint_sha256": "21434ad9f78f0168615cadb938db2c5e41970a072800c948a415160936f2b662",
+    "train_images": 3543,
+    "optimization_steps": 886,
+    "warmup_steps": 266,
+    "first_logged_loss": 27.902376,
+    "last_logged_loss": 15.634245,
+    "training_seconds_from_first_logged_step_to_checkpoint": 247,
+    "checkpoint": "02-cv-object-detection/outputs/paddle-yolo11-original/full-192-1ep/weights/rps_yolo11s/model_final.pdparams"
+  },
+  "smoke": {
+    "train": "smoke",
+    "epochs": 3,
+    "imgsz": 192,
+    "batch": 4,
+    "device": "CPU",
+    "frozen": "stem and first CSP stage",
+    "validation_images": 396,
+    "AP50": "0.004",
+    "AP50_95": "0.002",
+    "example": {
+      "image": "Photo-on-2-16-22-at-10-19-AM-9_jpg.rf.79e2cf3a561a19b33a74e9ea9477df76.jpg",
+      "confidence_threshold": 0.2,
+      "ground_truth": [
+        {
+          "image_id": 2261,
+          "category_id": 1,
+          "bbox": [
+            444,
+            152,
+            102,
+            126
+          ],
+          "area": 12852,
+          "iscrowd": 0,
+          "id": 192
+        }
+      ],
+      "pretrained": [
+        {
+          "image_id": 0,
+          "category_id": 1,
+          "bbox": [
+            91.6809310913086,
+            152.926025390625,
+            516.8774795532227,
+            486.423828125
+          ],
+          "score": 0.9488340020179749
+        },
+        {
+          "image_id": 0,
+          "category_id": 85,
+          "bbox": [
+            148.8019256591797,
+            220.17445373535156,
+            74.61297607421875,
+            137.00990295410156
+          ],
+          "score": 0.22920836508274078
+        }
+      ],
+      "finetuned": [],
+      "best_iou_same_class": null
+    },
+    "checkpoint_sha256": "27c29ba84625e6e92b4edbf6ed2a18aad982d929caa07485b789cb09ea53e6e6",
+    "train_images": 192,
+    "optimization_steps": 144,
+    "warmup_steps": 14,
+    "validation_source": "fresh checkpoint reload; matches the rounded training-time AP"
+  },
+  "scope": "New source-grouped validation split on the original VOC archive. No independent test split.",
+  "audit": {
+    "checkpoint_reload": {
+      "images": 396,
+      "AP50": 0.302611,
+      "AP50_95": 0.178469,
+      "rounded_metrics_match_original": true
+    },
+    "classes": [
+      {
+        "label": "Rock",
+        "validation_boxes": 185,
+        "AP50": 0.370224,
+        "AP50_95": 0.232432
+      },
+      {
+        "label": "Paper",
+        "validation_boxes": 137,
+        "AP50": 0.266802,
+        "AP50_95": 0.143277
+      },
+      {
+        "label": "Scissors",
+        "validation_boxes": 147,
+        "AP50": 0.270807,
+        "AP50_95": 0.159698
+      }
+    ],
+    "near_duplicate_screen": {
+      "grayscale_size": 32,
+      "resize": "bicubic",
+      "compare_horizontal_mirror": true,
+      "maximum_mean_pixel_distance_0_to_255": 5,
+      "flagged_validation_images": 30,
+      "of": 396,
+      "interpretation": "Candidate cross-split near duplicates; not a count of confirmed duplicate images. Adjacent video frames can cross splits.",
+      "examples": [
+        {
+          "validation_id": 925,
+          "validation_file": "IMG_5636_MOV-19_jpg.rf.441523860fa79b4a8526643140646726.jpg",
+          "train_file": "IMG_5636_MOV-18_jpg.rf.382bb665a8c07e3062ec30be3215b2b1.jpg",
+          "mean_pixel_distance_0_to_255": 0.706055
+        },
+        {
+          "validation_id": 5332,
+          "validation_file": "youtube-123_jpg.rf.d31335aacc0c0cc608d1bf6e10f1a184.jpg",
+          "train_file": "youtube-125_jpg.rf.7d8268bf865e8f1a2354013b2c24ff5c.jpg",
+          "mean_pixel_distance_0_to_255": 0.000977
+        }
+      ]
+    },
+    "validation_annotation_sha256": "f7bcc82b32d7aeb616ad7642728ef4e3148323fcb2c95d951a82630220bf278b"
+  }
+}

@@ -1,18 +1,15 @@
-# Learning path
+# Learning Paths
 
-English mirror · [中文（母本）](learning-path.zh-CN.md)
+[English use cases](../english/README.md) · [中文](learning-path.zh-CN.md)
 
-1. [LeNet on MNIST](../english/01-cv-image-classification/notebooks/01-lenet-mnist.ipynb): inspect data, understand tensor shapes, train, evaluate, save and reload a model.
-2. [LeNet on CIFAR-10](../english/01-cv-image-classification/notebooks/02-lenet-cifar10.ipynb): move to color images.
-3. [ResNet18 on CIFAR-10](../english/01-cv-image-classification/notebooks/03-resnet-cifar10.ipynb): transfer learning and validation checkpoint selection.
-4. Choose [object detection](../english/02-cv-object-detection/README.md) or [sentiment analysis](../english/03-nlp-sentiment-analysis/README.md). Neither branch requires the other.
+| I want to learn | Suggested route |
+| --- | --- |
+| Make predictions from tables | [Auto MPG regression](../english/00-ml-regression/README.md) → [Titanic classification](../english/00-ml-classification/README.md). Both 00 lessons stand alone. Starting with regression makes the difference between error size and a wrong label easier to see. |
+| Use images and video | [MNIST digits](../english/01-cv-image-classification/notebooks/01-lenet-mnist.ipynb) → [Color images and transfer learning](../english/01-cv-image-classification/README.md) → [YOLO11n gestures](../english/02-cv-object-detection/notebooks/01-yolo11-rock-paper-scissors.ipynb) → [YOLO26 vehicle crossings](../english/02-cv-object-detection/notebooks/02-yolo26-vehicle-counting.ipynb). Recognize a category, locate objects, then count events across frames. |
+| Read sentiment from text | [Tokenization](../english/03-nlp-sentiment-analysis/notebooks/01-nlp-overview.ipynb) → [Word vectors](../english/03-nlp-sentiment-analysis/notebooks/02-word-embeddings.ipynb) → [LSTM contextual encoding](../english/03-nlp-sentiment-analysis/notebooks/03-lstm-sentiment.ipynb). The PyTorch route does not require vision first. |
 
-Custom image folders, the compact MNIST archive, and pretrained DistilBERT are optional. For NLP, finish one framework route before comparing PyTorch with Paddle.
+## When is an experiment complete?
 
-An experiment is complete when you can explain inputs and outputs, reproduce preprocessing and training, report evaluation metrics, inspect failures, and verify reloaded predictions. Align splits, preprocessing, epochs, and pretrained weights before comparing models.
+Explain the input, output and ground truth. Keep training, model selection and final evaluation data separate. Pick a metric that matches the task and inspect one failure. If the lesson saves a model or pipeline, reload it and verify a prediction. Say what stayed fixed and what changed in any comparison. Unlabeled inputs can produce predictions, not an accuracy score.
 
-For Chinese explanations and Chinese sentiment data, use the [Chinese course](../README.zh-CN.md). Language editions are separate experiments, not interchangeable datasets.
-
-## Parallel data topic
-
-Study [YOLO / VOC / COCO conversion and Xiaotudui Labs inspection](../english/02-cv-object-detection/dataset-formats/README.md) independently of the model-training route.
+[Annotation formats and visual inspection](../english/02-cv-object-detection/dataset-formats/README.md) can be studied on its own. For custom image folders, the training dashboard or a pretrained sentiment model, use the optional paths in the module guides.

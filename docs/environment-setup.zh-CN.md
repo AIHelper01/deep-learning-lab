@@ -2,7 +2,7 @@
 
 # 环境准备
 
-全课只需要一个环境：**仓库根本身就是一个 uv 工程**（`pyproject.toml` + `uv.lock` + `.python-version`），在根目录 `uv sync` 一次就装齐图像分类、目标检测（含车流量统计）、数据格式专题、PyTorch NLP、Paddle NLP 与经典机器学习课，中英两侧共用同一个 `.venv`（见下方「一门课一个内核」）。模块目录不再各自保存 `pyproject.toml`、`uv.lock` 或 `requirements.txt`。中英文目标检测统一采用 YOLO26n，旧 PaddleYOLO 仅供历史对照。
+全课只需要一个环境：**仓库根本身就是一个 uv 工程**（`pyproject.toml` + `uv.lock` + `.python-version`），在根目录 `uv sync` 一次就装齐图像分类、目标检测（含车流量统计）、数据格式专题、PyTorch NLP 与经典机器学习课，中英两侧共用同一个 `.venv`（见下方「一门课一个内核」）。模块目录不再各自保存 `pyproject.toml`、`uv.lock` 或 `requirements.txt`。中英文目标检测统一采用 YOLO26n，旧 PaddleYOLO 仅供历史对照。
 
 ## YOLO26 检测（中英文共用环境）
 
@@ -32,7 +32,6 @@ uv sync --locked                                          # macOS / Linux
 ```powershell
 .\start-notebooks.ps1                                     # 默认：中文 / 图像分类（母本）
 .\start-notebooks.ps1 -Module pytorch                     # 中文 / NLP（PyTorch）
-.\start-notebooks.ps1 -Module paddle                      # 中文 / NLP（Paddle）
 .\start-notebooks.ps1 -Module detection                   # 中文 / 目标检测
 .\start-notebooks.ps1 -Language en -Module vision         # 英文课程
 .\start-notebooks.ps1 -DryRun                             # 只看路由，不装不启动
@@ -76,8 +75,7 @@ uv run python -m ipykernel install --user --name deep-learning-lab --display-nam
 根目录或 `english/` 目录打开都能运行。
 
 根清单同样刻意不装 `paddlenlp` 与 `visualdl`：它们锁定 `protobuf 3.20.x` 并面向 Paddle 2.x，会与实跑验证所用的
-`paddlepaddle==3.3.1` 冲突。现行中文 Paddle 课程（`03-nlp-sentiment-analysis/notebooks/paddle/`）只用
-`paddlepaddle` + `gensim`，在本环境可直接运行。
+`paddlepaddle==3.3.1` 冲突。原版 PaddleYOLO 目标检测课仍保留；情感分类只使用 PyTorch。
 
 ## 设备选择
 
@@ -93,9 +91,9 @@ DEVICE = torch.device(
 
 两本检测 Notebook 把 `DEVICE` 保留为字符串，因为 Ultralytics 直接接收同样的三个取值
 （`"cuda"`、`"mps"`、`"cpu"`）；预训练模型单元把同一个值传给 `pipeline(..., device=DEVICE)`。
-Apple 芯片的 Mac 无需改代码即可用 MPS 训练，报告仍会写明实际运行设备。Paddle 课程保持
-`paddle.set_device("gpu" if paddle.is_compiled_with_cuda() else "cpu")`，因为锁定的
-`paddlepaddle==3.3.1` 没有 MPS 后端（`paddle.set_device("mps")` 会报错），macOS 上 Paddle 单元跑在 CPU。
+Apple 芯片的 Mac 无需改代码即可用 MPS 训练，报告仍会写明实际运行设备。PaddleYOLO 课保留 CPU／CUDA 路径；Paddle 的设备选择可用
+`paddle.set_device("gpu" if paddle.is_compiled_with_cuda() and paddle.device.cuda.device_count() else "cpu")`，因为锁定的
+`paddlepaddle==3.3.1` 没有 MPS 后端（`paddle.set_device("mps")` 会报错），macOS 上的 PaddleYOLO 课堂验证在 CPU 上运行。
 
 Ultralytics 的训练入口在 `deterministic=True`（默认值）时会调用
 `torch.use_deterministic_algorithms(True, warn_only=True)`。Apple 芯片上自动微分算子
@@ -107,7 +105,7 @@ Ultralytics 的训练入口在 `deterministic=True`（默认值）时会调用
 
 | 目的 | 命令（仓库根目录） |
 |---|---|
-| 整本执行并保留真实输出 | `uv run python english/scripts/execute_and_save.py --group vision\|pytorch\|paddle\|detection\|ml [--language zh-CN] [--notebook <名>] [--cwd root\|notebook\|module]` |
+| 整本执行并保留真实输出 | `uv run python english/scripts/execute_and_save.py --group vision\|pytorch\|detection\|ml [--language zh-CN] [--notebook <名>] [--cwd root\|notebook\|module]` |
 | 把实跑结果写回 notebook（`预期输出` + `assets` 图片） | `uv run python scripts/embed_expected_outputs.py [--module <模块>] [--notebook <名>] [--include-archive] [--include-legacy]` |
 | 由中文母本派生英文镜像 | `uv run python scripts/build_english_course.py [--check] [--force]` |
 | 由中文母本派生视觉/NLP 英文镜像 | `uv run python scripts/build_chinese_course.py [--check] [--force]` |
@@ -119,6 +117,8 @@ Ultralytics 的训练入口在 `deterministic=True`（默认值）时会调用
 
 设置 `COURSE_SMOKE=1` 会把实验换成流程检查（检测用 COCO8、ResNet 用随机权重），其分数不代表模型质量；
 `COURSE_EPOCHS=<n>` 同理，报告里必须写明运行配置。
+
+用 Jupyter 执行脚本运行 `COURSE_SMOKE=1` 时，诊断 Notebook 和报告另存在所选语言侧的 `outputs/notebook-smoke/`，不覆盖正式文件。支持诊断权重的模块单独保存其产物。`--resume` 先检查课件原文、依赖锁、辅助脚本、配置和本地输入清单，再决定是否复用旧结果。
 
 课程 notebook 默认以仓库根目录为工作目录（`--cwd root`）。
 

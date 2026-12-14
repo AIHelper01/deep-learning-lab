@@ -1,4 +1,4 @@
-"""Author the Chinese vehicle-counting (traffic flow) lesson notebook."""
+"""Historical authoring snapshot. The current Chinese notebook is the source of truth."""
 from pathlib import Path
 import json
 
@@ -90,7 +90,7 @@ code('''
     CHINESE_ROOT = COURSE.parent if (COURSE.parent / "CHINESE_COURSE_ROOT").is_file() else None
     if CHINESE_ROOT is not None:
         sys.path.insert(0, str(CHINESE_ROOT / "common"))
-    os.environ.setdefault("HF_HOME", str(COURSE / "data" / "huggingface"))
+    os.environ.setdefault("HF_HOME", str(COURSE.parent / "data" / "huggingface"))
     os.environ.setdefault("TORCH_HOME", str(COURSE / "data" / "torch-cache"))
 '''),
 code('''

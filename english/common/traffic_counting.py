@@ -6,6 +6,7 @@ vehicle plus a crossing test. These helpers are deliberately small and dependenc
 notebook can show every step.
 """
 from collections import Counter, defaultdict
+from csv import DictReader
 from math import hypot, isfinite
 from pathlib import Path
 
@@ -62,6 +63,7 @@ class LineCrossingCounter:
     The anchor is the bottom-centre of the box, i.e. where the vehicle touches the road, which
     behaves better than the box centre on perspective views. The first effective crossing of
     each track counts once in its observed direction. Contacts with the line are neutral.
+    A change of side counts only when the motion intersects the segment between endpoints.
     """
 
     def __init__(self, line, vehicle_classes=VEHICLE_CLASSES, *, deadband_px=1.0):
@@ -79,6 +81,7 @@ class LineCrossingCounter:
         self.counted = {}
         self.per_class = defaultdict(Counter)
         self.last_event = {}
+        self.events = []
         self.direction_names = {+1: 'forward', -1: 'backward'}
 
     def update(self, frame_index, timestamp, boxes, names):
@@ -98,15 +101,27 @@ class LineCrossingCounter:
                 continue  # Keep the last known side while the anchor is on the line.
             current = 1 if distance > 0 else -1
             previous = self.previous.get(track_id)
-            self.previous[track_id] = current
+            self.previous[track_id] = (current, anchor, distance)
             if track_id in self.counted or previous is None:
                 continue
-            if previous != current:
-                direction = current
-                self.counted[track_id] = direction
-                self.per_class[direction][label] += 1
-                self.last_event[direction] = {'class': label, 'track_id': track_id,
-                                              'frame': frame_index, 'timestamp': timestamp}
+            previous_side, previous_anchor, previous_distance = previous
+            if previous_side == current:
+                continue
+            # Interpolate between the two stable positions to find the intersection.
+            # A change of side on the infinite extension is not a segment crossing.
+            t = previous_distance / (previous_distance - distance)
+            ix = previous_anchor[0] + t * (anchor[0] - previous_anchor[0])
+            iy = previous_anchor[1] + t * (anchor[1] - previous_anchor[1])
+            (x0, y0), (x1, y1) = self.line
+            fraction = ((ix - x0) * (x1 - x0) + (iy - y0) * (y1 - y0)) / self.line_length**2
+            if not -1e-9 <= fraction <= 1 + 1e-9:
+                continue
+            self.counted[track_id] = current
+            self.per_class[current][label] += 1
+            event = {'class': label, 'track_id': track_id, 'frame': frame_index,
+                     'timestamp': timestamp, 'direction': self.direction_names[current]}
+            self.events.append(event)
+            self.last_event[current] = event
         return self.summary()
 
     def summary(self):
@@ -118,7 +133,9 @@ class LineCrossingCounter:
         for direction, label in self.direction_names.items():
             if direction in self.last_event:
                 result[label]['last_crossing'] = self.last_event[direction]
-        result['unique_vehicles_seen'] = len(self.counted)
+        result['unique_vehicles_seen'] = len(self.counted)  # legacy key: counted IDs, not all observations
+        result['tracks_counted'] = len(self.counted)
+        result['events'] = list(self.events)
         result['tracks_observed'] = len(self.observed)
         return result
 
@@ -215,3 +232,54 @@ def image_count_errors(expected, predicted):
     names = expected.keys() | predicted.keys()
     return (abs(sum(expected.values()) - sum(predicted.values())),
             {name: abs(expected.get(name, 0) - predicted.get(name, 0)) for name in sorted(names)})
+
+
+def load_crossing_annotations(path, frames_analysed, classes=VEHICLE_CLASSES):
+    """Read human-labeled events from a CSV; the header alone declares zero events."""
+    labels = []
+    with Path(path).expanduser().open(newline='', encoding='utf-8-sig') as handle:
+        reader = DictReader(handle)
+        if reader.fieldnames != ['frame', 'direction', 'class']:
+            raise ValueError('Expected CSV header: frame,direction,class')
+        for row in reader:
+            try:
+                frame = int(row['frame'])
+                direction = row['direction'].strip().lower()
+                label = row['class'].strip().lower()
+                if None in row or not 0 <= frame < frames_analysed:
+                    raise ValueError
+                if direction not in ('forward', 'backward') or label not in classes:
+                    raise ValueError
+            except (AttributeError, ValueError, TypeError) as exc:
+                raise ValueError(f'Invalid crossing annotation on CSV line {reader.line_num}') from exc
+            labels.append({'frame': frame, 'direction': direction, 'class': label})
+    return labels
+
+
+def match_crossing_events(predictions, annotations, tolerance_frames):
+    """One-to-one event matching within the same class and direction, ordered by frame."""
+    if tolerance_frames < 0:
+        raise ValueError('Frame tolerance must be nonnegative')
+    groups = {(row['direction'], row['class']) for row in [*predictions, *annotations]}
+    matched, missed, extra = [], [], []
+    for direction, label in sorted(groups):
+        def in_order(rows):
+            return sorted((r for r in rows if r['direction'] == direction and r['class'] == label),
+                          key=lambda r: r['frame'])
+        predicted, expected = in_order(predictions), in_order(annotations)
+        i = j = 0
+        while i < len(predicted) and j < len(expected):
+            diff = predicted[i]['frame'] - expected[j]['frame']
+            if diff < -tolerance_frames:
+                extra.append(predicted[i])
+                i += 1
+            elif diff > tolerance_frames:
+                missed.append(expected[j])
+                j += 1
+            else:
+                matched.append({'predicted': predicted[i], 'expected': expected[j], 'frame_error': diff})
+                i += 1
+                j += 1
+        extra.extend(predicted[i:])
+        missed.extend(expected[j:])
+    return {'tolerance_frames': tolerance_frames, 'matched': matched, 'missed': missed, 'extra': extra}

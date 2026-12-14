@@ -1,0 +1,158 @@
+{
+  "training": {
+    "train": "train",
+    "epochs": 1,
+    "imgsz": 192,
+    "batch": 4,
+    "train_images": 3127,
+    "warmup_steps": 235,
+    "device": "CPU",
+    "frozen": "stem and first CSP stage",
+    "dataset_archive_sha256": "a64a1ee10c96eddc62a61f86dd01f04ae2d50c33c7653294adf0228057cd63d1",
+    "split_sha256": {
+      "train": "e743f5ae2479cb71e03cbb9792462fa3555cd889ef69696f326f9497a59feea3",
+      "valid": "d9809e0b55889a682587ee9cdf87ce9484f34ec9e478abedadffa71ad69859ee",
+      "test": "abb667a689a824d69adc1b8f90b3174bac33131e7866cbb543e115f99be424e3"
+    },
+    "image_set_sha256": "750309a951a3d2be35358136b33a9c38b0e7a530c463c7f2e480779b9ed01a73",
+    "source_commit": "d33257e0b91566006807094a7ea7c09a0a5491be",
+    "data_profile": "rps-source-and-nearmatch-v1"
+  },
+  "dataset": {
+    "profile": "rps-source-and-nearmatch-v1",
+    "archive_sha256": "a64a1ee10c96eddc62a61f86dd01f04ae2d50c33c7653294adf0228057cd63d1",
+    "image_set_sha256": "750309a951a3d2be35358136b33a9c38b0e7a530c463c7f2e480779b9ed01a73",
+    "split_sha256": {
+      "train": "e743f5ae2479cb71e03cbb9792462fa3555cd889ef69696f326f9497a59feea3",
+      "valid": "d9809e0b55889a682587ee9cdf87ce9484f34ec9e478abedadffa71ad69859ee",
+      "test": "abb667a689a824d69adc1b8f90b3174bac33131e7866cbb543e115f99be424e3"
+    },
+    "group_index_sha256": "0c8922c6cf72b2188cbccd2f027d41d987d6530e24e29715fccda5287747482f",
+    "grouping": "Video/session/filename keys, exact JPEG hashes and connected 32x32 grayscale near matches (flip allowed)",
+    "thumbnail_edge": 32,
+    "mean_pixel_distance_cutoff_0_to_255": 5.0,
+    "near_match_pairs": 401,
+    "cross_split_near_match_pairs": 0,
+    "seed": 65,
+    "source_keys": 50,
+    "component_count": 50,
+    "largest_component_images": 382,
+    "splits": {
+      "train": {
+        "images": 3127,
+        "source_groups": 39,
+        "boxes": {
+          "Rock": 1651,
+          "Paper": 1091,
+          "Scissors": 1033
+        }
+      },
+      "valid": {
+        "images": 413,
+        "source_groups": 6,
+        "boxes": {
+          "Rock": 142,
+          "Paper": 130,
+          "Scissors": 164
+        }
+      },
+      "test": {
+        "images": 399,
+        "source_groups": 5,
+        "boxes": {
+          "Rock": 131,
+          "Paper": 128,
+          "Scissors": 140
+        }
+      }
+    },
+    "validation_example": "Photo-on-2-16-22-at-10-19-AM-9_jpg.rf.79e2cf3a561a19b33a74e9ea9477df76.jpg",
+    "excluded_empty_xml": 2516,
+    "clipped_boxes": 709,
+    "original_annotation_boxes_retained": 4610
+  },
+  "checkpoint_sha256": "65e0ecd80cb146bf4cc450793edfb4724c3e0ca3fa62fb38f12048a3bdf39079",
+  "validation": {
+    "AP50": 0.237,
+    "AP50_95": 0.121
+  },
+  "test": {
+    "AP50": 0.343173,
+    "AP50_95": 0.194659,
+    "classes": [
+      {
+        "label": "Rock",
+        "boxes": 131,
+        "AP50": 0.481156,
+        "AP50_95": 0.264504
+      },
+      {
+        "label": "Paper",
+        "boxes": 128,
+        "AP50": 0.311193,
+        "AP50_95": 0.180632
+      },
+      {
+        "label": "Scissors",
+        "boxes": 140,
+        "AP50": 0.23717,
+        "AP50_95": 0.138841
+      }
+    ]
+  },
+  "scope": "Fixed held-out source groups from the same original archive; no external dataset and no test-based tuning.",
+  "training_trace": {
+    "optimizer_steps": 782,
+    "first_logged_loss": 27.497185,
+    "last_logged_loss": 18.693476
+  },
+  "validation_example": {
+    "image": "Photo-on-2-16-22-at-10-19-AM-9_jpg.rf.79e2cf3a561a19b33a74e9ea9477df76.jpg",
+    "confidence_threshold": 0.2,
+    "ground_truth": [
+      {
+        "image_id": 2261,
+        "category_id": 1,
+        "bbox": [
+          444,
+          152,
+          102,
+          126
+        ],
+        "area": 12852,
+        "iscrowd": 0,
+        "id": 252
+      }
+    ],
+    "pretrained": [
+      {
+        "image_id": 0,
+        "category_id": 1,
+        "bbox": [
+          91.6809310913086,
+          152.926025390625,
+          516.8774795532227,
+          486.423828125
+        ],
+        "score": 0.9488340020179749,
+        "label": "person"
+      },
+      {
+        "image_id": 0,
+        "category_id": 85,
+        "bbox": [
+          148.8019256591797,
+          220.17445373535156,
+          74.61297607421875,
+          137.00990295410156
+        ],
+        "score": 0.22920836508274078,
+        "label": "clock"
+      }
+    ],
+    "finetuned": [],
+    "best_iou_same_class": null
+  },
+  "runtime": "Mac Apple Silicon CPU; PaddlePaddle 3.3.1; Python 3.12",
+  "comparison_note": "Different split and training-set size from the older classroom split; do not attribute AP differences to training quality alone."
+}

@@ -21,7 +21,7 @@ From the project root in PowerShell, start the English image-classification cour
 .\start-notebooks.ps1 -Language en -Module vision
 ```
 
-Use `-Module pytorch`, `-Module paddle`, or `-Module detection` for the other modules.
+Use `-Module pytorch` or `-Module detection` for the other modules.
 The root launcher itself defaults to the Chinese masters (`-Language zh-CN -Module vision`),
 because the Chinese lessons at the repository root are the masters. The legacy
 `english/start-notebooks.ps1` is now a shim that forwards here and keeps the `en` default
@@ -58,7 +58,7 @@ repository were produced with that selection on the machine named in each report
 The general pip instructions below remain an alternative; uv is the reproducible local
 workflow used for the current validation.
 
-Use Python 3.12. The root lock covers the image, PyTorch NLP, Paddle NLP and detection
+Use Python 3.12. The root lock covers the image, PyTorch NLP and detection
 tracks together; `paddlenlp` and `visualdl` are left out because
 their pinned `protobuf` conflicts with `paddlepaddle==3.3.1`, and the lessons that needed
 them are archived. The detection environment includes Ultralytics with YOLO26 support.
@@ -92,7 +92,7 @@ Use an English Jupyter/OS language setting if system-generated messages must als
 ## Reproduction and determinism
 
 Device selection is documented once, in the course-wide [environment guide](../../docs/environment-setup.md#device-selection): CUDA first, then MPS on
-Apple silicon, then CPU, and Paddle lessons stay on CPU on macOS because the pinned wheel has no
+Apple silicon, then CPU, and the PaddleYOLO lesson stays on CPU on macOS because the pinned wheel has no
 MPS backend.
 
 Ultralytics turns on warn-only determinism through

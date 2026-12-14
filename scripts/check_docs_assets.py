@@ -19,6 +19,7 @@ from pathlib import Path
 import json
 import unicodedata
 import re
+from urllib.parse import unquote
 
 ROOT = Path(__file__).resolve().parents[1]
 SKIP_DIRS = {".git", ".venv", "__pycache__", ".ipynb_checkpoints", "data", "outputs",
@@ -47,6 +48,8 @@ def markdown_cells(path):
 def author_markdown():
     for path in sorted(ROOT.rglob("*")):
         rel = path.relative_to(ROOT)
+        if "paddle-yolo11-original" in rel.parts and "outputs" in rel.parts:
+            continue  # Local upstream checkout and run artifacts are not course documents.
         if any(part in SKIP_DIRS or part.startswith(".venv") for part in rel.parts):
             # 数据目录里的说明文档（README.md / README.zh-CN.md）仍然参与链接检查，原始数据不参与
             if not (path.name.startswith("README") and path.parent.name == "data"):
@@ -63,10 +66,13 @@ def author_markdown():
 # 但引用本课程自己的文件必须可达，因此只有“看起来属于外部工程”的链接记为说明项。
 EXTERNAL_LEGACY = re.compile(r"\.(yml|yaml|md)$")
 # 原中文 YOLO11 教程已按用户要求放回 notebooks/，仍按只读历史对待。
-LEGACY_NOTEBOOK_NAMES = {"01-yolo11-rock-paper-scissors.ipynb"}
+LEGACY_NOTEBOOK_NAMES = {'yolo11-rps-historical-original.ipynb', 'yolo11-rps-paddle-original-plus-pretraining.ipynb'}
 
 
 def is_external_legacy(path, link):
+    if (path.name == "yolo11-rps-paddle-original-plus-pretraining.ipynb"
+            and link == "01-yolo26-rock-paper-scissors.ipynb"):
+        return True  # Historical companion was retired; preserve the author's archive unchanged.
     return (("legacy-notebooks" in path.parts or path.name in LEGACY_NOTEBOOK_NAMES)
             and "assets/" not in link
             and bool(EXTERNAL_LEGACY.search(link)))
@@ -88,9 +94,18 @@ def check_links(problems, legacy_notes):
                     else:
                         problems.append(message)
             for image in MD_IMAGE.findall(text) + HTML_IMAGE.findall(text):
+                image = unquote(image.removeprefix("<").removesuffix(">"))
                 if re.match(r"^[A-Za-z][A-Za-z0-9+.-]*://", image):
                     remote_images += 1
                     problems.append(f"Remote image: {path.relative_to(ROOT)} {label}: {image}")
+                elif (path.suffix == ".ipynb" and path.is_relative_to(ROOT / "english")
+                      and not image.startswith(("attachment:", "data:"))):
+                    target = (path.parent / image.split("#", 1)[0]).resolve()
+                    if not target.is_relative_to(ROOT / "english"):
+                        problems.append(
+                            f"English notebook image must use the English edition: "
+                            f"{path.relative_to(ROOT)} {label}: {image}"
+                        )
     return remote_images
 
 
@@ -147,7 +162,8 @@ HISTORY_PATHS = ("/archive/", "/archive", "docs/migration/", "HANDOFF.md")
 
 def is_history(path):
     rel = path.relative_to(ROOT).as_posix()
-    return any(marker in f"/{rel}" for marker in HISTORY_PATHS)
+    return (path.name in LEGACY_NOTEBOOK_NAMES
+            or any(marker in f"/{rel}" for marker in HISTORY_PATHS))
 
 
 def check_retired_environment(problems, history_notes):
@@ -230,8 +246,7 @@ def main():
         "legacy_external_link_examples": legacy_notes[:5],
         "kernel_checked_notebooks": live_notebooks,
         "archived_kernel_notes": history_notes,
-        "legacy_external_link_reason": "read-only history notebooks (archive/legacy-notebooks and the "
-        "original YOLO11 lesson kept in 02-cv-object-detection/notebooks/) point into "
+        "legacy_external_link_reason": "read-only history notebooks under archive/legacy-notebooks may point into "
                                        "the external PaddleYOLO project (yml configs and deploy docs) that "
                                        "never entered this repository",
         "problems": problems,

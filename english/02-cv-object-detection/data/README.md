@@ -9,15 +9,19 @@ source metadata, archive SHA-256, class names, and measured counts next to the d
 [preparation guide](../../docs/datasets.md#rock-paper-scissors-detection) ·
 separate [VOC / COCO / YOLO conversion and viewer topic](../dataset-formats/README.md).
 
-## Rock Paper Scissors v1
+## Current: Original RPS archive for Ultralytics YOLO11n
+
+The current lesson uses the original JPG/VOC archive, not the v1 export below. The source-grouped split has 3,127 training, 413 validation and 399 test photos. Run the [preparation commands in the notebook](../notebooks/01-yolo11-rock-paper-scissors.ipynb); the [conversion script](../../../02-cv-object-detection/scripts/prepare_ultralytics_yolo11_rps.py) writes the separate YOLO export with `0=Rock`, `1=Paper`, `2=Scissors` and does not change the source groups.
+
+## Archived: Rock, Paper, Scissors v1
 
 Source: [melikeavan / Rock-Paper-Scissors v1](https://universe.roboflow.com/melikeavan/rock-paper-scissors-ishcs/dataset/1),
-CC BY 4.0. Both the English and the Chinese YOLO26n lesson read
+CC BY 4.0. Both language editions of the YOLO26 lesson read
 `english/02-cv-object-detection/data/rock-paper-scissors-ishcs-v1/`; each language writes its own `outputs/`.
 
 The official YOLO26 export has 3,939 / 338 / 186 training/validation/test images and 4,610 / 400 / 204 boxes.
 Visually verified class order: **0=paper, 1=rock, 2=scissors** (English names only; ids, annotations and splits are
-unchanged). Historic mirror and flat-VOC packages are excluded from default training.
+unchanged). Both Ultralytics model versions read the same export without rewriting the source labels. Historic mirror and flat-VOC packages are excluded from default training.
 
 ### From DataSet staging (cp method)
 
@@ -32,12 +36,12 @@ uv run python english/scripts/fetch_rps.py \
 Windows PowerShell, after `uv sync` in the repository root:
 
 ```powershell
-uv run python .\english\scripts\fetch_rps.py --archive C:/Users/will/Downloads/Rock-Paper-Scissors.v1i.yolo26.zip --class-names paper rock scissors
+uv run python .\english\scripts\fetch_rps.py --archive C:/path/to/Rock-Paper-Scissors.v1i.yolo26.zip --class-names paper rock scissors
 ```
 
 An already unpacked official export can be copied anywhere and passed with `--export-dir <folder>`. A plain
-`cp -R <unpacked export> english/02-cv-object-detection/data/rock-paper-scissors-ishcs-v1/` also runs, but it skips the
-`provenance.json` written by the importer, so prefer the importer.
+`cp -R <unpacked export> english/02-cv-object-detection/data/rock-paper-scissors-ishcs-v1/` skips the
+`provenance.json` used to validate the course dataset. Use the importer for both tracks.
 
 ### Download method
 
@@ -106,7 +110,7 @@ SHA-256, then writes `data/vehicle-counting-tksu5-v4/` plus `provenance.json`.
 does not describe dataset 4.
 
 **With an API key.** The export REST endpoint accepts a personal API key, so no browser session is needed. Store the
-key as described in the Rock Paper Scissors section above and keep it out of the repository:
+key as described in the archive section above and keep it out of the repository:
 
 ```bash
 LINK=$(curl -sS -G "https://api.roboflow.com/vehicle-counting-rtvul/vehicle-counting-tksu5/4/yolo26" \

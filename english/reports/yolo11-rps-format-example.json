@@ -1,0 +1,38 @@
+{
+  "archive_member": "Rock-Paper-Scissors/annotations/Photo-on-2-16-22-at-10-19-AM-9_jpg.rf.79e2cf3a561a19b33a74e9ea9477df76.xml",
+  "archive_sha256": "a64a1ee10c96eddc62a61f86dd01f04ae2d50c33c7653294adf0228057cd63d1",
+  "voc_excerpt": "<annotation>\n  <filename>Photo-on-2-16-22-at-10-19-AM-9_jpg.rf.79e2cf3a561a19b33a74e9ea9477df76.jpg</filename>\n  <size>\n    <width>640</width>\n    <height>640</height>\n    <depth>3</depth>\n  </size>\n  <object>\n    <name>Rock</name>\n    <bndbox>\n      <xmin>444</xmin>\n      <xmax>546</xmax>\n      <ymin>152</ymin>\n      <ymax>278</ymax>\n    </bndbox>\n  </object>\n</annotation>",
+  "coco": {
+    "images": [
+      {
+        "id": 2261,
+        "file_name": "Photo-on-2-16-22-at-10-19-AM-9_jpg.rf.79e2cf3a561a19b33a74e9ea9477df76.jpg",
+        "width": 640,
+        "height": 640
+      }
+    ],
+    "annotations": [
+      {
+        "id": 252,
+        "image_id": 2261,
+        "category_id": 1,
+        "bbox": [
+          444,
+          152,
+          102,
+          126
+        ]
+      }
+    ],
+    "categories": [
+      {
+        "id": 1,
+        "name": "Rock"
+      }
+    ]
+  },
+  "yolo_image": "images/val/Photo-on-2-16-22-at-10-19-AM-9_jpg.rf.79e2cf3a561a19b33a74e9ea9477df76.jpg",
+  "yolo_label": "labels/val/Photo-on-2-16-22-at-10-19-AM-9_jpg.rf.79e2cf3a561a19b33a74e9ea9477df76.txt",
+  "yolo_text": "0 0.773437500 0.335937500 0.159375000 0.196875000",
+  "yaml": "path: <dataset-root>\ntrain: images/train\nval: images/val\ntest: images/test\nnames:\n  0: Rock\n  1: Paper\n  2: Scissors\n"
+}

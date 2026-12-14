@@ -1,78 +1,38 @@
-# 深度学习实验室（中文课程）
+# 深度学习实验室：AI 应用场景
 
-中文课程（母本） · [English course](english/README.md)
+[项目总览](README.md) · [English course](english/README.md)
 
-中文课程与英文课程**逐单元一一对应**：同样的实验与训练逻辑，中文讲解、中文输出、中文图表，语言相关的环节直接用中文数据（NLP 用 ChnSentiCorp 中文评论 + jieba 分词，不是把英文 IMDb 翻译一遍）。
+这不是一份算法目录。你可以从一个实际问题开始：**要预测数字还是类别？要找到目标的位置，还是统计它在视频里发生了几次？** 每个案例都给出输入、输出和验收方法。
 
-全课只有一个环境：**uv 工程就放在仓库根**（`pyproject.toml` + `uv.lock` + `.python-version`）。在根目录跑一次 `uv sync`，生成的 `.venv` 就是四个模块、中英两侧共用的内核，见[环境准备](docs/environment-setup.zh-CN.md)。PowerShell 里 `./start-notebooks.ps1 -Language zh-CN -Module vision` 会先同步环境再打开 JupyterLab。
+## 六个可动手的场景
 
-命令行执行并保留真实输出：
+| 场景 | 输入 → 输出 | 怎么验收 | 入口 |
+| --- | --- | --- | --- |
+| 用表格预测数值：汽车燃油经济性 | 车重、马力、年份等 → 每加仑行驶里程（MPG） | 看平均差了多少 MPG（MAE），再看残差；不是拿旧车数据给新车定油耗。 | [Notebook](00-ml-regression/notebooks/01_Auto-MPG-Regression.ipynb) · [模块说明](00-ml-regression/README.md) |
+| 用表格预测类别：泰坦尼克号 | 年龄、舱等、船票等乘客信息 → 生还／未生还 | 看留出集的混淆矩阵；无标签乘客只输出预测。 | [Notebook](00-ml-classification/notebooks/01_Titanic-Case.ipynb) · [模块说明](00-ml-classification/README.md) |
+| 从图片认类别：手写数字／彩色物体 | 一张图 → 一个数字或物体类别 | 看混淆矩阵和错图。MNIST 只认单个数字，不是整张表单 OCR。 | [Notebook](01-cv-image-classification/notebooks/01-lenet-mnist.ipynb) · [模块说明](01-cv-image-classification/README.md) |
+| 在图片里找目标：石头剪刀布 | 一张图 → 零或多个手势框，每框有类别和分数 | 框准与类别对分开看；用留出集 mAP，不能拿三张图算整体效果。 | [Notebook](02-cv-object-detection/notebooks/01-yolo11-rock-paper-scissors.ipynb) · [模块说明](02-cv-object-detection/README.md) |
+| 从视频数事件：车辆过线 | 视频和一条线 → 分方向、分车型的过线数 | 看方向和车型，不只看总数；有真值的合成片不等于实路测试。 | [Notebook](02-cv-object-detection/notebooks/02-yolo26-vehicle-counting.ipynb) · [模块说明](02-cv-object-detection/README.md) |
+| 读评论的语气：情感分类 | 一条评论 → 正面／负面及分数 | 在带标签的留出集上评分，并单独看否定和转折的错例。 | [Notebook](03-nlp-sentiment-analysis/notebooks/03-lstm-sentiment.ipynb) · [模块说明](03-nlp-sentiment-analysis/README.md) |
 
-```bash
-uv sync                                          # 仓库根跑一次，装齐全部模块
-uv run python english/scripts/execute_and_save.py --group vision --language zh-CN
-uv run python scripts/embed_expected_outputs.py      # 把实跑结果写回 notebook（预期输出 + assets 图片）
-uv run python scripts/check_parity.py                # 中英对齐与输出语言检查
-uv run python scripts/check_docs_assets.py           # 全仓链接、图片本地化与 assets 命名检查
-uv run python english/scripts/verify_saved_outputs.py # 中英两侧 28 本 notebook 的输出一致性
+## 不知道从哪里开始？
+
+- **做表格任务**：先做 Auto MPG 回归，看「一个数值预测差了多少」；再做泰坦尼克号分类，看「把哪一类判错了」。两个 00 案例并行，可以单独学。
+- **做视觉任务**：手写数字先走完一次训练；彩色图片用较复杂的 CIFAR-10 看旧方案和迁移学习的表现；需要知道目标位置再做手势检测，需要跨帧计事件再做车流量。
+- **做文本任务**：先分词，再把词转成向量，最后由双向 LSTM 结合上下文判断情感。可以直接学，不要求先学视觉。预训练评论模型的推理课是选学。
+
+## 怎么使用
+
+- **只看结果**：直接打开 Notebook，读已保存的「预期输出」和图，不用先安装环境。
+- **动手复现**：选一课，按该模块的数据说明准备材料；从仓库根目录打开，不需要每门课单独创建环境。
+- **换自己的数据**：先检查标签、单位或计数规则是否仍成立；没有真实标注时，可以展示预测，但不能报告准确率。
+
+在仓库根目录用 PowerShell 启动，以下以回归为例：
+
+```powershell
+./start-notebooks.ps1 -Language zh-CN -Module regression
 ```
 
-围绕经典机器学习、图像分类、目标检测与中文情感分析的 Notebook 教学项目。**根目录的中文课件是母本**，`english/` 下提供逐单元对应的现行课件。
+将模块换成 `ml`（分类）、`vision`（图像分类）、`detection`（手势与车流量）、`pytorch`（情感分类）。中文情感用 ChnSentiCorp，英文用 IMDb；流程对应，语料和成绩不混用。
 
-| 模块 | 入口 | 内容 |
-|---|---|---|
-| 00 机器学习 · 分类问题 | [Notebook 入口](00-ml-classification/README.md#从-notebook-开始) | 泰坦尼克号生存预测：EDA → 六种分类器 + XGBoost/LightGBM → 超参寻优 → 模型保存与 Pipeline |
-| 01 图像分类 | [课程说明](01-cv-image-classification/README.md) | MNIST → CIFAR-10 → ResNet → 自定义数据 |
-| 02 目标检测 | [Notebook 入口](02-cv-object-detection/README.md#从-notebook-开始) | YOLO26 石头剪刀布检测 → 车辆跟踪和过线计数 |
-| 03 情感分析 | [Notebook 入口](03-nlp-sentiment-analysis/README.md#从-notebook-开始) | NLP → 词向量 → LSTM，PyTorch 和 Paddle 双路线 |
-
-首次学习从 [MNIST 规范版](01-cv-image-classification/notebooks/01-lenet-mnist.ipynb) 开始。完成基础训练流程后，可以分别进入目标检测或情感分析。
-
-- [学习路线](docs/learning-path.zh-CN.md)
-- [环境准备](docs/environment-setup.zh-CN.md)
-- [数据获取与放置路径](docs/datasets.zh-CN.md)
-- [目录整理记录](docs/migration/reorganization.md)
-
-依赖只在仓库根声明并锁定一次，模块目录不再各自保存 `pyproject.toml`、`uv.lock` 或 `requirements.txt`；现有全部「预期输出」与执行报告（2026-12-08，中英两侧 14 本现行课件）都由这个仓库根 `.venv` 实跑产出，仓库外的 `~/env_dl_uv` 已退役，只作为 2026-10-18 那次实跑的溯源记录，不再承接任何执行。运行时的
-工作目录是 Notebook 所在目录；数据放在各模块 `data/`，训练产物放在 `outputs/`，讲解图片放在 `assets/`。
-
-## 实战模块的目录
-
-机器学习分类、图像分类、目标检测和情感分析在中文母本和英文镜像中使用同样的目录结构。
-
-| 目录 | 用途 |
-| --- | --- |
-| `notebooks/` | 正式课件入口。情感分析在其下分 `pytorch/` 和 `paddle/` 两条路线 |
-| `assets/` | 课件引用的配图和内嵌预期输出图片。情感分析图片以框架名开头，避免同名 |
-| `data/` | 数据获取说明和本地数据文件 |
-| `outputs/` | 训练权重、指标等运行产物。两种语言分别保存，情感分析再按框架分目录 |
-
-## 数据：先放暂存区，再拷进模块
-
-泰坦尼克号分类课的两份小型 CSV 随课件一并提交。其他数据集通过模块的数据说明获取。课堂镜像是一个 DataSet 暂存目录（课堂机器上是 `/workspace/DataSet`，按 `yolo/`、`cvdata/`、`nlp/` 等
-分子目录），各模块真正读取的数据在自己的 `data/` 下。每个模块的 `data/README.md` 都对每个数据集写清两条路径：
-**cp 方式**（把暂存区的压缩包或已解压目录拷进模块，或交给模块的导入器）与**下载方式**（来源页、要选什么格式、压缩包
-存到哪里）。
-
-| 暂存位置 | 模块内位置 |
-|---|---|
-| `/workspace/DataSet/cvdata/MNIST`、`.../CIFAR10` | `01-cv-image-classification/data/`、`english/01-cv-image-classification/data/` |
-| `/workspace/DataSet/yolo/*.zip` | 导入到 `english/02-cv-object-detection/data/`（中英文共用的只读数据） |
-| `/workspace/DataSet/nlp/imdb`、`.../ChnSentiCorp` | `03-nlp-sentiment-analysis/data/`、`english/03-nlp-sentiment-analysis/data/` |
-
-当前状态（2026-12-08）：全部目录与文件名均为英文；依赖与内核收编到仓库根的 uv 工程，`uv sync` 之后 Jupyter 只有根 `.venv` 这一个内核；中文课程的 14 本
-现行 Notebook（经典机器学习 1、图像分类 4、目标检测 2、PyTorch NLP 4、Paddle NLP 3）全部在课堂机上真实执行完毕，并把真实
-结果内嵌为「预期输出」文字块与 `assets/` 图片，清掉输出后仍可对照。四项校验
-（`check_parity.py`、`english/scripts/check_course.py`、`scripts/check_docs_assets.py`、
-`english/scripts/verify_saved_outputs.py`）当前均为 0 问题；`check_docs_assets.py` 现在还检查链接锚点、`data/README.md`，
-以及现行课件是否还在教人用已经淘汰的解释器命令或内核。
-设备选择统一为 CUDA → MPS → CPU，本机实跑走 MPS；2026-12-08 中英两侧 28 本现行课件已在仓库根 `.venv` 里全部重跑一遍，检测实测：石头剪刀布 test mAP50 0.9537 / mAP50-95 0.7601（单次预测 `paper`，置信度 0.897），车流量 test precision 0.8024 / recall 0.6242 / mAP50 0.7017 / mAP50-95 0.4012，两节课的中英结果完全一致。数据集现状：MNIST、CIFAR-10、石头剪刀布 v1、车辆计数 v4、COCO8 已落地到各模块
-`data/`（这些本地数据集由 Git 忽略，缺失时按各模块的 `data/README.md` 补齐）；检测两本中文 Notebook
-中英两侧均保留在 Apple 芯片 MPS 上按课堂默认轮数运行的记录；中英文两侧的车流量 Notebook 共用同一份
-v4 数据，各自执行并写入自己的 `outputs/`。全部实跑数字与运行配置见[执行证据](english/reports/README.md)与
-[车流量实跑报告](02-cv-object-detection/lessons/05-vehicle-counting-run-report.md)。
-
-
-## 数据集格式与查看专题
-
-[VOC / COCO / YOLO 转换与小土堆 Labs 查看](02-cv-object-detection/dataset-formats/README.md)独立于模型训练课程。
+[学习路线](docs/learning-path.zh-CN.md) · [环境准备](docs/environment-setup.zh-CN.md) · [数据获取](docs/datasets.zh-CN.md) · [实跑报告](english/reports/README.md)

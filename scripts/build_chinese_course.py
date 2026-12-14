@@ -36,27 +36,26 @@ CJK = re.compile(r"[\u3400-\u9fff\uf900-\ufaff]")
 # 运行信息/预期输出单元由各自语言的执行与内嵌脚本生成，镜像时先摘掉。
 GENERATED_TAGS = {"course-runtime-info", "course-expected-output"}
 
-# 中文母本路径（仓库根）。01/03 两模块的 11 本课件全部以中文为母本。
+# 中文母本路径（仓库根）。01/03 两模块的 12 本课件全部以中文为母本。
 MASTERS = [
+    '02-cv-object-detection/notebooks/01-yolo11-rock-paper-scissors.ipynb',
     '02-cv-object-detection/notebooks/02-yolo26-vehicle-counting.ipynb',
     "01-cv-image-classification/notebooks/01-lenet-mnist.ipynb",
     "01-cv-image-classification/notebooks/02-lenet-cifar10.ipynb",
     "01-cv-image-classification/notebooks/03-resnet-cifar10.ipynb",
     "01-cv-image-classification/notebooks/04-lenet-custom-data.ipynb",
-    "03-nlp-sentiment-analysis/notebooks/pytorch/01-nlp-overview.ipynb",
-    "03-nlp-sentiment-analysis/notebooks/pytorch/02-word-embeddings.ipynb",
-    "03-nlp-sentiment-analysis/notebooks/pytorch/03-lstm-sentiment.ipynb",
-    "03-nlp-sentiment-analysis/notebooks/pytorch/04-pretrained-chinese-sentiment.ipynb",
-    "03-nlp-sentiment-analysis/notebooks/paddle/01-nlp-overview.ipynb",
-    "03-nlp-sentiment-analysis/notebooks/paddle/02-word-embeddings.ipynb",
-    "03-nlp-sentiment-analysis/notebooks/paddle/03-lstm-sentiment.ipynb",
+    "01-cv-image-classification/notebooks/05-image-classification-studio.ipynb",
+    "03-nlp-sentiment-analysis/notebooks/01-nlp-overview.ipynb",
+    "03-nlp-sentiment-analysis/notebooks/02-word-embeddings.ipynb",
+    "03-nlp-sentiment-analysis/notebooks/03-lstm-sentiment.ipynb",
+    "03-nlp-sentiment-analysis/notebooks/04-pretrained-chinese-sentiment.ipynb",
 ]
 
 # 中文课的可选预训练课使用中文检查点，文件名如实描述；英文侧保留历史文件名，
 # 配对关系同时记录在 scripts/check_parity.py 的别名表里。
 EN_NAME_OVERRIDES = {
-    "03-nlp-sentiment-analysis/notebooks/pytorch/04-pretrained-chinese-sentiment.ipynb":
-        "03-nlp-sentiment-analysis/notebooks/pytorch/04-pretrained-english-sentiment.ipynb",
+    "03-nlp-sentiment-analysis/notebooks/04-pretrained-chinese-sentiment.ipynb":
+        "03-nlp-sentiment-analysis/notebooks/04-pretrained-english-sentiment.ipynb",
 }
 
 
@@ -245,6 +244,9 @@ def force_write(master, built_cells, written_notebooks):
                 "metadata": derived_metadata(master, existing=(old or {}).get("metadata")),
                 "nbformat": (old or {}).get("nbformat", 4),
                 "nbformat_minor": (old or {}).get("nbformat_minor", 5)}
+    if master in MD_SOURCE_SHA_BY_FILE and notebook["nbformat_minor"] >= 5:
+        for i, cell in enumerate(notebook["cells"]):
+            cell.setdefault("id", f"course-source-{i+1:02d}")
     target.parent.mkdir(parents=True, exist_ok=True)
     target.write_text(dump_notebook(notebook, indent), encoding="utf-8")
     written_notebooks.append(master)

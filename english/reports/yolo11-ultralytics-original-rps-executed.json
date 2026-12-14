@@ -1,0 +1,269 @@
+{
+  "model": "Ultralytics YOLO11n",
+  "ultralytics": "8.4.177",
+  "torch": "2.14.1",
+  "device": "mps",
+  "archive_sha256": "a64a1ee10c96eddc62a61f86dd01f04ae2d50c33c7653294adf0228057cd63d1",
+  "dataset": {
+    "profile": "rps-source-and-nearmatch-v1",
+    "archive_sha256": "a64a1ee10c96eddc62a61f86dd01f04ae2d50c33c7653294adf0228057cd63d1",
+    "image_set_sha256": "750309a951a3d2be35358136b33a9c38b0e7a530c463c7f2e480779b9ed01a73",
+    "split_sha256": {
+      "train": "e743f5ae2479cb71e03cbb9792462fa3555cd889ef69696f326f9497a59feea3",
+      "valid": "d9809e0b55889a682587ee9cdf87ce9484f34ec9e478abedadffa71ad69859ee",
+      "test": "abb667a689a824d69adc1b8f90b3174bac33131e7866cbb543e115f99be424e3"
+    },
+    "group_index_sha256": "0c8922c6cf72b2188cbccd2f027d41d987d6530e24e29715fccda5287747482f",
+    "grouping": "Video/session/filename keys, exact JPEG hashes and connected 32x32 grayscale near matches (flip allowed)",
+    "thumbnail_edge": 32,
+    "mean_pixel_distance_cutoff_0_to_255": 5.0,
+    "near_match_pairs": 401,
+    "cross_split_near_match_pairs": 0,
+    "seed": 65,
+    "source_keys": 50,
+    "component_count": 50,
+    "largest_component_images": 382,
+    "splits": {
+      "train": {
+        "images": 3127,
+        "source_groups": 39,
+        "boxes": {
+          "Rock": 1651,
+          "Paper": 1091,
+          "Scissors": 1033
+        }
+      },
+      "valid": {
+        "images": 413,
+        "source_groups": 6,
+        "boxes": {
+          "Rock": 142,
+          "Paper": 130,
+          "Scissors": 164
+        }
+      },
+      "test": {
+        "images": 399,
+        "source_groups": 5,
+        "boxes": {
+          "Rock": 131,
+          "Paper": 128,
+          "Scissors": 140
+        }
+      }
+    },
+    "validation_example": "Photo-on-2-16-22-at-10-19-AM-9_jpg.rf.79e2cf3a561a19b33a74e9ea9477df76.jpg",
+    "excluded_empty_xml": 2516,
+    "clipped_boxes": 709,
+    "original_annotation_boxes_retained": 4610
+  },
+  "classes": {
+    "0": "Rock",
+    "1": "Paper",
+    "2": "Scissors"
+  },
+  "training": {
+    "epochs": 1,
+    "imgsz": 192,
+    "batch": 8,
+    "seed": 42,
+    "cls_remap": false,
+    "pretrained_sha256": "0ebbc80d4a7680d14987a577cd21342b65ecfd94632bd9a8da63ae6417644ee1",
+    "checkpoint_sha256": "273d55b09bfaea79ab7f0754f58dc9f2ef147fba608680c97e87381b5b803aeb",
+    "history": [
+      {
+        "epoch": "1",
+        "time": "62.0096",
+        "train/box_loss": "1.91654",
+        "train/cls_loss": "2.51859",
+        "train/dfl_loss": "1.7366",
+        "metrics/precision(B)": "0.2156",
+        "metrics/recall(B)": "0.24878",
+        "metrics/mAP50(B)": "0.18526",
+        "metrics/mAP50-95(B)": "0.08194",
+        "val/box_loss": "2.10899",
+        "val/cls_loss": "2.66279",
+        "val/dfl_loss": "1.96562",
+        "lr/pg0": "0.002",
+        "lr/pg1": "0.002",
+        "lr/pg2": "0.002"
+      }
+    ]
+  },
+  "validation": {
+    "images": 413,
+    "AP50": 0.1848757120807846,
+    "AP50_95": 0.08184386020800362,
+    "classes": [
+      {
+        "class": "Rock",
+        "boxes": 142,
+        "AP50": 0.2938941840476306,
+        "AP50_95": 0.13962897062608237
+      },
+      {
+        "class": "Paper",
+        "boxes": 130,
+        "AP50": 0.041703728569042815,
+        "AP50_95": 0.015094375965786092
+      },
+      {
+        "class": "Scissors",
+        "boxes": 164,
+        "AP50": 0.21902922362568045,
+        "AP50_95": 0.09080823403214232
+      }
+    ]
+  },
+  "test": {
+    "images": 399,
+    "AP50": 0.10371820682269979,
+    "AP50_95": 0.036181621863563995,
+    "classes": [
+      {
+        "class": "Rock",
+        "boxes": 131,
+        "AP50": 0.1259723456770037,
+        "AP50_95": 0.058765342546275176
+      },
+      {
+        "class": "Paper",
+        "boxes": 128,
+        "AP50": 0.08291080626890626,
+        "AP50_95": 0.021302920100917843
+      },
+      {
+        "class": "Scissors",
+        "boxes": 140,
+        "AP50": 0.10227146852218941,
+        "AP50_95": 0.02847660294349901
+      }
+    ]
+  },
+  "comparison": {
+    "split": "val",
+    "confidence": 0.25,
+    "selection": "Original validation Rock photo; first label-only Paper and Scissors pair in filename order with three distinct capture groups.",
+    "examples": [
+      {
+        "image": "Photo-on-2-16-22-at-10-19-AM-9_jpg.rf.79e2cf3a561a19b33a74e9ea9477df76.jpg",
+        "source_group": 2237,
+        "ground_truth": [
+          {
+            "class": "Rock",
+            "xyxy": [
+              444,
+              152,
+              546,
+              278
+            ]
+          }
+        ],
+        "pretrained": [
+          {
+            "class": "person",
+            "confidence": 0.914,
+            "xyxy": [
+              93.5,
+              155.4,
+              611.2,
+              638.5
+            ]
+          }
+        ],
+        "fine_tuned": [
+          {
+            "class": "Rock",
+            "confidence": 0.617,
+            "xyxy": [
+              441.1,
+              142.6,
+              535.7,
+              277.0
+            ]
+          }
+        ],
+        "annotation_example": "0 0.773437500 0.335937500 0.159375000 0.196875000"
+      },
+      {
+        "image": "20220216_222059_jpg.rf.4b6779f1f88b210fcbaddc04aa169e61.jpg",
+        "source_group": 225,
+        "ground_truth": [
+          {
+            "class": "Paper",
+            "xyxy": [
+              67,
+              268,
+              502,
+              470
+            ]
+          }
+        ],
+        "pretrained": [
+          {
+            "class": "person",
+            "confidence": 0.945,
+            "xyxy": [
+              1.0,
+              1.0,
+              639.0,
+              634.8
+            ]
+          }
+        ],
+        "fine_tuned": [],
+        "annotation_example": "1 0.444531250 0.576562500 0.679687500 0.315625000"
+      },
+      {
+        "image": "IMG_5636_MOV-10_jpg.rf.5cc0a61d80d0b751b56272cca4ea990d.jpg",
+        "source_group": 899,
+        "ground_truth": [
+          {
+            "class": "Scissors",
+            "xyxy": [
+              328,
+              346,
+              541,
+              496
+            ]
+          }
+        ],
+        "pretrained": [
+          {
+            "class": "person",
+            "confidence": 0.925,
+            "xyxy": [
+              4.7,
+              159.0,
+              638.1,
+              638.7
+            ]
+          },
+          {
+            "class": "book",
+            "confidence": 0.296,
+            "xyxy": [
+              0.2,
+              206.1,
+              46.8,
+              321.6
+            ]
+          }
+        ],
+        "fine_tuned": [
+          {
+            "class": "Scissors",
+            "confidence": 0.412,
+            "xyxy": [
+              340.2,
+              334.1,
+              501.4,
+              521.1
+            ]
+          }
+        ],
+        "annotation_example": "2 0.678906250 0.657812500 0.332812500 0.234375000"
+      }
+    ]
+  }
+}

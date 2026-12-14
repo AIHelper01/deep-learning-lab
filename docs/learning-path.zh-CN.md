@@ -1,25 +1,15 @@
-中文（母本） · [English mirror](learning-path.md)
+# 学习路线
 
-# 学习路线（中文课程）
+[中文应用总览](../README.zh-CN.md) · [English](learning-path.md)
 
-## 主线
+| 我想学 | 推荐顺序 |
+| --- | --- |
+| 用表格做预测 | [Auto MPG 回归](../00-ml-regression/README.md) → [泰坦尼克号分类](../00-ml-classification/README.md)。两课都是 00，可独立完成；先学回归便于区分「误差有多大」和「标签判没判对」。 |
+| 让模型看图和看视频 | [MNIST 手写数字](../01-cv-image-classification/notebooks/01-lenet-mnist.ipynb) → [彩色图像与迁移学习](../01-cv-image-classification/README.md) → [YOLO11n 手势检测](../02-cv-object-detection/notebooks/01-yolo11-rock-paper-scissors.ipynb) → [YOLO26 车辆过线](../02-cv-object-detection/notebooks/02-yolo26-vehicle-counting.ipynb)。先认类别，再找位置，最后跨帧计事件。 |
+| 读懂一条评论的情感 | [分词导读](../03-nlp-sentiment-analysis/notebooks/01-nlp-overview.ipynb) → [词向量化](../03-nlp-sentiment-analysis/notebooks/02-word-embeddings.ipynb) → [LSTM 上下文编码](../03-nlp-sentiment-analysis/notebooks/03-lstm-sentiment.ipynb)。PyTorch 主线，不需要先学视觉。 |
 
-1. [MNIST](../01-cv-image-classification/notebooks/01-lenet-mnist.ipynb)：数据观察、网络维度、训练评估、保存与重新加载预测。
-2. [CIFAR-10](../01-cv-image-classification/notebooks/02-lenet-cifar10.ipynb)：彩色图像与更复杂任务。
-3. [ResNet](../01-cv-image-classification/notebooks/03-resnet-cifar10.ipynb)：预训练网络和分类头适配。
+## 一次实验做到哪里算完成？
 
-完成后，按兴趣进入[目标检测](../02-cv-object-detection/README.md)或[情感分析](../03-nlp-sentiment-analysis/README.md)，两者不互为前置。
+说清输入、输出和真实答案；区分训练、选模型和最终验收的数据；用和任务对应的指标，再看一个错例；有权重或 Pipeline 的课，重载后做一次预测。比较两个方案时说明哪些条件相同、哪些一起变了。无标签输入可以出结果，不能算准确率。
 
-## 扩展与对照
-
-LEDNUM 实验属于扩展，需要外部数据。MNIST Copy1 属于历史对照。情感分析选一套框架贯穿学习，另一套用于比较。CV 总览中的 ViT、Diffusion 等内容作为拓展阅读。
-
-## 实验完成标准
-
-能够说明输入与输出、复现数据处理和训练过程、记录评估指标，并解释失败样本。涉及模型保存的实验还应验证重新加载后的预测。比较不同模型前先对齐数据划分、预处理、训练轮数和预训练设置。
-
-后续优先级：先验证 MNIST 完整流程，再逐模块验证环境与数据，最后评估是否提取重复训练工具。当前没有执行这些训练验证。
-
-## 平行数据专题
-
-[YOLO / VOC / COCO 转换与小土堆 Labs 查看](../02-cv-object-detection/dataset-formats/README.md)独立于模型训练主线，可单独学习。
+[标注格式与可视检查](../02-cv-object-detection/dataset-formats/README.md)可单独学习。想试自定义图像文件夹、训练工作台或现成文本模型，从各模块 README 的选学入口开始。

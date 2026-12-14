@@ -1,99 +1,92 @@
 {
-  "notebooks": 28,
+  "notebooks": 26,
   "results": [
     {
       "notebook": "../00-ml-classification/notebooks/01_Titanic-Case.ipynb",
-      "code_cells": 97,
-      "executed_cells": 97,
-      "output_items": 96,
+      "code_cells": 100,
+      "executed_cells": 100,
+      "output_items": 100,
       "embedded_images": 28
     },
     {
+      "notebook": "../00-ml-regression/notebooks/01_Auto-MPG-Regression.ipynb",
+      "code_cells": 17,
+      "executed_cells": 17,
+      "output_items": 23,
+      "embedded_images": 6
+    },
+    {
       "notebook": "../01-cv-image-classification/notebooks/01-lenet-mnist.ipynb",
-      "code_cells": 17,
-      "executed_cells": 17,
-      "output_items": 22,
-      "embedded_images": 5
-    },
-    {
-      "notebook": "../01-cv-image-classification/notebooks/02-lenet-cifar10.ipynb",
-      "code_cells": 17,
-      "executed_cells": 17,
-      "output_items": 21,
-      "embedded_images": 5
-    },
-    {
-      "notebook": "../01-cv-image-classification/notebooks/03-resnet-cifar10.ipynb",
-      "code_cells": 17,
-      "executed_cells": 17,
-      "output_items": 21,
-      "embedded_images": 5
-    },
-    {
-      "notebook": "../01-cv-image-classification/notebooks/04-lenet-custom-data.ipynb",
-      "code_cells": 17,
-      "executed_cells": 17,
-      "output_items": 22,
-      "embedded_images": 5
-    },
-    {
-      "notebook": "../02-cv-object-detection/notebooks/01-yolo26-rock-paper-scissors.ipynb",
-      "code_cells": 7,
-      "executed_cells": 7,
-      "output_items": 14,
-      "embedded_images": 4
-    },
-    {
-      "notebook": "../02-cv-object-detection/notebooks/02-yolo26-vehicle-counting.ipynb",
-      "code_cells": 13,
-      "executed_cells": 13,
-      "output_items": 19,
+      "code_cells": 20,
+      "executed_cells": 20,
+      "output_items": 26,
       "embedded_images": 7
     },
     {
-      "notebook": "../03-nlp-sentiment-analysis/notebooks/paddle/01-nlp-overview.ipynb",
+      "notebook": "../01-cv-image-classification/notebooks/02-lenet-cifar10.ipynb",
+      "code_cells": 20,
+      "executed_cells": 20,
+      "output_items": 27,
+      "embedded_images": 7
+    },
+    {
+      "notebook": "../01-cv-image-classification/notebooks/03-resnet-cifar10.ipynb",
+      "code_cells": 20,
+      "executed_cells": 20,
+      "output_items": 28,
+      "embedded_images": 7
+    },
+    {
+      "notebook": "../01-cv-image-classification/notebooks/04-lenet-custom-data.ipynb",
+      "code_cells": 20,
+      "executed_cells": 20,
+      "output_items": 28,
+      "embedded_images": 7
+    },
+    {
+      "notebook": "../01-cv-image-classification/notebooks/05-image-classification-studio.ipynb",
+      "code_cells": 21,
+      "executed_cells": 21,
+      "output_items": 49,
+      "embedded_images": 8
+    },
+    {
+      "notebook": "../02-cv-object-detection/notebooks/01-yolo11-rock-paper-scissors.ipynb",
+      "code_cells": 8,
+      "executed_cells": 8,
+      "output_items": 13,
+      "embedded_images": 5
+    },
+    {
+      "notebook": "../02-cv-object-detection/notebooks/02-yolo26-vehicle-counting.ipynb",
+      "code_cells": 15,
+      "executed_cells": 15,
+      "output_items": 20,
+      "embedded_images": 8
+    },
+    {
+      "notebook": "../03-nlp-sentiment-analysis/notebooks/01-nlp-overview.ipynb",
       "code_cells": 3,
       "executed_cells": 3,
       "output_items": 5,
       "embedded_images": 0
     },
     {
-      "notebook": "../03-nlp-sentiment-analysis/notebooks/paddle/02-word-embeddings.ipynb",
+      "notebook": "../03-nlp-sentiment-analysis/notebooks/02-word-embeddings.ipynb",
       "code_cells": 7,
       "executed_cells": 7,
-      "output_items": 12,
-      "embedded_images": 1
-    },
-    {
-      "notebook": "../03-nlp-sentiment-analysis/notebooks/paddle/03-lstm-sentiment.ipynb",
-      "code_cells": 8,
-      "executed_cells": 8,
       "output_items": 14,
-      "embedded_images": 1
+      "embedded_images": 2
     },
     {
-      "notebook": "../03-nlp-sentiment-analysis/notebooks/pytorch/01-nlp-overview.ipynb",
-      "code_cells": 3,
-      "executed_cells": 3,
-      "output_items": 5,
-      "embedded_images": 0
+      "notebook": "../03-nlp-sentiment-analysis/notebooks/03-lstm-sentiment.ipynb",
+      "code_cells": 10,
+      "executed_cells": 10,
+      "output_items": 18,
+      "embedded_images": 4
     },
     {
-      "notebook": "../03-nlp-sentiment-analysis/notebooks/pytorch/02-word-embeddings.ipynb",
-      "code_cells": 7,
-      "executed_cells": 7,
-      "output_items": 11,
-      "embedded_images": 1
-    },
-    {
-      "notebook": "../03-nlp-sentiment-analysis/notebooks/pytorch/03-lstm-sentiment.ipynb",
-      "code_cells": 8,
-      "executed_cells": 8,
-      "output_items": 14,
-      "embedded_images": 1
-    },
-    {
-      "notebook": "../03-nlp-sentiment-analysis/notebooks/pytorch/04-pretrained-chinese-sentiment.ipynb",
+      "notebook": "../03-nlp-sentiment-analysis/notebooks/04-pretrained-chinese-sentiment.ipynb",
       "code_cells": 3,
       "executed_cells": 3,
       "output_items": 5,
@@ -101,97 +94,90 @@
     },
     {
       "notebook": "00-ml-classification/notebooks/01_Titanic-Case.ipynb",
-      "code_cells": 97,
-      "executed_cells": 97,
-      "output_items": 97,
+      "code_cells": 100,
+      "executed_cells": 100,
+      "output_items": 100,
       "embedded_images": 28
     },
     {
+      "notebook": "00-ml-regression/notebooks/01_Auto-MPG-Regression.ipynb",
+      "code_cells": 17,
+      "executed_cells": 17,
+      "output_items": 23,
+      "embedded_images": 6
+    },
+    {
       "notebook": "01-cv-image-classification/notebooks/01-lenet-mnist.ipynb",
-      "code_cells": 17,
-      "executed_cells": 17,
-      "output_items": 21,
-      "embedded_images": 5
-    },
-    {
-      "notebook": "01-cv-image-classification/notebooks/02-lenet-cifar10.ipynb",
-      "code_cells": 17,
-      "executed_cells": 17,
-      "output_items": 21,
-      "embedded_images": 5
-    },
-    {
-      "notebook": "01-cv-image-classification/notebooks/03-resnet-cifar10.ipynb",
-      "code_cells": 17,
-      "executed_cells": 17,
-      "output_items": 21,
-      "embedded_images": 5
-    },
-    {
-      "notebook": "01-cv-image-classification/notebooks/04-lenet-custom-data.ipynb",
-      "code_cells": 17,
-      "executed_cells": 17,
-      "output_items": 22,
-      "embedded_images": 5
-    },
-    {
-      "notebook": "02-cv-object-detection/notebooks/01-yolo26-rock-paper-scissors.ipynb",
-      "code_cells": 7,
-      "executed_cells": 7,
-      "output_items": 12,
-      "embedded_images": 4
-    },
-    {
-      "notebook": "02-cv-object-detection/notebooks/02-yolo26-vehicle-counting.ipynb",
-      "code_cells": 13,
-      "executed_cells": 13,
-      "output_items": 19,
+      "code_cells": 20,
+      "executed_cells": 20,
+      "output_items": 25,
       "embedded_images": 7
     },
     {
-      "notebook": "03-nlp-sentiment-analysis/notebooks/paddle/01-nlp-overview.ipynb",
-      "code_cells": 3,
-      "executed_cells": 3,
-      "output_items": 3,
-      "embedded_images": 0
+      "notebook": "01-cv-image-classification/notebooks/02-lenet-cifar10.ipynb",
+      "code_cells": 20,
+      "executed_cells": 20,
+      "output_items": 26,
+      "embedded_images": 7
     },
     {
-      "notebook": "03-nlp-sentiment-analysis/notebooks/paddle/02-word-embeddings.ipynb",
-      "code_cells": 7,
-      "executed_cells": 7,
-      "output_items": 12,
-      "embedded_images": 1
+      "notebook": "01-cv-image-classification/notebooks/03-resnet-cifar10.ipynb",
+      "code_cells": 20,
+      "executed_cells": 20,
+      "output_items": 26,
+      "embedded_images": 7
     },
     {
-      "notebook": "03-nlp-sentiment-analysis/notebooks/paddle/03-lstm-sentiment.ipynb",
+      "notebook": "01-cv-image-classification/notebooks/04-lenet-custom-data.ipynb",
+      "code_cells": 20,
+      "executed_cells": 20,
+      "output_items": 26,
+      "embedded_images": 7
+    },
+    {
+      "notebook": "01-cv-image-classification/notebooks/05-image-classification-studio.ipynb",
+      "code_cells": 21,
+      "executed_cells": 21,
+      "output_items": 46,
+      "embedded_images": 8
+    },
+    {
+      "notebook": "02-cv-object-detection/notebooks/01-yolo11-rock-paper-scissors.ipynb",
       "code_cells": 8,
       "executed_cells": 8,
       "output_items": 13,
-      "embedded_images": 1
+      "embedded_images": 5
     },
     {
-      "notebook": "03-nlp-sentiment-analysis/notebooks/pytorch/01-nlp-overview.ipynb",
+      "notebook": "02-cv-object-detection/notebooks/02-yolo26-vehicle-counting.ipynb",
+      "code_cells": 15,
+      "executed_cells": 15,
+      "output_items": 20,
+      "embedded_images": 8
+    },
+    {
+      "notebook": "03-nlp-sentiment-analysis/notebooks/01-nlp-overview.ipynb",
       "code_cells": 3,
       "executed_cells": 3,
       "output_items": 3,
       "embedded_images": 0
     },
     {
-      "notebook": "03-nlp-sentiment-analysis/notebooks/pytorch/02-word-embeddings.ipynb",
+      "notebook": "03-nlp-sentiment-analysis/notebooks/02-word-embeddings.ipynb",
       "code_cells": 7,
       "executed_cells": 7,
-      "output_items": 11,
-      "embedded_images": 1
+      "output_items": 14,
+      "embedded_images": 2
     },
     {
-      "notebook": "03-nlp-sentiment-analysis/notebooks/pytorch/03-lstm-sentiment.ipynb",
-      "code_cells": 8,
-      "executed_cells": 8,
-      "output_items": 12,
-      "embedded_images": 1
+      "notebook": "03-nlp-sentiment-analysis/notebooks/03-lstm-sentiment.ipynb",
+      "code_cells": 10,
+      "executed_cells": 10,
+      "output_items": 18,
+      "embedded_images": 4
     },
     {
-      "notebook": "03-nlp-sentiment-analysis/notebooks/pytorch/04-pretrained-english-sentiment.ipynb",
+      "notebook": "03-nlp-sentiment-analysis/notebooks/04-pretrained-english-sentiment.ipynb",
       "code_cells": 3,
       "executed_cells": 3,
       "output_items": 5,

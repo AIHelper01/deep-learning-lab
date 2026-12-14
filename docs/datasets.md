@@ -42,7 +42,7 @@ This guide describes what each dataset teaches, where it comes from, and how the
 - **Get it:** download the v1 YOLO26 export from the browser, or request the same export from the Roboflow REST API with a personal API key; both routes are documented in `english/02-cv-object-detection/data/README.md`. Datasets are staged outside the repository in a DataSet folder (classroom mirror `/workspace/DataSet/yolo/`), then imported from there:
 
 ```powershell
-uv run python .\english\scripts\fetch_rps.py --archive C:/Users/will/Downloads/Rock-Paper-Scissors.v1i.yolo26.zip --class-names paper rock scissors
+uv run python .\english\scripts\fetch_rps.py --archive C:/path/to/Rock-Paper-Scissors.v1i.yolo26.zip --class-names paper rock scissors
 ```
 ```bash
 # macOS/Linux, repository root, root uv environment (after `uv sync`)
@@ -87,7 +87,7 @@ uv run python english/scripts/import_vehicle_counting.py --from-staging
 
 - **Introduction:** English movie reviews for positive/negative sentiment classification. The source supplies 25,000 labeled training and 25,000 labeled test reviews, plus an unlabeled portion that this course does not use.
 - **Source:** [Stanford Large Movie Review Dataset](https://ai.stanford.edu/~amaas/data/sentiment/); [official archive](https://ai.stanford.edu/~amaas/data/sentiment/aclImdb_v1.tar.gz).
-- **Get it:** run an English embeddings or LSTM notebook. `english/common/course_data.py` downloads the archive and prepares shared JSONL files for PyTorch and Paddle.
+- **Get it:** run an English embeddings or LSTM notebook. `english/common/course_data.py` downloads the original archive into the repository-root `data/imdb/` and prepares shared JSONL files for PyTorch and Paddle.
 - **Local location:** `english/03-nlp-sentiment-analysis/data/imdb/` with `train.jsonl`, `validation.jsonl`, `test.jsonl`, and `provenance.json`.
 - **Course handling:** removes HTML, exact duplicate texts, texts containing CJK characters, and texts without English tokens; validation is drawn from source training reviews with seed 42. Labels are `0=negative`, `1=positive`. Balanced classroom subsets and filtering change counts; use provenance and notebook settings for actual run sizes. Fit vocabulary and Word2Vec on training data only.
 - **Attribution:** cite Maas et al. (2011), linked on the source page, and retain the archive's README and applicable terms. Course results are not unmodified IMDb benchmark results.
@@ -96,7 +96,7 @@ uv run python english/scripts/import_vehicle_counting.py --from-staging
 
 - **Introduction:** Chinese review sentiment data used by the Chinese NLP lessons; binary labels are interpreted in the lessons as `0=negative`, `1=positive`.
 - **Source:** [PaddleNLP dataset implementation](https://github.com/PaddlePaddle/PaddleNLP/blob/develop/paddlenlp/datasets/chnsenticorp.py); [course download archive](https://bj.bcebos.com/paddlenlp/datasets/ChnSentiCorp.zip).
-- **Get it:** `common/sentiment_cn.py` downloads and extracts the archive on first use. Both framework routes share `03-nlp-sentiment-analysis/data/ChnSentiCorp/` and the adjacent `ChnSentiCorp.zip`; do not run their extraction steps concurrently. If the copy already sits in the local dataset library, skip the download: `cp -R /workspace/DataSet/nlp/ChnSentiCorp 03-nlp-sentiment-analysis/data/`. Both routes produce identical results.
+- **Get it:** `common/sentiment_cn.py` downloads and extracts the archive on first use. The PyTorch lesson reads `03-nlp-sentiment-analysis/data/ChnSentiCorp/` and the adjacent `ChnSentiCorp.zip`. If the copy already sits in the local dataset library, skip the download: `cp -R /workspace/DataSet/nlp/ChnSentiCorp 03-nlp-sentiment-analysis/data/`. Both routes produce identical results.
 - **Course splits:** the same module writes reproducible JSONL splits to `03-nlp-sentiment-analysis/data/chnsentiment/{train,validation,test}.jsonl` and records row counts, dropped rows, removed duplicates and source SHA-256 values in `provenance.json` beside them. Validation is 20% per label drawn from the official `train.tsv`; the **labelled official `dev.tsv` is the final evaluation split**, because the shipped `test.tsv` carries no labels. Tokenization uses jieba word segmentation with no stopword list, so negation words survive.
 - **Format and splits:** TSV files, with headers; the PaddleNLP distribution reads training as `label, text`, development as `qid, label, text`, and test as `qid, text` with no gold label. Inspect the extracted directory nesting and notebook paths. Do not treat unlabeled test predictions as measured accuracy; use labeled development data or a documented labeled evaluation split. Record actual row counts rather than borrowing counts from differently packaged mirrors.
 - **Attribution:** retain the source archive's notices. The loader's software license does not establish a separate license for the review texts.
@@ -118,4 +118,4 @@ uv run python english/scripts/import_vehicle_counting.py --from-staging
 
 Pretrained model downloads are separate from course datasets. ResNet18 uses ImageNet weights; YOLO downloads detector weights; optional [DistilBERT fine-tuned on SST-2](https://huggingface.co/distilbert/distilbert-base-uncased-finetuned-sst-2-english) performs English binary sentiment inference. SST-2 is not the IMDb training set, and the course does not download it as an additional training corpus. Model-card metrics are not local evaluation results.
 
-English caches are `english/data/torch-cache/`, `english/data/huggingface/`, and detection weights in `english/02-cv-object-detection/outputs/weights/`. Download data and weights before class; copy required caches and provenance for offline use, but recreate environments per platform. Keep source attribution, versions, checksums where available, actual split counts, class mappings, and transformation notes. Dataset files and model products remain excluded from Git.
+English caches are `english/data/torch-cache/`, `data/huggingface/`, and detection weights in `english/02-cv-object-detection/outputs/weights/`. Download data and weights before class; copy required caches and provenance for offline use, but recreate environments per platform. Keep source attribution, versions, checksums where available, actual split counts, class mappings, and transformation notes. Dataset files and model products remain excluded from Git.

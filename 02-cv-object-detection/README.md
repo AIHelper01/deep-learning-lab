@@ -1,47 +1,46 @@
-# 目标检测：YOLO26
+# 目标检测：手势检测与车流量统计
 
 中文课程（母本） · [English mirror](../english/02-cv-object-detection/README.md) · [中文总览](../README.zh-CN.md)
 
+**两个应用场景：图片定位，视频计数。** 01 输出手势的框和类别；02 在检测框的基础上用跟踪 ID 判定过线，输出分方向、分车型的车辆数。两个结果的验收标准不一样。
+
+## 训练和推理时看什么
+
+1. 打开一张带标注的样图，按数据集映射核对类别和框。验证训练、验证、测试划分各自的图片数。
+2. 从预训练权重出发，观察定位损失、分类损失和验证 mAP。区分课程短跑和完整训练。
+3. 重载本次训练保存的权重，读取 mAP50 和 mAP50–95，并标明是验证还是测试结果。后者综合多个重叠度阈值，对框的位置要求更严。
+4. 查看单图预测。每个框有自己的类别和置信度，一张图可以同时出现多个目标。对照真实标注找漏检和误检。
+5. 车流量课先数单帧中的框，再跟踪车辆 ID。检查两个方向的过线数之和，并用总过线数除以视频分钟数得到每分钟车流量。
+
+## 新手先区分：分对类、框得准、数得对
+
+分类回答「这张图是什么」，检测还要回答「它在哪里、有几个」。看同一张图时，**漏检**是该有框却没有，**误检**是不该有框却画了框。类别判对了，框偏得太远也不算一次合格检测。mAP50 和 mAP50–95 的区别，可以先从「框的位置要求有多严」理解。
+
+车流量不是把每一帧检测到的框相加。同一辆车可能连续出现几十帧；要先用跟踪 ID 认出是同一辆车，再按过线方向计数。默认演示视频用于观察流程，不能替代真实道路上的评估。正式评估前，要检查同一来源的近似图片或同一视频的相邻帧有没有落到不同划分。
+
 ## 从 Notebook 开始
 
-两份正式课件都在 [notebooks/](notebooks/)，中英文使用相同的实验流程和只读数据。建议按编号学习。
+两课都使用 Ultralytics。手势课使用 YOLO11n 和原始 VOC 压缩包；车流量仍是独立的 YOLO26 案例。
 
 | Notebook | 任务 | 重点 |
 | --- | --- | --- |
-| [01 石头剪刀布检测](notebooks/01-yolo26-rock-paper-scissors.ipynb) | 使用 YOLO26n 检测石头、剪刀、布 | 从数据准备、训练和测试评估走到单张图片预测，完成第一个目标检测实验 |
-| [02 车流量统计](notebooks/02-yolo26-vehicle-counting.ipynb) | 检测五类车辆，在视频中跟踪并统计过线次数 | 在图片检测和计数的基础上，引入跨帧跟踪和过线判定 |
+| [01 YOLO11｜石头剪刀布](notebooks/01-yolo11-rock-paper-scissors.ipynb) | Ultralytics YOLO11n | 准备标注、从 COCO 权重微调，在同三张图对照新能力 |
+| [02 进阶｜车流量统计](notebooks/02-yolo26-vehicle-counting.ipynb) | Ultralytics 检测、跟踪和过线计数 | 在同一辆车跨帧出现时，用 ID 避免重复统计 |
 
-两份 Notebook 都内嵌了真实运行的「预期输出」和配图，清除 Jupyter 原生输出后仍可对照。
+中间 COCO 标注编号为 1=Rock、2=Paper、3=Scissors；Ultralytics 最终读的 YOLO 标签编号为 0=Rock、1=Paper、2=Scissors。
 
 ## 运行
 
-中英文共用同一套依赖与同一份只读数据。依赖由仓库根的 `pyproject.toml` + `uv.lock` 锁定，`uv sync` 一次即覆盖两个语言版本，两侧 notebook 的内核都是根 `.venv`。首次导入手势数据包，在仓库根目录运行。手势实验使用 [Rock-Paper-Scissors v1 的 YOLO26 导出](https://universe.roboflow.com/melikeavan/rock-paper-scissors-ishcs/dataset/1)。训练 3,939 张、验证 338 张、测试 186 张，类别编号为 `0=paper、1=rock、2=scissors`。车流量数据的导入命令见下文。
+手势课使用 [Ultralytics YOLO11 中文 Notebook](notebooks/01-yolo11-rock-paper-scissors.ipynb) 和[英文镜像](../english/02-cv-object-detection/notebooks/01-yolo11-rock-paper-scissors.ipynb)。转换脚本与训练脚本分别在 `scripts/`；[PaddleYOLO 原讲义加预训练过渡版](archive/yolo11-rps-paddle-original-plus-pretraining.ipynb)只保留备查。
+
+车流量案例用仓库根的锁定环境（`uv sync --locked`），从仓库根准备数据并打开 Notebook：
 
 ```bash
-# 课堂机器（macOS/Linux）：先按 data/README.md 把压缩包放进 DataSet 暂存区，再导入
-uv run python english/scripts/fetch_rps.py \
-  --archive /workspace/DataSet/yolo/Rock-Paper-Scissors.v1i.yolo26.zip --class-names paper rock scissors
+uv run python english/scripts/import_vehicle_counting.py --from-staging
+uv run python english/scripts/execute_and_save.py --group detection --language zh-CN --notebook 02-yolo26-vehicle-counting
 ```
 
-Windows 上在仓库根同步一次环境，再用启动器打开 JupyterLab：
-
-```powershell
-uv sync --locked --default-index https://pypi.org/simple
-uv run python .\english\scripts\fetch_rps.py --archive C:/Users/will/Downloads/Rock-Paper-Scissors.v1i.yolo26.zip --class-names paper rock scissors
-.\start-notebooks.ps1 -Language zh-CN -Module detection
-```
-
-已导入数据时无需再次导入，脚本拒绝合并或覆盖现有目录。选择根环境内核，逐格执行。中文输出写入 `02-cv-object-detection/outputs/`，英文输出写入 `english/02-cv-object-detection/outputs/`。
-
-手势实验与车流量实验共用同一个内核，环境细节见[环境准备](../docs/environment-setup.zh-CN.md)。
-
-手势实验默认 10 轮、320 像素；车流量实验默认 5 轮、320 像素（数据大一个数量级）。设置 `COURSE_EPOCHS=1` 可做全部正式训练数据的一轮实际运行与测试评估；`COURSE_SMOKE=1` 则改用 COCO8，只验证管线。两者不要混为默认轮数的结果。
-
-保存的实跑结果来自 Apple Silicon Mac 上的 MPS 设备，NVIDIA CUDA 尚未验证。Ultralytics 会用 `seed=42`
-打开「仅告警」的确定性开关，但 MPS 上的自动微分算子 `index_put_with_accumulate_mps` 没有确定性实现，
-因此重跑与记录成绩只在整体上一致，不保证逐位复现。
-
-预期输出的文字摘自实跑记录，图片位于 `assets/`。重跑后可在仓库根目录刷新：`uv run python scripts/embed_expected_outputs.py --module 02-cv-object-detection`。
+`COURSE_SMOKE=1` 仅对车辆 Notebook 用 COCO8 验证流程，不生成真实车流量成绩。
 
 ## 车流量统计案例
 
@@ -60,9 +59,16 @@ Windows 上在仓库根 `uv sync` 之后：
 uv run python .\english\scripts\import_vehicle_counting.py --from-staging
 ```
 
-跟踪依赖 `lapx` 已锁定。`COURSE_SMOKE=1` 只检查 COCO8 检测链路，不跑车辆视频。设置 `VEHICLE_CHECKPOINT` 指向已有的 `best.pt` 可跳过训练；同一训练目录须保留 `args.yaml`。不指定时默认训练 5 轮。自选视频设 `TRAFFIC_VIDEO`，默认合成片只用于验收，不代表实路。
+跟踪依赖 `lapx`（提供 `lap` 模块）已在检测锁定环境中；`COURSE_SMOKE=1` 时只做 COCO8 诊断并跳过车辆视频。默认演示视频是由数据集真实车辆裁剪合成的短片（每辆车只过一次线，有确定答案），设置 `TRAFFIC_VIDEO=/path/to/你的道路视频.mp4`（Windows 用 `$env:TRAFFIC_VIDEO`）可换成真实视频。计数实现见 `english/common/traffic_counting.py`。
 
-[本次实跑报告](../english/reports/vehicle-counting-v2-executed.json)：合成片总数 6 辆匹配；方向真值 4／2，预测 5／1，方向未通过。
+本轮用同一份 YOLO26n 初始权重、同 12 张验证图及同 0.25 展示阈值复跑。每图总数 MAE 从 **1.00 降到 0.83**；各类绝对误差加总后取均值，从 **1.50 降到 1.00**。它们不是同一个量，也不代表独立道路表现。
+
+合成片真值正向 4／反向 2；本轮仍预测 5／1，总数虽同为 6，方向验收没通过。Notebook 保留这个真实错误。自选视频路径不存在会报错；COCO8 诊断跳过车辆视频。用 VEHICLE_CHECKPOINT 指向已有的车辆课程 best.pt 可跳过训练（需保留原训练目录的 args.yaml）。新产物在各语言的 outputs/vehicle-v2/，不覆盖旧实验。
+
+### 新增的两项验收
+
+- 手势 Notebook 用固定权重对比漏检、错类、误报：无手势的环形图案在 1 轮时无框，5 轮时误报 1 个。它是现场生成的负例，不是真实泛化测试。留出集已被看过，不用于反复调阈值。
+- 车流 Notebook 只数实际穿越有限线段的轨迹，并画出预测过线时间轴。真实道路视频可配 `TRAFFIC_GROUND_TRUTH` CSV（列 `frame,direction,class`）逐事件核对，不提供标签就只报告预测。合成片 9 秒外推的车流量不是道路测量。正式道路验收按不同录制视频或路段分组，防止近重复帧跨划分。
 
 ## 配套讲义和数据专题
 
@@ -72,6 +78,6 @@ uv run python .\english\scripts\import_vehicle_counting.py --from-staging
 
 [VOC / COCO / YOLO 转换与小土堆查看器](dataset-formats/README.md)是平行专题，训练直接读取 YOLO 导出。完整来源、许可、哈希、划分见[数据集指南](../docs/datasets.zh-CN.md)。
 
-## 历史对照
+## 历史资料
 
-原 [PaddleYOLO / YOLO11 Notebook](notebooks/01-yolo11-rock-paper-scissors.ipynb) 保留在 `notebooks/` 里作为课程原件对照，它依赖仓库外的 PaddleYOLO 工程（`yolo11_*_600e_coco.yml` 等配置、Linux 路径与旧数据包），因此只读、从不执行，也不参与中英配对：`scripts/check_parity.py` 的 `HISTORY_IN_NOTEBOOKS` 与 `ONE_SIDED` 记录了这一处理，`english/scripts/execute_and_save.py` 与 `english/scripts/verify_saved_outputs.py` 都把它排除在执行与产出校验之外。[历史理论](archive/lessons/03-yolo-theory.md)与[历史叶病虫害实践](archive/lessons/04-yolo-practice.md)仍在 `archive/lessons/`。
+原 PaddleYOLO 命令见[归档原讲义](archive/yolo11-rps-historical-original.ipynb)。阶段性的 PP-YOLOE+ 实验不属于当前课程。[历史理论](archive/lessons/03-yolo-theory.md)与[历史叶病虫害实践](archive/lessons/04-yolo-practice.md)仍可查阅。

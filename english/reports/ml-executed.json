@@ -2,15 +2,15 @@
   "group": "ml",
   "language": "en",
   "python": "3.12.12",
-  "executable": "/Users/will/workspace/deep-learning-lab/.venv/bin/python3",
+  "executable": "<repo>/.venv/bin/python",
   "results": [
     {
       "notebook": "00-ml-classification/notebooks/01_Titanic-Case.ipynb",
       "status": "passed",
       "run_mode": "Default classroom training parameters",
-      "seconds": 93.92,
-      "code_cells": 98,
-      "output_items": 97,
+      "seconds": 88.34,
+      "code_cells": 101,
+      "output_items": 101,
       "png_outputs": 28
     }
   ]

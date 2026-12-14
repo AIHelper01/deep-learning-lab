@@ -29,7 +29,7 @@ def child(path):
 def main():
     parser = argparse.ArgumentParser()
     parser.add_argument('--child')
-    parser.add_argument('--group', choices=['vision','torch-nlp','paddle-nlp','detection','pretrained'])
+    parser.add_argument('--group', choices=['vision','torch-nlp','detection','pretrained'])
     parser.add_argument('--resume', action='store_true', help='Skip already-passed notebooks in this group.')
     parser.add_argument('--match', default='', help='Run only paths containing this text.')
     args = parser.parse_args()
@@ -38,10 +38,9 @@ def main():
         return
     groups = {
         'vision': sorted((ROOT/'01-cv-image-classification').rglob('*.ipynb')),
-        'torch-nlp': sorted((ROOT/'03-nlp-sentiment-analysis/notebooks/pytorch').glob('0[1-3]*.ipynb')),
-        'paddle-nlp': sorted((ROOT/'03-nlp-sentiment-analysis/notebooks/paddle').glob('*.ipynb')),
+        'torch-nlp': sorted((ROOT/'03-nlp-sentiment-analysis/notebooks').glob('0[1-3]*.ipynb')),
         'detection': sorted((ROOT/'02-cv-object-detection/notebooks').glob('*.ipynb')),
-        'pretrained': sorted((ROOT/'03-nlp-sentiment-analysis/notebooks/pytorch').glob('04*.ipynb')),
+        'pretrained': sorted((ROOT/'03-nlp-sentiment-analysis/notebooks').glob('04*.ipynb')),
     }
     if not args.group:
         parser.error('--group is required')

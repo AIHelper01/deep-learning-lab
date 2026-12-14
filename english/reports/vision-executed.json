@@ -2,43 +2,52 @@
   "group": "vision",
   "language": "en",
   "python": "3.12.12",
-  "executable": "/Users/will/workspace/deep-learning-lab/.venv/bin/python3",
+  "executable": "<repo>/.venv/bin/python",
   "results": [
     {
       "notebook": "01-cv-image-classification/notebooks/01-lenet-mnist.ipynb",
       "status": "passed",
       "run_mode": "Default classroom training parameters",
-      "seconds": 6.31,
-      "code_cells": 17,
-      "output_items": 21,
-      "png_outputs": 5
+      "seconds": 10.26,
+      "code_cells": 20,
+      "output_items": 25,
+      "png_outputs": 7
     },
     {
       "notebook": "01-cv-image-classification/notebooks/02-lenet-cifar10.ipynb",
       "status": "passed",
       "run_mode": "Default classroom training parameters",
-      "seconds": 7.43,
-      "code_cells": 17,
-      "output_items": 21,
-      "png_outputs": 5
+      "seconds": 12.65,
+      "code_cells": 20,
+      "output_items": 26,
+      "png_outputs": 7
     },
     {
       "notebook": "01-cv-image-classification/notebooks/03-resnet-cifar10.ipynb",
       "status": "passed",
       "run_mode": "Default classroom training parameters",
-      "seconds": 80.17,
-      "code_cells": 17,
-      "output_items": 21,
-      "png_outputs": 5
+      "seconds": 86.25,
+      "code_cells": 20,
+      "output_items": 26,
+      "png_outputs": 7
     },
     {
       "notebook": "01-cv-image-classification/notebooks/04-lenet-custom-data.ipynb",
       "status": "passed",
       "run_mode": "Default classroom training parameters",
-      "seconds": 6.57,
-      "code_cells": 17,
-      "output_items": 22,
-      "png_outputs": 5
+      "seconds": 9.21,
+      "code_cells": 20,
+      "output_items": 26,
+      "png_outputs": 7
+    },
+    {
+      "notebook": "01-cv-image-classification/notebooks/05-image-classification-studio.ipynb",
+      "status": "passed",
+      "run_mode": "Default classroom training parameters",
+      "seconds": 10.34,
+      "code_cells": 21,
+      "output_items": 46,
+      "png_outputs": 8
     }
   ]
 }

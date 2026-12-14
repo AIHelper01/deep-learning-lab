@@ -1,12 +1,28 @@
 # 检测数据
 
-本模块的所有数据集都经过校验导入器进入 `data/`，而不是直接复制：导入器会在数据旁写入 `provenance.json`，记录来源元数据、压缩包 SHA-256、类别名与实测数量。下面每个数据集都给出 **cp 方式**（把已有的压缩包放进 DataSet 暂存区再导入）和**下载方式**（压缩包从哪里获取）。数据不提交 Git；目标目录已存在时导入器拒绝覆盖，因此每份数据只导入一次。
+Ultralytics YOLO26 数据集经过校验导入器进入 `data/`，而不是直接复制：导入器会在数据旁写入 `provenance.json`，记录来源元数据、压缩包 SHA-256、类别名与实测数量。下面每个数据集都给出 **cp 方式**（把已有的压缩包放进 DataSet 暂存区再导入）和**下载方式**（压缩包从哪里获取）。数据不提交 Git；目标目录已存在时导入器拒绝覆盖，因此每份数据只导入一次。
 
 [数据集目录](../../docs/datasets.zh-CN.md#石头剪刀布yolo26-目标检测) · [车辆计数说明](../../docs/datasets.zh-CN.md#车辆计数车流量统计yolo26) · [VOC / COCO / YOLO 转换与小土堆查看器](../dataset-formats/README.md) 是独立专题，不混入训练流程。
 
-## 石头剪刀布 v1
+## 原始石头剪刀布（现用 Ultralytics YOLO11n）
 
-来源：[melikeavan / Rock-Paper-Scissors v1](https://universe.roboflow.com/melikeavan/rock-paper-scissors-ishcs/dataset/1)，CC BY 4.0。中英文 YOLO26n 课程共用 `english/02-cv-object-detection/data/rock-paper-scissors-ishcs-v1/`，两侧各自写入本模块 `outputs/`。
+此路线只用 `/workspace/DataSet/yolo/Rock-Paper-Scissors.zip`，不是 v1。原包是 6,455 对 JPG / VOC XML，未附历史划分和可核实的许可。以下命令在仓库根执行，不改原 ZIP、不发布数据：
+
+```bash
+uv run python 02-cv-object-detection/scripts/prepare_original_rps.py /workspace/DataSet/yolo/Rock-Paper-Scissors.zip
+```
+
+本地写入 `02-cv-object-detection/data/rock-paper-scissors-original/`。2,516 份空 XML 未经确认不是可靠的背景样本，本次排除；709 个越界框裁到图内。相同文件来源和 JPEG 完全相同的图片放在同一侧。固定结果：3,543 张训练、396 张验证，另有从训练集取出的 192 张短跑子集。没有独立测试集。
+
+## 原版手势的分组留出测试
+
+已准备原版 VOC 数据后，在仓库根执行 `uv run python 02-cv-object-detection/scripts/prepare_grouped_rps.py`。新目录 `data/rock-paper-scissors-grouped/` 有按拍摄来源和近似图分组的训练、验证和测试 COCO 清单。旧目录保持不变，作为第一次课堂划分备查。现行分组固定为 3,127／413／399 张。再执行 `uv run python 02-cv-object-detection/scripts/prepare_ultralytics_yolo11_rps.py`，生成独立 YOLO 数据目录 `data/rock-paper-scissors-ultralytics/`（0=Rock、1=Paper、2=Scissors）。此步骤不改变源图片、分组或框。
+
+## 已归档：石头剪刀布 v1（不用于现行课程）
+
+以下保留的是旧 YOLO26 手势实验的数据记录，不用于现行原版手势课。
+
+来源：[melikeavan / Rock-Paper-Scissors v1](https://universe.roboflow.com/melikeavan/rock-paper-scissors-ishcs/dataset/1)，CC BY 4.0。中英文两条手势检测路线共用 `english/02-cv-object-detection/data/rock-paper-scissors-ishcs-v1/`，两侧各自写入本模块 `outputs/`。
 
 正式 YOLO26 导出为训练 3,939 / 验证 338 / 测试 186 张，标注框 4,610 / 400 / 204 个。已逐图核对类别顺序：**0=paper、1=rock、2=scissors**，只补充英文名称，编号、标注和划分不变。历史镜像包与扁平 VOC 包不用于默认训练。
 
@@ -23,10 +39,10 @@ uv run python english/scripts/fetch_rps.py \
 Windows PowerShell（先在仓库根 `uv sync`）：
 
 ```powershell
-uv run python .\english\scripts\fetch_rps.py --archive C:/Users/will/Downloads/Rock-Paper-Scissors.v1i.yolo26.zip --class-names paper rock scissors
+uv run python .\english\scripts\fetch_rps.py --archive C:/path/to/Rock-Paper-Scissors.v1i.yolo26.zip --class-names paper rock scissors
 ```
 
-已解压的正式导出可放在任意目录，再用 `--export-dir <目录>` 导入。直接 `cp -R <已解压导出> english/02-cv-object-detection/data/rock-paper-scissors-ishcs-v1/` 也能跑通，但会缺少导入器写出的 `provenance.json`，因此推荐走导入器。
+已解压的正式导出可放在任意目录，再用 `--export-dir <目录>` 导入。直接 `cp -R <已解压导出> english/02-cv-object-detection/data/rock-paper-scissors-ishcs-v1/` 不推荐：它会缺少 课程校验需要的 `provenance.json`，因此推荐走导入器。
 
 ### 下载方式
 

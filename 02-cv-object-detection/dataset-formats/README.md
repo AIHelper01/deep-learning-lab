@@ -13,7 +13,7 @@
 在仓库根目录 `uv sync` 后执行（只需导入一次，已存在目标目录时脚本拒绝覆盖）：
 
 ```powershell
-uv run python .\english\scripts\fetch_rps.py --archive C:/Users/will/Downloads/Rock-Paper-Scissors.v1i.yolo26.zip --class-names paper rock scissors
+uv run python .\english\scripts\fetch_rps.py --archive C:/path/to/Rock-Paper-Scissors.v1i.yolo26.zip --class-names paper rock scissors
 ```
 
 macOS/Linux 用仓库根环境（先 `uv sync`），压缩包先按[数据说明](../data/README.md)放进 DataSet 暂存区：
@@ -114,3 +114,14 @@ uv run python english/scripts/check_dataset_formats.py --source english/02-cv-ob
 ```
 
 第二条命令生成上面的示例目录；目录已存在时拒绝覆盖。重复验证可指定新的空 `--output-root`，不要删除或覆盖原始数据。
+
+## 预期输出与本地验证
+
+本地校验通过了 YOLO、VOC、COCO 之间的 6 个转换方向。RPS v1 的 test 划分实测为
+186 张图、204 个框。YOLO → VOC → YOLO 和 YOLO → COCO → YOLO 往返后，图片字节、
+类别和标注框均通过对照检查，坐标容差为 0.001 像素。
+转换产物包括图片、目标格式标注，以及该格式使用的数据集索引或类别映射。现有输出目录会被拒绝覆盖。
+[实测校验报告](../../english/reports/dataset-formats-validation.json)
+
+**查看器理论预期。** 加载与所选格式相符的导出目录或文件后，应能打开对应图片，
+查看边界框及类别。以相同图片在三个格式中的框位置和类别是否一致作为核对标准。

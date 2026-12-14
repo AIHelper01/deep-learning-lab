@@ -2,31 +2,38 @@
 
 [Chinese course](../../03-nlp-sentiment-analysis/README.md) · [Project](../README.md)
 
+**Application: triage reviews by sentiment.** A review goes in; a positive or negative label and scores come out. This does not extract complaint topics or reliably understand negation, sarcasm or mixed feedback.
+
 ## Start with the notebooks
 
-Both routes are under [notebooks/](notebooks/). Choose one and complete lessons 01–03 in order. PyTorch continues from the image-classification module. Use PaddlePaddle to explore the same workflow with a different framework. Both routes share the English dataset and save their own weights and results.
+**PyTorch teaching path: word vectorization first, contextual encoding next.** Lesson 01 is preparation. Lesson 04 is optional and does not continue training the LSTM.
 
-| Lesson | PyTorch | PaddlePaddle | What you will do |
-| --- | --- | --- | --- |
-| 01 NLP basics | [Open notebook](notebooks/pytorch/01-nlp-overview.ipynb) | [Open notebook](notebooks/paddle/01-nlp-overview.ipynb) | Inspect sentiment labels, tokenize reviews, and encode them as token IDs |
-| 02 Word embeddings | [Open notebook](notebooks/pytorch/02-word-embeddings.ipynb) | [Open notebook](notebooks/paddle/02-word-embeddings.ipynb) | Train word embeddings and inspect neighbors and a 2D projection |
-| 03 LSTM sentiment classification | [Open notebook](notebooks/pytorch/03-lstm-sentiment.ipynb) | [Open notebook](notebooks/paddle/03-lstm-sentiment.ipynb) | Train and evaluate a classifier and inspect its predictions on reviews |
-| 04 Optional pretrained inference | [Open notebook](notebooks/pytorch/04-pretrained-english-sentiment.ipynb) | Use the same PyTorch notebook | Run an SST-2 checkpoint and compare its workflow with training an LSTM |
+| Order | What you learn | What comes out |
+| --- | --- | --- |
+| [01 Preparation: tokenization](notebooks/01-nlp-overview.ipynb) | Inspect reviews, labels and negation | An ordered token sequence |
+| [02 Stage 1: word vectorization](notebooks/02-word-embeddings.ipynb) | Token → ID → Word2Vec lookup; see how averaging loses word order | A 64-dimensional vector per token |
+| [03 Stage 2: contextual encoding and classification](notebooks/03-lstm-sentiment.ipynb) | Read both directions with an LSTM and classify the result | A 128-dimensional review representation and two scores |
+| [04 Optional: run a pretrained model](notebooks/04-pretrained-english-sentiment.ipynb) | Try a separate SST-2 checkpoint | Predictions from another model, not LSTM test scores |
+
 
 The notebooks include expected outputs and figures from recorded runs. They remain visible after clearing Jupyter outputs.
 
-Both routes use English IMDb movie reviews, the same deterministic data splits, the same
-English tokenizer, and `negative=0`, `positive=1`. Framework outputs and weights are separate.
+This PyTorch lesson uses Stanford IMDb English movie reviews with `negative=0`, `positive=1`. The prepared train/validation/test sets contain **19,922 / 4,980 / 24,676** reviews. The recorded LSTM classroom run uses **4,000 / 1,000 / 1,000**. The Chinese course uses ChnSentiCorp independently.
 
 ## Data and tokenizer
 
-Raw/prepared reviews live under data/. Experiment artifacts live under outputs/pytorch/
-and outputs/paddle/. Do not run dataset preparation concurrently from both kernels.
+Prepared reviews live under `data/imdb/`. Model weights and results live under `outputs/pytorch/`, separate from the Chinese course.
 
 The optional pretrained-model lesson uses the PyTorch environment and an English SST-2
 checkpoint. It is a separate inference demonstration, not a substitute for training LSTM.
 
 The Chinese word-embedding lessons also print the font selected for Chinese plot labels. Both editions show the projection at the same step.
+
+## Follow one review through the model
+
+Take “the room is not clean.” **Tokenisation** decides which pieces the model sees. The **vocabulary** maps those pieces to IDs. **Embeddings** turn the IDs into learnable numbers, and the LSTM reads them in order. Dropping “not” can reverse the meaning. Unseen words become an unknown token. Build the vocabulary from training text only.
+
+For a mixed review like “clean room, but terrible service,” ask why people might disagree, then compare the true label and the model prediction. Compare changes on validation data and report the final score on labeled evaluation data. For a review with no true label, you can report the prediction, but cannot say whether it was correct.
 
 ## Relationship to the Chinese course
 
@@ -37,15 +44,16 @@ The Chinese route trains on ChnSentiCorp reviews segmented with jieba through
 pretrained lesson uses a Chinese checkpoint fine-tuned on JD shopping reviews. The name
 difference is deliberate and recorded as an alias in `scripts/check_parity.py`.
 
+Word2Vec and LSTM smoke runs use separate `*-smoke/` directories and do not replace classroom checkpoints. LSTM Section 7 uses the same validation-selected checkpoint to report a majority-class reference, a confusion matrix, per-class metrics, and two high-scoring errors. Lesson 04 pins the verified SST-2 revision; the first run needs a download, then `HF_HUB_OFFLINE=1` works with the complete cache.
+
 ## Run
 
-Open one route and run its notebooks top to bottom, or execute a whole lesson from the command line and
+Open the PyTorch notebooks top to bottom, or execute a whole lesson from the command line and
 keep its real output. Run the commands from the repository root. In PowerShell,
-use `./start-notebooks.ps1 -Language en -Module pytorch`, or replace `pytorch` with `paddle` for PaddlePaddle.
+use `./start-notebooks.ps1 -Language en -Module pytorch`.
 
 ```bash
 uv run python english/scripts/execute_and_save.py --group pytorch
-uv run python english/scripts/execute_and_save.py --group paddle
 uv run python scripts/embed_expected_outputs.py --module 03-nlp-sentiment-analysis
 ```
 
@@ -53,4 +61,4 @@ uv run python scripts/embed_expected_outputs.py --module 03-nlp-sentiment-analys
 
 ## Route notes
 
-[PyTorch route](notebooks/pytorch/README.md) · [PaddlePaddle route](notebooks/paddle/README.md)
+[PyTorch route](notebooks/README.md)

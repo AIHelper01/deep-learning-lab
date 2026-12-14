@@ -10,7 +10,7 @@ import tarfile
 import requests
 
 IMDB_URL = "https://ai.stanford.edu/~amaas/data/sentiment/aclImdb_v1.tar.gz"
-CJK = re.compile(r"[\u3400-\u9fff\uf900-\ufaff]")
+CJK = re.compile(r"[\u3400-\u9fff\uf900-\ufaff\U00020000-\U000323af]")
 LABELS = ["negative", "positive"]
 
 
@@ -61,10 +61,15 @@ def prepare_imdb(data_dir):
     data_dir = Path(data_dir) / "imdb"
     data_dir.mkdir(parents=True, exist_ok=True)
     files = {name: data_dir / f"{name}.jsonl" for name in ('train', 'validation', 'test')}
+    archive = Path(__file__).resolve().parents[2] / "data" / "imdb" / "aclImdb_v1.tar.gz"
+    staged = data_dir / archive.name
+    if staged.exists() and not archive.exists():
+        archive.parent.mkdir(parents=True, exist_ok=True)
+        staged.rename(archive)
     if all(p.exists() for p in files.values()):
         return files
-    archive = data_dir / "aclImdb_v1.tar.gz"
     if not archive.exists():
+        archive.parent.mkdir(parents=True, exist_ok=True)
         print("Downloading the official IMDb English movie-review dataset.")
         temporary = archive.with_suffix('.part')
         with requests.get(IMDB_URL, stream=True, timeout=90) as response, temporary.open('wb') as out:
@@ -133,4 +138,6 @@ def load_reviews(data_dir, split='train', limit=None):
         raise ValueError('Choose train, validation, or test.')
     path = prepare_imdb(data_dir)[split]
     rows = [json.loads(line) for line in path.read_text(encoding='utf-8').splitlines()]
+    if any(CJK.search(row["text"]) for row in rows):
+        raise ValueError(f"Non-English characters in {path.name}. Rebuild the prepared IMDb splits.")
     return balanced_subset(rows, limit)

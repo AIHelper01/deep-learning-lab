@@ -1,0 +1,348 @@
+{
+  "model": "Ultralytics YOLO11n",
+  "ultralytics": "8.4.177",
+  "torch": "2.14.1",
+  "device": "mps",
+  "archive_sha256": "a64a1ee10c96eddc62a61f86dd01f04ae2d50c33c7653294adf0228057cd63d1",
+  "dataset": {
+    "profile": "rps-source-and-nearmatch-v1",
+    "archive_sha256": "a64a1ee10c96eddc62a61f86dd01f04ae2d50c33c7653294adf0228057cd63d1",
+    "image_set_sha256": "750309a951a3d2be35358136b33a9c38b0e7a530c463c7f2e480779b9ed01a73",
+    "split_sha256": {
+      "train": "e743f5ae2479cb71e03cbb9792462fa3555cd889ef69696f326f9497a59feea3",
+      "valid": "d9809e0b55889a682587ee9cdf87ce9484f34ec9e478abedadffa71ad69859ee",
+      "test": "abb667a689a824d69adc1b8f90b3174bac33131e7866cbb543e115f99be424e3"
+    },
+    "group_index_sha256": "0c8922c6cf72b2188cbccd2f027d41d987d6530e24e29715fccda5287747482f",
+    "grouping": "Video/session/filename keys, exact JPEG hashes and connected 32x32 grayscale near matches (flip allowed)",
+    "thumbnail_edge": 32,
+    "mean_pixel_distance_cutoff_0_to_255": 5.0,
+    "near_match_pairs": 401,
+    "cross_split_near_match_pairs": 0,
+    "seed": 65,
+    "source_keys": 50,
+    "component_count": 50,
+    "largest_component_images": 382,
+    "splits": {
+      "train": {
+        "images": 3127,
+        "source_groups": 39,
+        "boxes": {
+          "Rock": 1651,
+          "Paper": 1091,
+          "Scissors": 1033
+        }
+      },
+      "valid": {
+        "images": 413,
+        "source_groups": 6,
+        "boxes": {
+          "Rock": 142,
+          "Paper": 130,
+          "Scissors": 164
+        }
+      },
+      "test": {
+        "images": 399,
+        "source_groups": 5,
+        "boxes": {
+          "Rock": 131,
+          "Paper": 128,
+          "Scissors": 140
+        }
+      }
+    },
+    "validation_example": "Photo-on-2-16-22-at-10-19-AM-9_jpg.rf.79e2cf3a561a19b33a74e9ea9477df76.jpg",
+    "excluded_empty_xml": 2516,
+    "clipped_boxes": 709,
+    "original_annotation_boxes_retained": 4610
+  },
+  "classes": {
+    "0": "Rock",
+    "1": "Paper",
+    "2": "Scissors"
+  },
+  "training": {
+    "epochs": 5,
+    "imgsz": 192,
+    "batch": 8,
+    "seed": 42,
+    "cls_remap": false,
+    "pretrained_sha256": "0ebbc80d4a7680d14987a577cd21342b65ecfd94632bd9a8da63ae6417644ee1",
+    "checkpoint_sha256": "24300b7891cb37c518ea34c1d52f826a3129b326f468ea5a0aa30bdc0162b8fb",
+    "history": [
+      {
+        "epoch": "1",
+        "time": "58.6166",
+        "train/box_loss": "1.72771",
+        "train/cls_loss": "2.13095",
+        "train/dfl_loss": "1.60343",
+        "metrics/precision(B)": "0.46277",
+        "metrics/recall(B)": "0.3294",
+        "metrics/mAP50(B)": "0.33552",
+        "metrics/mAP50-95(B)": "0.15007",
+        "val/box_loss": "1.94629",
+        "val/cls_loss": "2.29186",
+        "val/dfl_loss": "1.88017",
+        "lr/pg0": "0.00197959",
+        "lr/pg1": "0.00197959",
+        "lr/pg2": "0.003"
+      },
+      {
+        "epoch": "2",
+        "time": "117.561",
+        "train/box_loss": "1.5009",
+        "train/cls_loss": "1.56818",
+        "train/dfl_loss": "1.44055",
+        "metrics/precision(B)": "0.44097",
+        "metrics/recall(B)": "0.36404",
+        "metrics/mAP50(B)": "0.34516",
+        "metrics/mAP50-95(B)": "0.16512",
+        "val/box_loss": "1.86506",
+        "val/cls_loss": "2.18987",
+        "val/dfl_loss": "1.75055",
+        "lr/pg0": "0.001604",
+        "lr/pg1": "0.001604",
+        "lr/pg2": "0.001604"
+      },
+      {
+        "epoch": "3",
+        "time": "177.66",
+        "train/box_loss": "1.35093",
+        "train/cls_loss": "1.31109",
+        "train/dfl_loss": "1.33699",
+        "metrics/precision(B)": "0.45116",
+        "metrics/recall(B)": "0.39069",
+        "metrics/mAP50(B)": "0.38588",
+        "metrics/mAP50-95(B)": "0.19431",
+        "val/box_loss": "1.9117",
+        "val/cls_loss": "2.43472",
+        "val/dfl_loss": "1.74941",
+        "lr/pg0": "0.001208",
+        "lr/pg1": "0.001208",
+        "lr/pg2": "0.001208"
+      },
+      {
+        "epoch": "4",
+        "time": "237.754",
+        "train/box_loss": "1.27006",
+        "train/cls_loss": "1.1277",
+        "train/dfl_loss": "1.28294",
+        "metrics/precision(B)": "0.5145",
+        "metrics/recall(B)": "0.46153",
+        "metrics/mAP50(B)": "0.50447",
+        "metrics/mAP50-95(B)": "0.27922",
+        "val/box_loss": "1.69495",
+        "val/cls_loss": "1.81757",
+        "val/dfl_loss": "1.61077",
+        "lr/pg0": "0.000812",
+        "lr/pg1": "0.000812",
+        "lr/pg2": "0.000812"
+      },
+      {
+        "epoch": "5",
+        "time": "296.602",
+        "train/box_loss": "1.14826",
+        "train/cls_loss": "0.98193",
+        "train/dfl_loss": "1.2065",
+        "metrics/precision(B)": "0.62558",
+        "metrics/recall(B)": "0.49284",
+        "metrics/mAP50(B)": "0.5347",
+        "metrics/mAP50-95(B)": "0.29068",
+        "val/box_loss": "1.71462",
+        "val/cls_loss": "1.82638",
+        "val/dfl_loss": "1.60443",
+        "lr/pg0": "0.000416",
+        "lr/pg1": "0.000416",
+        "lr/pg2": "0.000416"
+      }
+    ]
+  },
+  "validation": {
+    "images": 413,
+    "AP50": 0.5341162418970272,
+    "AP50_95": 0.290739186584215,
+    "classes": [
+      {
+        "class": "Rock",
+        "boxes": 142,
+        "AP50": 0.6220321623331513,
+        "AP50_95": 0.3270586395327352
+      },
+      {
+        "class": "Paper",
+        "boxes": 130,
+        "AP50": 0.3269621372715195,
+        "AP50_95": 0.1745477704335519
+      },
+      {
+        "class": "Scissors",
+        "boxes": 164,
+        "AP50": 0.653354426086411,
+        "AP50_95": 0.37061114978635795
+      }
+    ]
+  },
+  "test": {
+    "images": 399,
+    "AP50": 0.45943906587956157,
+    "AP50_95": 0.23197759307777924,
+    "classes": [
+      {
+        "class": "Rock",
+        "boxes": 131,
+        "AP50": 0.44901900855954907,
+        "AP50_95": 0.251715215177595
+      },
+      {
+        "class": "Paper",
+        "boxes": 128,
+        "AP50": 0.4290997606385261,
+        "AP50_95": 0.1900250373695096
+      },
+      {
+        "class": "Scissors",
+        "boxes": 140,
+        "AP50": 0.5001984284406096,
+        "AP50_95": 0.254192526686233
+      }
+    ]
+  },
+  "comparison": {
+    "split": "val",
+    "confidence": 0.25,
+    "selection": "Original validation Rock photo; first label-only Paper and Scissors pair in filename order with three distinct capture groups.",
+    "examples": [
+      {
+        "image": "Photo-on-2-16-22-at-10-19-AM-9_jpg.rf.79e2cf3a561a19b33a74e9ea9477df76.jpg",
+        "source_group": 2237,
+        "ground_truth": [
+          {
+            "class": "Rock",
+            "xyxy": [
+              444,
+              152,
+              546,
+              278
+            ]
+          }
+        ],
+        "pretrained": [
+          {
+            "class": "person",
+            "confidence": 0.914,
+            "xyxy": [
+              93.5,
+              155.4,
+              611.2,
+              638.5
+            ]
+          }
+        ],
+        "fine_tuned": [
+          {
+            "class": "Rock",
+            "confidence": 0.769,
+            "xyxy": [
+              441.4,
+              148.1,
+              534.9,
+              273.1
+            ]
+          }
+        ],
+        "annotation_example": "0 0.773437500 0.335937500 0.159375000 0.196875000"
+      },
+      {
+        "image": "20220216_222059_jpg.rf.4b6779f1f88b210fcbaddc04aa169e61.jpg",
+        "source_group": 225,
+        "ground_truth": [
+          {
+            "class": "Paper",
+            "xyxy": [
+              67,
+              268,
+              502,
+              470
+            ]
+          }
+        ],
+        "pretrained": [
+          {
+            "class": "person",
+            "confidence": 0.945,
+            "xyxy": [
+              1.0,
+              1.0,
+              639.0,
+              634.8
+            ]
+          }
+        ],
+        "fine_tuned": [
+          {
+            "class": "Paper",
+            "confidence": 0.91,
+            "xyxy": [
+              87.5,
+              273.9,
+              499.9,
+              471.4
+            ]
+          }
+        ],
+        "annotation_example": "1 0.444531250 0.576562500 0.679687500 0.315625000"
+      },
+      {
+        "image": "IMG_5636_MOV-10_jpg.rf.5cc0a61d80d0b751b56272cca4ea990d.jpg",
+        "source_group": 899,
+        "ground_truth": [
+          {
+            "class": "Scissors",
+            "xyxy": [
+              328,
+              346,
+              541,
+              496
+            ]
+          }
+        ],
+        "pretrained": [
+          {
+            "class": "person",
+            "confidence": 0.925,
+            "xyxy": [
+              4.7,
+              159.0,
+              638.1,
+              638.7
+            ]
+          },
+          {
+            "class": "book",
+            "confidence": 0.296,
+            "xyxy": [
+              0.2,
+              206.1,
+              46.8,
+              321.6
+            ]
+          }
+        ],
+        "fine_tuned": [
+          {
+            "class": "Paper",
+            "confidence": 0.433,
+            "xyxy": [
+              363.8,
+              336.2,
+              520.4,
+              524.2
+            ]
+          }
+        ],
+        "annotation_example": "2 0.678906250 0.657812500 0.332812500 0.234375000"
+      }
+    ]
+  }
+}

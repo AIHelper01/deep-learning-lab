@@ -1,0 +1,17 @@
+{
+  "group": "regression",
+  "language": "zh-CN",
+  "python": "3.12.12",
+  "executable": "<repo>/.venv/bin/python",
+  "results": [
+    {
+      "notebook": "../00-ml-regression/notebooks/01_Auto-MPG-Regression.ipynb",
+      "status": "passed",
+      "run_mode": "Default classroom training parameters",
+      "seconds": 6.37,
+      "code_cells": 17,
+      "output_items": 22,
+      "png_outputs": 5
+    }
+  ]
+}

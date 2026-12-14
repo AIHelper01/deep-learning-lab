@@ -65,7 +65,7 @@ if COURSE is None and (start / "english" / "COURSE_ROOT").is_file():
 if COURSE is None:
     raise RuntimeError("Start Jupyter inside the project or the english directory.")
 sys.path.insert(0, str(COURSE / "common"))
-os.environ.setdefault("HF_HOME", str(COURSE / "data" / "huggingface"))
+os.environ.setdefault("HF_HOME", str(COURSE.parent / "data" / "huggingface"))
 os.environ.setdefault("TORCH_HOME", str(COURSE / "data" / "torch-cache"))
 '''
 
@@ -381,7 +381,7 @@ def cv_notebook(path, title, experiment, dataset='mnist', custom=False):
 
 
 def overview(framework):
-    notebook(f'03-nlp-sentiment-analysis/notebooks/{framework}/01-nlp-overview.ipynb', [
+    notebook(f'03-nlp-sentiment-analysis/notebooks/01-nlp-overview.ipynb', [
         md('''# Natural Language Processing: an English-language introduction
 
         **Learning outcomes:** distinguish NLP tasks, explain tokenization and ambiguity,
@@ -531,7 +531,7 @@ def embeddings(framework):
     neighbors. Test an unknown word and explain why it has no trained vector. Compare
     sentence averaging with an order-sensitive LSTM in the next lesson.
     ''')]
-    notebook(f'03-nlp-sentiment-analysis/notebooks/{framework}/02-word-embeddings.ipynb',cells)
+    notebook(f'03-nlp-sentiment-analysis/notebooks/02-word-embeddings.ipynb',cells)
 
 
 TORCH_TEXT = '''
@@ -619,7 +619,7 @@ import paddle
 from paddle import nn
 
 paddle.seed(SEED)
-paddle.set_device("gpu" if paddle.is_compiled_with_cuda() else "cpu")
+paddle.set_device("gpu" if paddle.is_compiled_with_cuda() and paddle.device.cuda.device_count() else "cpu")
 
 class ReviewDataset(paddle.io.Dataset):
     def __init__(self, rows):
@@ -781,7 +781,7 @@ def sentiment(framework):
     lesson in the PyTorch route. Its SST-2 training task differs from this IMDb experiment;
     its published scores are not this course's results.
     ''')]
-    notebook(f'03-nlp-sentiment-analysis/notebooks/{framework}/03-lstm-sentiment.ipynb',cells)
+    notebook(f'03-nlp-sentiment-analysis/notebooks/03-lstm-sentiment.ipynb',cells)
 
 
 def main():
@@ -797,10 +797,9 @@ def main():
                 'ResNet18: transfer learning on CIFAR-10','resnet-cifar10',dataset='resnet')
     cv_notebook('01-cv-image-classification/notebooks/04-lenet-custom-data.ipynb',
                 'Custom digit classification with ImageFolder','custom-digits',custom=True)
-    for framework in ('pytorch','paddle'):
-        overview(framework)
-        embeddings(framework)
-        sentiment(framework)
+    overview('pytorch')
+    embeddings('pytorch')
+    sentiment('pytorch')
 
 
 if __name__=='__main__':

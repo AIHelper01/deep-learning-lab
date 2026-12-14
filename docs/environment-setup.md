@@ -9,7 +9,6 @@ From the repository root in PowerShell:
 ```powershell
 .\start-notebooks.ps1 -Language en            # English / vision
 .\start-notebooks.ps1 -Language en -Module pytorch
-.\start-notebooks.ps1 -Language en -Module paddle
 .\start-notebooks.ps1 -Language en -Module detection
 ```
 
@@ -64,8 +63,7 @@ English notebooks resolve `english/COURSE_ROOT` and Chinese notebooks resolve
 
 `paddlenlp` and `visualdl` are deliberately not in the root manifest or installed: they pin `protobuf 3.20.x`
 and target Paddle 2.x, which conflicts with the pinned `paddlepaddle==3.3.1` used by the
-validated runs. The current Chinese Paddle lessons (`03-nlp-sentiment-analysis/notebooks/paddle/`)
-only need `paddlepaddle` plus `gensim` and run in this environment.
+PaddleYOLO lesson. Sentiment classification uses PyTorch only.
 
 ## Device selection
 
@@ -83,10 +81,9 @@ DEVICE = torch.device(
 The two detection notebooks keep `DEVICE` as a plain string because Ultralytics takes the same
 three names (`"cuda"`, `"mps"`, `"cpu"`) directly, and the pretrained-transformers cells pass the
 same value to `pipeline(..., device=DEVICE)`. An Apple Silicon Mac therefore trains on MPS with no
-code change, and every report still states which device actually ran. The Paddle lessons keep
-`paddle.set_device("gpu" if paddle.is_compiled_with_cuda() else "cpu")` because the pinned
-`paddlepaddle==3.3.1` wheel has no MPS backend (`paddle.set_device("mps")` raises), so Paddle
-lessons run on CPU on macOS.
+code change, and every report still states which device actually ran. For PaddleYOLO, use a supported CPU or CUDA device. Paddle uses
+`paddle.set_device("gpu" if paddle.is_compiled_with_cuda() and paddle.device.cuda.device_count() else "cpu")` because the pinned
+`paddlepaddle==3.3.1` wheel has no MPS backend (`paddle.set_device("mps")` raises), so the PaddleYOLO lesson ran on CPU on macOS.
 
 Ultralytics turns on warn-only determinism through
 `torch.use_deterministic_algorithms(True, warn_only=True)` and keeps `seed=42`. On Apple Silicon
@@ -98,7 +95,7 @@ state the consequence instead - a rerun matches the recorded metrics in aggregat
 
 | Purpose | Command (repository root) |
 |---|---|
-| Execute a notebook and keep real outputs | `uv run python english/scripts/execute_and_save.py --group vision\|pytorch\|paddle\|detection\|ml [--language zh-CN] [--notebook <name>] [--cwd root\|notebook\|module]` |
+| Execute a notebook and keep real outputs | `uv run python english/scripts/execute_and_save.py --group vision\|pytorch\|detection\|ml [--language zh-CN] [--notebook <name>] [--cwd root\|notebook\|module]` |
 | Quote executed results back into the notebook (`Expected output` + `assets` figures) | `uv run python scripts/embed_expected_outputs.py [--module <module>] [--notebook <name>] [--include-archive] [--include-legacy]` |
 | Derive the English mirror from a Chinese master | `uv run python scripts/build_english_course.py [--check] [--force]` |
 | Derive the vision/NLP English mirrors from the Chinese masters | `uv run python scripts/build_chinese_course.py [--check] [--force]` |
@@ -111,6 +108,8 @@ state the consequence instead - a rerun matches the recorded metrics in aggregat
 `COURSE_SMOKE=1` swaps in a pipeline check (COCO8 for detection, random weights for ResNet) and
 `COURSE_EPOCHS=<n>` shortens training; neither score describes model quality, and reports must
 state the run configuration.
+
+The Jupyter runner saves `COURSE_SMOKE=1` notebooks and reports separately under `outputs/notebook-smoke/` in the selected language tree. It leaves the formal notebook and execution report alone. Module-specific diagnostic weights are also kept separate where supported. `--resume` checks the notebook source, lock file, helpers, settings and local input inventory before reusing a prior execution.
 
 Course notebooks run with the repository root as the working directory (`--cwd root`, the default).
 The Titanic notebook in `00-ml-classification/notebooks/` locates its module from the repository

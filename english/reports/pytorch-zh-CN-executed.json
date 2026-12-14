@@ -2,40 +2,40 @@
   "group": "pytorch",
   "language": "zh-CN",
   "python": "3.12.12",
-  "executable": "/Users/will/workspace/deep-learning-lab/.venv/bin/python3",
+  "executable": "<repo>/.venv/bin/python",
   "results": [
     {
-      "notebook": "../03-nlp-sentiment-analysis/notebooks/pytorch/01-nlp-overview.ipynb",
+      "notebook": "../03-nlp-sentiment-analysis/notebooks/01-nlp-overview.ipynb",
       "status": "passed",
       "run_mode": "Default classroom training parameters",
-      "seconds": 1.36,
+      "seconds": 1.37,
       "code_cells": 3,
       "output_items": 5,
       "png_outputs": 0
     },
     {
-      "notebook": "../03-nlp-sentiment-analysis/notebooks/pytorch/02-word-embeddings.ipynb",
+      "notebook": "../03-nlp-sentiment-analysis/notebooks/02-word-embeddings.ipynb",
       "status": "passed",
       "run_mode": "Default classroom training parameters",
-      "seconds": 6.71,
+      "seconds": 10.19,
       "code_cells": 7,
-      "output_items": 11,
-      "png_outputs": 1
-    },
-    {
-      "notebook": "../03-nlp-sentiment-analysis/notebooks/pytorch/03-lstm-sentiment.ipynb",
-      "status": "passed",
-      "run_mode": "Default classroom training parameters",
-      "seconds": 174.63,
-      "code_cells": 8,
       "output_items": 14,
-      "png_outputs": 1
+      "png_outputs": 2
     },
     {
-      "notebook": "../03-nlp-sentiment-analysis/notebooks/pytorch/04-pretrained-chinese-sentiment.ipynb",
+      "notebook": "../03-nlp-sentiment-analysis/notebooks/03-lstm-sentiment.ipynb",
       "status": "passed",
       "run_mode": "Default classroom training parameters",
-      "seconds": 10.66,
+      "seconds": 163.93,
+      "code_cells": 9,
+      "output_items": 16,
+      "png_outputs": 3
+    },
+    {
+      "notebook": "../03-nlp-sentiment-analysis/notebooks/04-pretrained-chinese-sentiment.ipynb",
+      "status": "passed",
+      "run_mode": "Default classroom training parameters",
+      "seconds": 5.75,
       "code_cells": 3,
       "output_items": 5,
       "png_outputs": 0

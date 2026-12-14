@@ -2,43 +2,52 @@
   "group": "vision",
   "language": "zh-CN",
   "python": "3.12.12",
-  "executable": "/Users/will/workspace/deep-learning-lab/.venv/bin/python3",
+  "executable": "<repo>/.venv/bin/python",
   "results": [
     {
       "notebook": "../01-cv-image-classification/notebooks/01-lenet-mnist.ipynb",
       "status": "passed",
       "run_mode": "Default classroom training parameters",
-      "seconds": 21.66,
-      "code_cells": 17,
-      "output_items": 22,
-      "png_outputs": 5
+      "seconds": 12.46,
+      "code_cells": 20,
+      "output_items": 26,
+      "png_outputs": 7
     },
     {
       "notebook": "../01-cv-image-classification/notebooks/02-lenet-cifar10.ipynb",
       "status": "passed",
       "run_mode": "Default classroom training parameters",
-      "seconds": 7.58,
-      "code_cells": 17,
-      "output_items": 21,
-      "png_outputs": 5
+      "seconds": 11.05,
+      "code_cells": 20,
+      "output_items": 27,
+      "png_outputs": 7
     },
     {
       "notebook": "../01-cv-image-classification/notebooks/03-resnet-cifar10.ipynb",
       "status": "passed",
       "run_mode": "Default classroom training parameters",
-      "seconds": 79.68,
-      "code_cells": 17,
-      "output_items": 21,
-      "png_outputs": 5
+      "seconds": 91.91,
+      "code_cells": 20,
+      "output_items": 28,
+      "png_outputs": 7
     },
     {
       "notebook": "../01-cv-image-classification/notebooks/04-lenet-custom-data.ipynb",
       "status": "passed",
       "run_mode": "Default classroom training parameters",
-      "seconds": 6.87,
-      "code_cells": 17,
-      "output_items": 22,
-      "png_outputs": 5
+      "seconds": 9.88,
+      "code_cells": 20,
+      "output_items": 28,
+      "png_outputs": 7
+    },
+    {
+      "notebook": "../01-cv-image-classification/notebooks/05-image-classification-studio.ipynb",
+      "status": "passed",
+      "run_mode": "Default classroom training parameters",
+      "seconds": 17.14,
+      "code_cells": 21,
+      "output_items": 49,
+      "png_outputs": 8
     }
   ]
 }
