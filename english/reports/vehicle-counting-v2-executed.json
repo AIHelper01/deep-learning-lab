@@ -1,0 +1,111 @@
+{
+  "platform": "Apple Silicon MPS",
+  "checkpoint": "reused prior five-epoch YOLO26n vehicle checkpoint",
+  "fresh_test_ap50": 0.701672659235679,
+  "fresh_test_ap50_95": 0.4012415963518254,
+  "paired_validation": {
+    "split": "valid",
+    "images": 12,
+    "conf": 0.25,
+    "imgsz": 320,
+    "total_mae": {
+      "before": 1.0,
+      "after": 0.8333333333333334
+    },
+    "summed_class_mae": {
+      "before": 1.5,
+      "after": 1.0
+    },
+    "per_class_mae": {
+      "truck": {
+        "before": 0.6666666666666666,
+        "after": 0.5
+      },
+      "bicycle": {
+        "before": 0.0,
+        "after": 0.0
+      },
+      "bus": {
+        "before": 0.5833333333333334,
+        "after": 0.25
+      },
+      "car": {
+        "before": 0.25,
+        "after": 0.25
+      },
+      "motorcycle": {
+        "before": 0.0,
+        "after": 0.0
+      }
+    }
+  },
+  "synthetic_clip_audit": {
+    "forward": {
+      "expected": 4,
+      "predicted": 5,
+      "error": 1,
+      "per_class": {
+        "bus": {
+          "expected": 1,
+          "predicted": 2,
+          "error": 1
+        },
+        "car": {
+          "expected": 1,
+          "predicted": 1,
+          "error": 0
+        },
+        "motorcycle": {
+          "expected": 1,
+          "predicted": 1,
+          "error": 0
+        },
+        "truck": {
+          "expected": 1,
+          "predicted": 1,
+          "error": 0
+        }
+      }
+    },
+    "backward": {
+      "expected": 2,
+      "predicted": 1,
+      "error": -1,
+      "per_class": {
+        "bus": {
+          "expected": 2,
+          "predicted": 1,
+          "error": -1
+        }
+      }
+    },
+    "total": {
+      "expected": 6,
+      "predicted": 6,
+      "error": 0,
+      "per_class": {
+        "bus": {
+          "expected": 3,
+          "predicted": 3,
+          "error": 0
+        },
+        "car": {
+          "expected": 1,
+          "predicted": 1,
+          "error": 0
+        },
+        "motorcycle": {
+          "expected": 1,
+          "predicted": 1,
+          "error": 0
+        },
+        "truck": {
+          "expected": 1,
+          "predicted": 1,
+          "error": 0
+        }
+      }
+    }
+  },
+  "counting_rule": "First stable crossing per track ID"
+}

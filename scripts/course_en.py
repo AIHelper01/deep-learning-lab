@@ -178,3 +178,148 @@ BLOCKS_EN_BY_FILE = {
         "from transformers import pipeline\nimport torch\nmodel_id = \"uer/roberta-base-finetuned-jd-binary-chinese\"\nDEVICE = (\"cuda\" if torch.cuda.is_available()\n          else \"mps\" if torch.backends.mps.is_available()\n          else \"cpu\")\nclassifier = pipeline(\"sentiment-analysis\", model=model_id, device=DEVICE)\nLABEL_CN = {\"negative\": \"负面\", \"positive\": \"正面\", \"0\": \"负面\", \"1\": \"正面\",\n            \"LABEL_0\": \"负面\", \"LABEL_1\": \"正面\",\n            \"positive (stars 4 and 5)\": \"正面\", \"negative (stars 1, 2 and 3)\": \"负面\"}\nreviews = [\"房间干净，位置方便，前台服务也很热情。\",\n           \"隔音很差，房间又小，下次不会再来住了。\"]\nfor text, result in zip(reviews, classifier(reviews, truncation=True, max_length=512)):\n    label = LABEL_CN.get(result[\"label\"].lower(), result[\"label\"])\n    print(f\"{label}（{result['score']:.3f}）：{text}\")": "from transformers import pipeline\nimport torch\nmodel_id = \"distilbert/distilbert-base-uncased-finetuned-sst-2-english\"\nDEVICE = (\"cuda\" if torch.cuda.is_available()\n          else \"mps\" if torch.backends.mps.is_available()\n          else \"cpu\")\nclassifier = pipeline(\"sentiment-analysis\", model=model_id, device=DEVICE)\nreviews = [\"The movie was engaging and beautifully acted.\",\n           \"The story was dull and the ending made no sense.\"]\nfor text, result in zip(reviews, classifier(reviews, truncation=True, max_length=512)):\n    print(f\"{result['label'].lower()} ({result['score']:.3f}): {text}\")",
     },
 }
+
+MD_EN_BY_FILE['02-cv-object-detection/notebooks/02-yolo26-vehicle-counting.ipynb'] = {'# YOLO26：从图片数车到视频过线': '# YOLO26: from counting boxes to counting crossings\n'
+                        '\n'
+                        'One car appears in 30 consecutive frames. Is that 30 cars, or one? This lesson '
+                        'separates three questions:\n'
+                        '\n'
+                        '| Step | Question | What to look at |\n'
+                        '| --- | --- | --- |\n'
+                        '| 1. Detect | What vehicles are in this frame? | A box and class for each vehicle '
+                        '|\n'
+                        '| 2. Track | Is it the same vehicle in the next frame? | The track ID carried '
+                        'across frames |\n'
+                        '| 3. Count crossings | Which vehicle passed, and in which direction? | The first '
+                        'valid crossing for each ID |\n'
+                        '\n'
+                        '**Classroom walkthrough:** No need to run anything. Read the saved image counts in '
+                        'Section 5 and the video check in Section 6. **Hands-on run:** Import the data using '
+                        'the [module guide](../README.md#start-with-the-notebooks). Reuse an existing '
+                        'checkpoint to skip training. With no checkpoint specified, the notebook trains for '
+                        'five epochs.',
+ '## 1. 数据集介绍：照片练检测，视频验过线': '## 1. Dataset: photos for detection, video for crossings\n'
+                            '\n'
+                            '| Data | What it is for |\n'
+                            '| --- | --- |\n'
+                            '| 6,565 real photos from [Vehicle-counting '
+                            'v4](https://universe.roboflow.com/vehicle-counting-rtvul/vehicle-counting-tksu5/dataset/4) '
+                            '| Boxes for five vehicle classes: 4,708 training, 1,661 validation and 196 test '
+                            'images. |\n'
+                            '| A nine-second synthetic clip with known directions | Made from real vehicle '
+                            'crops. We know how many should cross each way. It is **not road footage**. |\n'
+                            '\n'
+                            'Training images update the weights. Validation images track training and '
+                            'support the paired count comparison. Test images check the final detections. '
+                            'The splits serve different purposes.',
+ '## 2. 数据准备：导入并核对标注': '## 2. Data preparation: import and inspect the labels\n'
+                       '\n'
+                       'Use the [data guide](../data/README.md) to import the dataset. Then check two '
+                       'things: **how many images are in each split**, and **whether the sample boxes fit '
+                       'the right vehicles**. A YOLO label row contains class ID, center x, center y, width '
+                       'and height. The last four are relative to the image size.\n'
+                       '\n'
+                       'See `provenance.json` for the source and conversion notes. The original splits may '
+                       'still contain near duplicates. A test score here is not evidence for a new road.',
+ '## 3. 模型训练：先看起点，再微调': '## 3. Model training: check the baseline, then fine-tune\n'
+                        '\n'
+                        '### 3.1 The pretrained model already recognizes vehicles\n'
+                        '\n'
+                        'The COCO weights in `yolo26n.pt` already recognize bicycles, cars, buses, trucks '
+                        "and motorcycles. Fine-tuning adapts the model to this dataset's viewpoints, small "
+                        'distant vehicles and occlusion. Match COCO and course labels by **name**, not by '
+                        'numeric ID.\n'
+                        '\n'
+                        'Use the same 12 validation images before and after fine-tuning, both at 320 pixels '
+                        'and a confidence threshold of 0.25. Section 5 compares the results.',
+ '### 3.2 选择怎么跑：重载或训练': '### 3.2 Choose a run: reuse weights or train\n'
+                        '\n'
+                        '- **Classroom replay:** Set `VEHICLE_CHECKPOINT` to a trained `best.pt` before '
+                        'running. Keep `args.yaml` in its original run folder. The notebook reloads the '
+                        'model and proceeds to evaluation and counting. The saved outputs below use this '
+                        'route.\n'
+                        '- **Hands-on fine-tuning:** Leave `VEHICLE_CHECKPOINT` unset to start from the same '
+                        'COCO weights and train for five epochs by default.\n'
+                        '- **Environment check only:** `COURSE_SMOKE=1` uses COCO8 and produces no vehicle '
+                        'test or crossing scores.\n'
+                        '\n'
+                        'If you reload weights, the training curve belongs to the original run, not the '
+                        'current one.',
+ '## 4. 检测验收：类别对不对，框准不准？': '## 4. Check detection: are the classes and boxes right?\n'
+                           '\n'
+                           'Evaluate the final model on the 196 test images. AP50 uses a box overlap '
+                           'threshold of 0.50 IoU; AP50–95 averages across several overlap thresholds, '
+                           'including stricter ones. These scores evaluate **detections**, not the number of '
+                           'cars in one image or the accuracy of video crossing counts.',
+ '## 5. 单帧计数：总数对，不代表类别也对': '## 5. Count one frame: the total can be right while the classes are wrong\n'
+                           '\n'
+                           'There is one car and one bicycle. The model reports two cars. The **total error '
+                           'is zero**. But there is one extra car and one missing bicycle, so the **sum of '
+                           'the absolute class errors is two**.\n'
+                           '\n'
+                           'Use the same 12 validation images and threshold for both models. In the saved '
+                           'run, the mean absolute total error fell from **1.00 to 0.83 vehicles per '
+                           'image**. The mean per-image sum of absolute class errors fell from **1.50 to '
+                           '1.00**. These results describe these images, not the video or real roads.',
+ '## 6. 视频：先跟踪同一辆车，再判断是否过线': '## 6. Video: track the same vehicle, then check whether it crosses\n'
+                             '\n'
+                             '**Tracking tells us which vehicle it is.** ByteTrack links boxes across frames '
+                             'and assigns a track ID. A box is one observation. Seeing the same ID again '
+                             'does not increase the count.\n'
+                             '\n'
+                             '**Line crossing tells us whether it passed.** Use the bottom center of the box '
+                             'as the vehicle position. Treat points within one pixel of the line as neutral. '
+                             'Count only a change from one side to the other, once per ID. For example:\n'
+                             '\n'
+                             '| Positions of ID 7 | Count |\n'
+                             '| --- | --- |\n'
+                             '| Below → touches the line → below | 0: no crossing |\n'
+                             '| Below → touches the line → above | 1: moved to the other side |\n'
+                             '| Above → back below (still ID 7) | No extra count |\n'
+                             '\n'
+                             'Start with the synthetic clip and its known counts. Inspect the yellow line '
+                             'and tracks, then compare direction, class and total. An invalid video you '
+                             'explicitly select raises an error rather than falling back to the demo.',
+ '## 7. 读懂验收结果，再换真实道路视频': '## 7. Read the acceptance check, then try road footage\n'
+                          '\n'
+                          '| Direction | Ground truth | Predicted | Difference |\n'
+                          '| --- | ---: | ---: | ---: |\n'
+                          '| Forward | 4 | 5 | +1 |\n'
+                          '| Backward | 2 | 1 | −1 |\n'
+                          '| Total | 6 | 6 | 0 |\n'
+                          '\n'
+                          '**The total is correct, but the direction check fails.** The class breakdown puts '
+                          'the error in bus directions. Six vehicles divided by nine seconds in minutes '
+                          'gives 40 vehicles per minute. That is just a rate for this synthetic clip, not '
+                          'measured road traffic.\n'
+                          '\n'
+                          '**Use your own video:** Set `TRAFFIC_VIDEO` before running. The default line '
+                          'spans the frame at 55% of the frame height from the top. Set '
+                          '`TRAFFIC_LINE_RATIO=0.4` to move it to 40%. Hand-label direction and class for a '
+                          'short segment, then compare. With no manual labels, the report contains '
+                          'predictions only.',
+ '## 练习：改一个条件，再验一次': '## Exercise: change one thing and check again\n'
+                     '\n'
+                     '1. Before running any code, explain how a forward overcount of one and a backward '
+                     'undercount of one can cancel.\n'
+                     '2. Pick one check: identify the class with the directional error, or move the line on '
+                     'a short clip of your own. Change one thing at a time. Compare direction and class with '
+                     'the same manually verified events. The synthetic line is tied to its labels, so '
+                     '`TRAFFIC_LINE_RATIO` only affects a video you supply. Label the new crossing line if '
+                     'you move it.\n'
+                     '\n'
+                     'References: [YOLO26](https://docs.ultralytics.com/models/yolo26/) · '
+                     '[ByteTrack](https://docs.ultralytics.com/modes/track/).'}
+
+LINE_EN_BY_FILE['02-cv-object-detection/notebooks/02-yolo26-vehicle-counting.ipynb'] = {'COURSE_LANGUAGE = "zh-CN"': 'COURSE_LANGUAGE = "en"'}
+
+MD_SOURCE_SHA_BY_FILE = {'02-cv-object-detection/notebooks/02-yolo26-vehicle-counting.ipynb': {'# YOLO26：从图片数车到视频过线': 'ab12e530b4f340df8e6e25a197d3e34c37a48f44e5ba8d5a24e364e3c83cb959',
+ '## 1. 数据集介绍：照片练检测，视频验过线': '91f39b95f5fe5526319c3af29730bf6adb0b6d4528042584d2cb726fb53226cc',
+ '## 2. 数据准备：导入并核对标注': 'ed6f2e4db1a15c647f2a52b3eaeda63f6329320f30b1f844053bdeda6b865b56',
+ '## 3. 模型训练：先看起点，再微调': 'b76f5c735b057fd0dee1133d73d0aa9cd36b545115e2dcd4b2e14196f24efa88',
+ '### 3.2 选择怎么跑：重载或训练': '18fbd0fd2b07b7b91048b5bbbf5a980810b12d5d28657156dd2c819cc9706550',
+ '## 4. 检测验收：类别对不对，框准不准？': 'f4a887545c7fbc05842dd82be8841ee7f86f10029ba8064c461f8cdf77c51d44',
+ '## 5. 单帧计数：总数对，不代表类别也对': '4e48d3f10e8922466913f5ed4696151fa2aebe6ea5c5ddf20e64a07eb09aff59',
+ '## 6. 视频：先跟踪同一辆车，再判断是否过线': '792e5f1a01fd8f5faafa52d8602139cf4dd83b51a99e18af33882b40740fb00a',
+ '## 7. 读懂验收结果，再换真实道路视频': '7b814708f75791c878762dae0e53649b487e14ac730f39f8d1fcc82a08668cb1',
+ '## 练习：改一个条件，再验一次': 'f52ed3df741c73c4a4d3d5365696a3ec906057af9aa7e20514ed317498c40e12'}}

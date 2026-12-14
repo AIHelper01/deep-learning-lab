@@ -54,13 +54,13 @@ def main():
                             if key not in {'group', 'language', 'python', 'executable', 'results'}}
         except (json.JSONDecodeError, OSError):
             results = []
-    os.environ['COURSE_SMOKE'] = '0'
+    os.environ.setdefault('COURSE_SMOKE', '0')
     epochs_override = os.environ.get('COURSE_EPOCHS')
     run_mode = (f'{epochs_override}-epoch pipeline check via COURSE_EPOCHS'
                 if epochs_override else 'Default classroom training parameters')
-    run_mode_label = (('通过 COURSE_EPOCHS 指定的 ' + str(epochs_override) + ' 轮流程检查'
+    default_mode = run_mode
+    default_mode_zh = ('通过 COURSE_EPOCHS 指定的 ' + str(epochs_override) + ' 轮流程检查'
                        if epochs_override else '课堂默认训练参数')
-                      if args.language == 'zh-CN' else run_mode)
     os.environ['PYTHONIOENCODING'] = 'utf-8'
     os.environ['OMP_NUM_THREADS'] = '2'
     os.environ['MKL_NUM_THREADS'] = '2'
@@ -75,6 +75,17 @@ def main():
         if not groups[args.group]:
             parser.error(f'No notebook matched {args.notebook} in group {args.group}.')
     for path in groups[args.group]:
+        run_mode, run_mode_zh = default_mode, default_mode_zh
+        if args.group == 'detection' and path.stem == '02-yolo26-vehicle-counting':
+            if os.environ.get('VEHICLE_CHECKPOINT'):
+                if os.environ['COURSE_SMOKE'] == '1':
+                    parser.error('COCO8 diagnostics cannot use VEHICLE_CHECKPOINT.')
+                run_mode = 'Reused trained vehicle checkpoint; fresh test and video acceptance'
+                run_mode_zh = '重载已有车辆权重，重新测试并验收视频统计'
+            elif os.environ['COURSE_SMOKE'] == '1':
+                run_mode = 'COCO8 diagnostic only; no vehicle test or traffic counts'
+                run_mode_zh = 'COCO8 链路检查，不产生车辆测试或过线成绩'
+        run_mode_label = run_mode_zh if args.language == 'zh-CN' else run_mode
         relative = Path(os.path.relpath(path, ROOT)).as_posix()
         if args.resume and any(row['notebook']==relative and row['status']=='passed'
                                and row.get('run_mode')==run_mode for row in results):
@@ -117,7 +128,7 @@ def main():
                 cell.execution_count = None
         nb.metadata['execution_environment'] = {
             'python':sys.version.split()[0], 'executable':sys.executable,
-            'mode': (f'{epochs_override}-epoch pipeline check' if epochs_override else 'default classroom parameters'),
+            'mode': run_mode,
             'language': args.language,
             'manager':'uv', 'completed':False}
         start = time.time()

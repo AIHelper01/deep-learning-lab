@@ -63,6 +63,8 @@ The default traffic clip is synthesized offline from real vehicle crops in the d
 answer; set `TRAFFIC_VIDEO=/path/to/your.mp4` to count a real video instead. The counting and line-crossing
 implementation lives in [common/traffic_counting.py](../common/traffic_counting.py).
 
+Set `VEHICLE_CHECKPOINT` to a trained `best.pt` to skip training, keeping `args.yaml` in the same run folder. COCO8 smoke mode skips the vehicle video. In the [recorded replay](../reports/vehicle-counting-v2-executed.json), the synthetic clip total was correct (six vehicles), but the direction split was wrong: 5 forward and 1 backward versus 4 and 2.
+
 ## Supporting lessons and dataset formats
 
 - [Computer vision overview](lessons/01-cv-overview.md) · [CNN foundations](lessons/02-cnn-basics.md)

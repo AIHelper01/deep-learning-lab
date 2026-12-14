@@ -17,6 +17,10 @@ MPS is verified on that machine; CUDA is unverified everywhere. `data/` and `out
 datasets must be staged in the DataSet folder and then copied in before a run (see the module `data/README.md` files,
 which give both the `cp` command and the download command, and the [dataset guide](../docs/datasets.md)).
 
+## Vehicle checkpoint replay and direction audit
+
+The [vehicle replay report](vehicle-counting-v2-executed.json) records the reloaded checkpoint, paired validation count errors, and the synthetic direction check. Total crossings matched, but the direction split did not. These results are separate from the original training run below.
+
 ## Vehicle counting, traffic flow (2026-12-08, MPS)
 
 Both language courses ran the full lesson on the official

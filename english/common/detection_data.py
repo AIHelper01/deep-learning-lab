@@ -160,7 +160,8 @@ def prepare_rps(export_dir, output_yaml, *, require_course_source=True):
         require_course_source=require_course_source)
 
 
-def prepare_vehicle_counting(export_dir, output_yaml, *, require_course_source=True):
+def prepare_vehicle_counting(export_dir, output_yaml, *, require_course_source=True,
+                             normalize_segmentation_lines=True):
     """Validate the vehicle counting v4 export used by the traffic-counting lesson.
 
     Three source label files carry YOLO segmentation lines instead of detection boxes; they are
@@ -169,4 +170,5 @@ def prepare_vehicle_counting(export_dir, output_yaml, *, require_course_source=T
     return prepare_yolo_export(
         export_dir, output_yaml, expected_names=set(VEHICLE_CLASSES), expected_nc=len(VEHICLE_CLASSES),
         workspace=VEHICLE_WORKSPACE, project=VEHICLE_PROJECT, version=VEHICLE_VERSION,
-        require_course_source=require_course_source, normalize_segmentation_lines=True)
+        require_course_source=require_course_source,
+        normalize_segmentation_lines=normalize_segmentation_lines)

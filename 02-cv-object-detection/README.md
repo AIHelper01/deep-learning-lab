@@ -60,7 +60,9 @@ Windows 上在仓库根 `uv sync` 之后：
 uv run python .\english\scripts\import_vehicle_counting.py --from-staging
 ```
 
-跟踪依赖 `lapx`（提供 `lap` 模块）已在检测锁定环境中；`COURSE_SMOKE=1` 时视频链路仍可用，但模型不是车辆微调权重，计数仅供链路检查。默认演示视频是由数据集真实车辆裁剪合成的短片（每辆车只过一次线，有确定答案），设置 `TRAFFIC_VIDEO=/path/to/你的道路视频.mp4`（Windows 用 `$env:TRAFFIC_VIDEO`）可换成真实视频。计数实现见 `english/common/traffic_counting.py`。
+跟踪依赖 `lapx` 已锁定。`COURSE_SMOKE=1` 只检查 COCO8 检测链路，不跑车辆视频。设置 `VEHICLE_CHECKPOINT` 指向已有的 `best.pt` 可跳过训练；同一训练目录须保留 `args.yaml`。不指定时默认训练 5 轮。自选视频设 `TRAFFIC_VIDEO`，默认合成片只用于验收，不代表实路。
+
+[本次实跑报告](../english/reports/vehicle-counting-v2-executed.json)：合成片总数 6 辆匹配；方向真值 4／2，预测 5／1，方向未通过。
 
 ## 配套讲义和数据专题
 

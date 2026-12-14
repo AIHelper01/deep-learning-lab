@@ -21,6 +21,7 @@
 from pathlib import Path
 import argparse
 import ast
+import hashlib
 import json
 import re
 import sys
@@ -29,7 +30,7 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 
 from course_en import (BOOT_BLOCK, FONT_BLOCK_LINES, MD_EN, MD_EN_BY_FILE,
-                       LINE_EN, LINE_EN_BY_FILE, BLOCKS_EN_BY_FILE)
+                       LINE_EN, LINE_EN_BY_FILE, BLOCKS_EN_BY_FILE, MD_SOURCE_SHA_BY_FILE)
 
 CJK = re.compile(r"[\u3400-\u9fff\uf900-\ufaff]")
 # 运行信息/预期输出单元由各自语言的执行与内嵌脚本生成，镜像时先摘掉。
@@ -37,6 +38,7 @@ GENERATED_TAGS = {"course-runtime-info", "course-expected-output"}
 
 # 中文母本路径（仓库根）。01/03 两模块的 11 本课件全部以中文为母本。
 MASTERS = [
+    '02-cv-object-detection/notebooks/02-yolo26-vehicle-counting.ipynb',
     "01-cv-image-classification/notebooks/01-lenet-mnist.ipynb",
     "01-cv-image-classification/notebooks/02-lenet-cifar10.ipynb",
     "01-cv-image-classification/notebooks/03-resnet-cifar10.ipynb",
@@ -123,6 +125,10 @@ def build_notebook(master, audit, problems):
     for cell in cells:
         source = "".join(cell["source"])
         if cell["cell_type"] == "markdown":
+            heading = source.strip().splitlines()[0].strip() if source.strip() else ""
+            expected = MD_SOURCE_SHA_BY_FILE.get(master, {}).get(heading)
+            if expected and hashlib.sha256(source.strip().encode()).hexdigest() != expected:
+                problems.append(f"{master}: 中文正文有变动，请同步英文并更新校验值：{heading}")
             translated = translate_markdown(master, source, md_table, audit.md_used[master], problems)
             if CJK.search(translated):
                 problems.append(f"{master}: 英文 Markdown 仍含中文：{translated[:60]}")

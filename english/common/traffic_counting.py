@@ -6,6 +6,7 @@ vehicle plus a crossing test. These helpers are deliberately small and dependenc
 notebook can show every step.
 """
 from collections import Counter, defaultdict
+from math import hypot, isfinite
 from pathlib import Path
 
 VEHICLE_CLASSES = ('truck', 'bicycle', 'bus', 'car', 'motorcycle')
@@ -59,12 +60,20 @@ class LineCrossingCounter:
     """Count each tracked vehicle the first time its anchor crosses a counting line.
 
     The anchor is the bottom-centre of the box, i.e. where the vehicle touches the road, which
-    behaves better than the box centre on perspective views. A track counts once per direction,
-    and reversing back across the line does not double count.
+    behaves better than the box centre on perspective views. The first effective crossing of
+    each track counts once in its observed direction. Contacts with the line are neutral.
     """
 
-    def __init__(self, line, vehicle_classes=VEHICLE_CLASSES):
+    def __init__(self, line, vehicle_classes=VEHICLE_CLASSES, *, deadband_px=1.0):
         self.line = line
+        (x0, y0), (x1, y1) = line
+        self.line_length = hypot(x1 - x0, y1 - y0)
+        if not isfinite(self.line_length) or self.line_length == 0:
+            raise ValueError("The counting line must have two distinct finite endpoints.")
+        if not isfinite(deadband_px) or deadband_px < 0:
+            raise ValueError("Use a finite, nonnegative dead band.")
+        self.deadband_px = deadband_px
+        self.observed = set()
         self.vehicle_classes = set(vehicle_classes)
         self.previous = {}
         self.counted = {}
@@ -83,13 +92,17 @@ class LineCrossingCounter:
                 continue
             x1, y1, x2, y2 = box.xyxy[0].tolist()
             anchor = ((x1 + x2) / 2, y2)
-            value = side(anchor, self.line)
+            self.observed.add(track_id)
+            distance = side(anchor, self.line) / self.line_length
+            if abs(distance) <= self.deadband_px:
+                continue  # Keep the last known side while the anchor is on the line.
+            current = 1 if distance > 0 else -1
             previous = self.previous.get(track_id)
-            self.previous[track_id] = value
-            if self.counted.get(track_id) is not None or previous is None:
+            self.previous[track_id] = current
+            if track_id in self.counted or previous is None:
                 continue
-            if (previous > 0) != (value > 0):
-                direction = 1 if value > 0 else -1
+            if previous != current:
+                direction = current
                 self.counted[track_id] = direction
                 self.per_class[direction][label] += 1
                 self.last_event[direction] = {'class': label, 'track_id': track_id,
@@ -106,7 +119,7 @@ class LineCrossingCounter:
             if direction in self.last_event:
                 result[label]['last_crossing'] = self.last_event[direction]
         result['unique_vehicles_seen'] = len(self.counted)
-        result['tracks_observed'] = len(self.previous)
+        result['tracks_observed'] = len(self.observed)
         return result
 
     def vehicles_per_minute(self, fps, total_frames):
@@ -117,8 +130,8 @@ class LineCrossingCounter:
                 'total_crossings': total,
                 'vehicles_per_minute': round(total / duration_minutes, 1) if duration_minutes else None}
 
-def count_video(model, video, line, *, conf=0.25, imgsz=416, device='cpu', tracker='bytetrack.yaml',
-                vehicle_classes=VEHICLE_CLASSES, annotated_frames=(0, 40, 80)):
+def count_video(model, video, line, *, conf=0.25, imgsz=416, device=None, tracker='bytetrack.yaml',
+                vehicle_classes=VEHICLE_CLASSES, annotated_frames=(0, 40, 80), deadband_px=1.0):
     """Track one video and return line-crossing traffic counts plus a few annotated frames.
 
     The model may be a COCO pretrained or a course fine-tuned checkpoint; the tally always
@@ -127,28 +140,78 @@ def count_video(model, video, line, *, conf=0.25, imgsz=416, device='cpu', track
     """
     import cv2
 
+    if device is None:
+        import torch
+        device = ("cuda" if torch.cuda.is_available()
+                  else "mps" if torch.backends.mps.is_available()
+                  else "cpu")
     capture = cv2.VideoCapture(str(video))
     if not capture.isOpened():
         raise RuntimeError(f'OpenCV could not open the video: {video}')
-    fps = capture.get(cv2.CAP_PROP_FPS) or 25.0
+    fps = capture.get(cv2.CAP_PROP_FPS)
+    fps = fps if isfinite(fps) and fps > 0 else None
     width, height = int(capture.get(cv2.CAP_PROP_FRAME_WIDTH)), int(capture.get(cv2.CAP_PROP_FRAME_HEIGHT))
     declared_frames = int(capture.get(cv2.CAP_PROP_FRAME_COUNT))
     capture.release()
     wanted = {index for index in annotated_frames}
-    counter = LineCrossingCounter(line, vehicle_classes=vehicle_classes)
+    counter = LineCrossingCounter(line, vehicle_classes=vehicle_classes, deadband_px=deadband_px)
     frames_read = 0
     samples = []
     # One streaming tracking pass: persist=True keeps tracker IDs across frames.
     for frame_index, result in enumerate(model.track(source=str(video), stream=True, persist=True,
                                                      conf=conf, imgsz=imgsz, device=device,
                                                      tracker=tracker, verbose=False)):
-        counter.update(frame_index, frame_index / fps, result.boxes, result.names)
+        counter.update(frame_index, frame_index / fps if fps else None, result.boxes, result.names)
         if frame_index in wanted:
-            samples.append({'frame': frame_index, 'rgb': result.plot()[:, :, ::-1].copy()})
+            frame = result.plot()
+            start, end = (tuple(round(value) for value in point) for point in line)
+            cv2.line(frame, start, end, (0, 255, 255), 2)
+            samples.append({'frame': frame_index, 'rgb': frame[:, :, ::-1].copy()})
         frames_read += 1
+    if not frames_read:
+        raise RuntimeError(f"No frames were decoded: {video}")
     summary = counter.summary()
-    summary.update({'video': str(video), 'fps': round(fps, 2), 'frames_analysed': frames_read,
+    summary.update({'video': str(video), 'fps': round(fps, 2) if fps else None, 'frames_analysed': frames_read,
                     'declared_frames': declared_frames, 'frame_size': [width, height],
-                    'counting_line': list(line)})
+                    'counting_line': list(line), 'deadband_px': deadband_px})
     summary['flow'] = counter.vehicles_per_minute(fps, frames_read)
     return summary, samples
+
+def select_traffic_video(custom, demo):
+    """Return the user clip or the demo path; a bad explicit path must never fall back."""
+    if custom is None:
+        return Path(demo), True
+    if not custom.strip():
+        raise ValueError("TRAFFIC_VIDEO is empty; unset it to select the synthetic demo.")
+    video = Path(custom).expanduser()
+    if not video.is_file():
+        raise FileNotFoundError(f"TRAFFIC_VIDEO does not name a readable file: {video}")
+    return video, False
+
+
+def crossing_comparison(summary, spawns):
+    """Compare total, per direction, and per direction/class using signed errors."""
+    directions = ("forward", "backward")
+    truth = {direction: Counter() for direction in directions}
+    for spawn in spawns:
+        truth[spawn["direction"]][spawn["class"]] += 1
+    rows = {}
+    for key in (*directions, "total"):
+        relevant = directions if key == "total" else (key,)
+        actual = sum((Counter(summary[d]["per_class"]) for d in relevant), Counter())
+        expected = sum((truth[d] for d in relevant), Counter())
+        rows[key] = {
+            "expected": sum(expected.values()), "predicted": sum(actual.values()),
+            "error": sum(actual.values()) - sum(expected.values()),
+            "per_class": {name: {"expected": expected[name], "predicted": actual[name],
+                                 "error": actual[name] - expected[name]}
+                          for name in sorted(expected.keys() | actual.keys())},
+        }
+    return rows
+
+
+def image_count_errors(expected, predicted):
+    """Absolute count error and absolute category-wise errors are different quantities."""
+    names = expected.keys() | predicted.keys()
+    return (abs(sum(expected.values()) - sum(predicted.values())),
+            {name: abs(expected.get(name, 0) - predicted.get(name, 0)) for name in sorted(names)})
