@@ -1,3 +1,4 @@
+# 训练前先核对数据来源，再记录本次使用的设备和模型。
 """Run original PaddleYOLO YOLO11-s on the prepared RPS dataset."""
 import argparse
 import hashlib

@@ -4,6 +4,8 @@
 
 **Application: triage reviews by sentiment.** A review goes in; a positive or negative label and scores come out. This does not extract complaint topics or reliably understand negation, sarcasm or mixed feedback.
 
+First lab? [Read one example and learn how to read the charts](../../docs/first-lesson.md).
+
 ## Start with the notebooks
 
 **PyTorch teaching path: word vectorization first, contextual encoding next.** Lesson 01 is preparation. Lesson 04 is optional and does not continue training the LSTM.

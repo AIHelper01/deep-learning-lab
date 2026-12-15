@@ -1,3 +1,4 @@
+# 保留原始数据拆分；导入前后都核对图片和标注，便于复现。
 """Prepare the original RPS VOC archive for PaddleYOLO without modifying it."""
 import argparse
 from collections import Counter

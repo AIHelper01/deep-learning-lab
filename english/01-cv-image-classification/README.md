@@ -4,6 +4,8 @@
 
 **Application: give the whole image one label.** A handwritten digit resembles one form field; a color photo resembles an image to sort. If you also need the location of each object, use detection instead.
 
+First lab? [Read one example and learn how to read the charts](../../docs/first-lesson.md).
+
 ## Choose a notebook
 
 All four main lessons are in [notebooks/](notebooks/). Work through them in order. Each includes expected outputs from a recorded run that stay visible after clearing Jupyter outputs.

@@ -1,3 +1,4 @@
+# 改动 Notebook 或它的输入后，旧的运行结果不能被当作新结果复用。
 """Protect classroom notebooks from diagnostic reruns; detect stale execution receipts."""
 from pathlib import Path
 import sys

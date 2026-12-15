@@ -9,6 +9,8 @@ model export, and a reusable Pipeline workflow.
 
 **Application: predict a category from a table.** Use passenger records for a historical survival classification exercise. Accuracy needs real labels; this is not a model for real-world safety decisions.
 
+First lab? [Read one example and learn how to read the charts](../../docs/first-lesson.md).
+
 ## From training to predictions
 
 On your first pass, follow the SVM through Chapters 1–6: predict with the defaults in 3.8, predict with the tuned model in 4.5, and compare a passenger and the full holdout in 4.6. Then package and reload the complete pipeline once with joblib. The other classifiers, advanced pipelines, pickle, ONNX and boosted trees in Chapter 7 are optional.

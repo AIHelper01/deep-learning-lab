@@ -6,6 +6,7 @@ This guide describes what each dataset teaches, where it comes from, and how the
 
 | Dataset | Task | Used by |
 |---|---|---|
+| [Auto MPG and Titanic](#tabular-data-auto-mpg-and-titanic) | Table prediction | Regression and classification |
 | [MNIST](#mnist) | Handwritten digit classification | LeNet and custom-folder lessons |
 | [CIFAR-10](#cifar-10) | Object image classification | LeNet and ResNet18 |
 | [Rock Paper Scissors](#rock-paper-scissors) | Hand-gesture object detection | YOLO lessons |
@@ -14,6 +15,11 @@ This guide describes what each dataset teaches, where it comes from, and how the
 | [ChnSentiCorp](#chnsenticorp) | Chinese sentiment classification | Chinese NLP routes |
 | [COCO8](#coco8) | Tiny object-detection pipeline check | English detection smoke mode |
 | [Custom digits and LEDNUM](#custom-digits-and-lednum) | Custom image loading | Extension lessons |
+
+## Tabular data: Auto MPG and Titanic
+
+- [Auto MPG on Kaggle](https://www.kaggle.com/datasets/uciml/autompg-dataset): see the [module dataset guide](../english/00-ml-regression/data/README.md). Use 393 labeled rows for fitting and evaluation; five demonstration rows are unlabeled.
+- [Titanic on Kaggle](https://www.kaggle.com/competitions/titanic/data): see the [module dataset guide](../english/00-ml-classification/data/README.md). The original `train.csv` has survival labels; `test.csv` does not. The course scores a holdout from the labeled rows.
 
 ## MNIST
 
@@ -35,29 +41,11 @@ This guide describes what each dataset teaches, where it comes from, and how the
 
 ## Rock Paper Scissors
 
-- **Task and model:** hand-gesture bounding-box detection using Ultralytics **YOLO26n**, in both English and Chinese lessons.
-- **Source:** [melikeavan / Rock-Paper-Scissors v1](https://universe.roboflow.com/melikeavan/rock-paper-scissors-ishcs/dataset/1), [version listing](https://universe.roboflow.com/melikeavan/rock-paper-scissors-ishcs/dataset). The supplied official YOLO26 archive embeds matching project/version metadata and CC BY 4.0 notices.
-- **Content:** 4,463 images, with original splits of **3,939 training / 338 validation / 186 test** and **4,610 / 400 / 204 bounding boxes**. Auto-oriented images are stretched to 640x640; no export augmentation is listed. This is distinct from model-time training augmentation.
-- **Classes:** source names are numeric. Labeled crop review confirms **0=paper, 1=rock, 2=scissors**. The importer assigns those English names at the same IDs; it preserves labels and source splits.
-- **Get it:** download the v1 YOLO26 export from the browser, or request the same export from the Roboflow REST API with a personal API key; both routes are documented in `english/02-cv-object-detection/data/README.md`. Datasets are staged outside the repository in a DataSet folder (classroom mirror `/workspace/DataSet/yolo/`), then imported from there:
+The active [YOLO11n notebook](../english/02-cv-object-detection/notebooks/01-yolo11-rock-paper-scissors.ipynb) uses the original `Rock-Paper-Scissors.zip` with JPG images and VOC XML. The 6,455 original pairs are **not the training set size**. After filtering, clipping boxes and grouping by image source, there are **3,127 training / 413 validation / 399 test** images.
 
-```powershell
-uv run python .\english\scripts\fetch_rps.py --archive C:/path/to/Rock-Paper-Scissors.v1i.yolo26.zip --class-names paper rock scissors
-```
-```bash
-# macOS/Linux, repository root, root uv environment (after `uv sync`)
-cp "/path/to/Rock-Paper-Scissors.v1i.yolo26.zip" /workspace/DataSet/yolo/
-uv run python english/scripts/fetch_rps.py \
-  --archive /workspace/DataSet/yolo/Rock-Paper-Scissors.v1i.yolo26.zip --class-names paper rock scissors
-```
+Follow the [preparation steps](../english/02-cv-object-detection/data/README.md): **original VOC → grouped COCO → Ultralytics YOLO**. The course reads `02-cv-object-detection/data/rock-paper-scissors-ultralytics/data.yaml` with **0=Rock, 1=Paper, 2=Scissors**. Do not treat the original archive as cleared for redistribution.
 
-- **Local location:** `english/02-cv-object-detection/data/rock-paper-scissors-ishcs-v1/`; both language lessons share this verified dataset and the locked root environment. Outputs remain separate by language. Do not import again if this validated destination already exists.
-- **Integrity:** the importer refuses existing destinations and validates source identity, class IDs, normalized boxes, and cross-split exact duplicates. It records ZIP SHA-256 and counts in `provenance.json`. The original supplied ZIP hash is `2cf65dffbaa92483bbf99e7903f7c23c934ccf57d1cb097a66b7d38eadac0e59`. No invalid boxes or cross-split exact duplicates were found in this export; this does not rule out near-duplicate/video leakage in the upstream split.
-- **Attribution:** retain the exported READMEs, credit melikeavan, and link the selected version and [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Record modifications such as English class names.
-
-The historical Xuban mirror and the superseded flattened 6,455-image VOC package are excluded from the default course. Previous mirror metrics are historical, not results on this v1 dataset. The archived notebook and `fetch_rps_legacy.py` exist for historical reproduction only.
-
-Dataset conversion and inspection are a separate [YOLO / VOC / COCO topic](../english/02-cv-object-detection/dataset-formats/README.md), including [Xiaotudui Labs](https://xiaotudui.com/labs) viewer instructions. The training lesson consumes YOLO directly and requires no format conversion.
+**Do not substitute the historical export.** The archived Roboflow v1 YOLO26 gesture archive uses **0=paper, 1=rock, 2=scissors**. See the [module data page](../english/02-cv-object-detection/data/README.md) for its record. Vehicle counting is a separate YOLO26 lesson. Prepare it as described below.
 
 ## Vehicle Counting (Traffic Flow)
 
@@ -87,7 +75,7 @@ uv run python english/scripts/import_vehicle_counting.py --from-staging
 
 - **Introduction:** English movie reviews for positive/negative sentiment classification. The source supplies 25,000 labeled training and 25,000 labeled test reviews, plus an unlabeled portion that this course does not use.
 - **Source:** [Stanford Large Movie Review Dataset](https://ai.stanford.edu/~amaas/data/sentiment/); [official archive](https://ai.stanford.edu/~amaas/data/sentiment/aclImdb_v1.tar.gz).
-- **Get it:** run an English embeddings or LSTM notebook. `english/common/course_data.py` downloads the original archive into the repository-root `data/imdb/` and prepares shared JSONL files for PyTorch and Paddle.
+- **Get it:** run an English embeddings or LSTM notebook. `english/common/course_data.py` downloads the original archive into the repository-root `data/imdb/` and prepares JSONL files for the PyTorch lessons.
 - **Local location:** `english/03-nlp-sentiment-analysis/data/imdb/` with `train.jsonl`, `validation.jsonl`, `test.jsonl`, and `provenance.json`.
 - **Course handling:** removes HTML, exact duplicate texts, texts containing CJK characters, and texts without English tokens; validation is drawn from source training reviews with seed 42. Labels are `0=negative`, `1=positive`. Balanced classroom subsets and filtering change counts; use provenance and notebook settings for actual run sizes. Fit vocabulary and Word2Vec on training data only.
 - **Attribution:** cite Maas et al. (2011), linked on the source page, and retain the archive's README and applicable terms. Course results are not unmodified IMDb benchmark results.

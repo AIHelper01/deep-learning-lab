@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 240" width="920" height="240" role="img" aria-labelledby="fig-title fig-desc">
+<title id="fig-title">Four data roles, four different jobs</title><desc id="fig-desc">These are roles, not four required files. Some lessons have no unlabeled inputs.; Training data: Fit the model and its preprocessing.; Validation data: Choose settings or which weights to keep.; Held-out test data: Once the model is set, check it on unseen data.; Unlabeled inputs: Make predictions. You cannot score them.</desc>
+<rect x="1" y="1" width="918" height="238" rx="20" fill="#f3f7fc" stroke="#dbe5f0"/>
+<g font-family="system-ui, PingFang SC, Microsoft YaHei, sans-serif">
+<text x="24" y="42" font-size="26" font-weight="700" fill="#18283b">Four data roles, four different jobs</text>
+<text x="24" y="68" font-size="15" font-weight="400" fill="#3e5269">These are roles, not four required files. Some lessons have no unlabeled inputs.</text>
+<rect x="24" y="88" width="200" height="125" rx="14" fill="white" stroke="#cfdeee"/>
+<circle cx="49" cy="115" r="13" fill="#1759a0"/>
+<text x="45" y="120" font-size="13" font-weight="700" fill="white">1</text>
+<text x="38" y="151" font-size="19" font-weight="700" fill="#18283b">Training data</text>
+<text x="38" y="177" font-size="14" font-weight="400" fill="#3e5269">Fit the model and</text>
+<text x="38" y="197" font-size="14" font-weight="400" fill="#3e5269">its preprocessing.</text>
+<rect x="248" y="88" width="200" height="125" rx="14" fill="white" stroke="#cfdeee"/>
+<circle cx="273" cy="115" r="13" fill="#117659"/>
+<text x="269" y="120" font-size="13" font-weight="700" fill="white">2</text>
+<text x="262" y="151" font-size="19" font-weight="700" fill="#18283b">Validation data</text>
+<text x="262" y="177" font-size="14" font-weight="400" fill="#3e5269">Choose settings or</text>
+<text x="262" y="197" font-size="14" font-weight="400" fill="#3e5269">which weights to keep.</text>
+<rect x="472" y="88" width="200" height="125" rx="14" fill="white" stroke="#cfdeee"/>
+<circle cx="497" cy="115" r="13" fill="#7754a2"/>
+<text x="493" y="120" font-size="13" font-weight="700" fill="white">3</text>
+<text x="486" y="151" font-size="19" font-weight="700" fill="#18283b">Held-out test data</text>
+<text x="486" y="177" font-size="14" font-weight="400" fill="#3e5269">Once the model is set,</text>
+<text x="486" y="197" font-size="14" font-weight="400" fill="#3e5269">check it on unseen data.</text>
+<rect x="696" y="88" width="200" height="125" rx="14" fill="white" stroke="#cfdeee"/>
+<circle cx="721" cy="115" r="13" fill="#a33b18"/>
+<text x="717" y="120" font-size="13" font-weight="700" fill="white">4</text>
+<text x="710" y="151" font-size="19" font-weight="700" fill="#18283b">Unlabeled inputs</text>
+<text x="710" y="177" font-size="14" font-weight="400" fill="#3e5269">Make predictions.</text>
+<text x="710" y="197" font-size="14" font-weight="400" fill="#3e5269">You cannot score them.</text>
+</g>
+</svg>

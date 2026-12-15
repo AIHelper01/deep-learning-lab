@@ -1,3 +1,4 @@
+# One frame gives boxes. Keep track IDs across frames to turn movement into crossing events.
 """Count vehicles in images and in tracked video frames for the traffic-counting lesson.
 
 Detection alone answers "how many vehicles are visible in this picture". Traffic flow answers
@@ -94,14 +95,17 @@ class LineCrossingCounter:
             if label not in self.vehicle_classes:
                 continue
             x1, y1, x2, y2 = box.xyxy[0].tolist()
+            # Use the bottom middle of a box as the point where the vehicle meets the road.
             anchor = ((x1 + x2) / 2, y2)
             self.observed.add(track_id)
+            # Divide by line length to get a signed distance in pixels.
             distance = side(anchor, self.line) / self.line_length
             if abs(distance) <= self.deadband_px:
                 continue  # Keep the last known side while the anchor is on the line.
             current = 1 if distance > 0 else -1
             previous = self.previous.get(track_id)
             self.previous[track_id] = (current, anchor, distance)
+            # The first position gives no crossing, and an already counted ID is not counted again.
             if track_id in self.counted or previous is None:
                 continue
             previous_side, previous_anchor, previous_distance = previous

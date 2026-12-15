@@ -1,3 +1,4 @@
+# 选定同一张图，展示原标注和转换后的写法。
 """Extract, check and save one real VOC/COCO/YOLO teaching example."""
 import argparse
 import json

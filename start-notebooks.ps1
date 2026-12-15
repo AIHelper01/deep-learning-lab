@@ -1,3 +1,4 @@
+# 一次准备好共享环境；切换模块时只换 Notebook 目录，不重新装依赖。
 # The repository root is the Chinese course root (the masters), so the root
 # launcher defaults to -Language zh-CN; the english/ shim keeps 'en'.
 param(

@@ -1,3 +1,4 @@
+# 固定图片和验收规则，只比较不同训练轮次的结果。
 """Build a classroom comparison from two completed, fixed-split YOLO11n runs."""
 import argparse
 import json

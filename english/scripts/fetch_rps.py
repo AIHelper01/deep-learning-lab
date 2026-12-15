@@ -1,3 +1,4 @@
+# Prepare the rock-paper-scissors files expected by the current lesson rather than using an old export.
 """Prepare the official melikeavan RPS v1 YOLO export; never substitute a mirror."""
 from pathlib import Path
 import argparse

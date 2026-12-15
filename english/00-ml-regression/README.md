@@ -1,10 +1,12 @@
 # 00 Machine learning · Regression
 
-A parallel lesson to [00 Classification](../00-ml-classification/README.md). Classification predicts a category; regression predicts a continuous value. Predict MPG from weight first, then add horsepower, model year and other inputs.
+A parallel lesson to [00 Classification](../00-ml-classification/README.md). Classification predicts a category; regression predicts a continuous value. Predict MPG (Miles Per Gallon) from weight first, then add horsepower, model year and other inputs.
 
 [Open the Auto MPG notebook](notebooks/01_Auto-MPG-Regression.ipynb) · [Chinese master](../../00-ml-regression/README.md) · [Source and license](data/README.md)
 
 **Application: predict a number from a table.** Estimate MPG from historical vehicle specifications. Check the average error in MPG, not the percentage of cars guessed exactly.
+
+First lab? [Read one example and learn how to read the charts](../../docs/first-lesson.md).
 
 ## From training to prediction
 

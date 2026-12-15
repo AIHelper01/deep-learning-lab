@@ -1,4 +1,8 @@
+# 集中维护中文课件的运行说明，避免同一个模式在不同课里叫法不一。
 """Localized runtime cell for the Chinese course."""
+
+# 小样本用来确认流程能运行，不能拿它的结果评判模型好坏。
+SMOKE_RUN_LABEL = '小样本流程检查；产物单独保存'
 
 
 def runtime_cell(package, expected, epochs_override, *, label=None):

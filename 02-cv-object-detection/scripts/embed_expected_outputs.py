@@ -1,3 +1,4 @@
+# 把实跑记录带到课件里，离线打开也能读到结果。
 """把已执行 Notebook 的输出改写成「预期输出」markdown 单元，写回 Notebook 本体。
 
 用途：Notebook 被 Clear All Outputs（或首次打开）之后，读者仍能对照真实结果。

@@ -1,3 +1,4 @@
+# 给已有模型一张图片，只预测，不改模型权重。
 """Predict one local photo using a trained Ultralytics YOLO11n gesture checkpoint."""
 import argparse
 from pathlib import Path

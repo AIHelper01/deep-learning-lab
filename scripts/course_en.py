@@ -1,4 +1,5 @@
 #!/usr/bin/env python3
+# 集中维护英文课的文案转换，让同一个术语在不同单元里用法一致。
 """中文母本 -> 英文镜像的译文表（`scripts/build_chinese_course.py` 的数据文件）。
 
 课程方向：仓库根的中文课件是母本，`english/` 的视觉与 NLP 镜像由本表的译文派生。

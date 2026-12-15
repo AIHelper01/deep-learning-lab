@@ -1,3 +1,4 @@
+# Create a video with known crossing times so learners can check counts; it is not real-road evidence.
 """Compose a short synthetic traffic clip from real dataset vehicle crops.
 
 Public sample traffic videos are not bundled with the course and Roboflow only ships images,

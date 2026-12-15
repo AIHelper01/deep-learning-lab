@@ -1,3 +1,4 @@
+# 先把预测样本隔开，只去掉无标签表的答案，不改变车辆的原始编号。
 """Create the two offline Auto MPG classroom files from the original Kaggle CSV."""
 
 import argparse

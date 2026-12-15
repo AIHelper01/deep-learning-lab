@@ -2,9 +2,15 @@
 
 # 环境准备
 
-全课只需要一个环境：**仓库根本身就是一个 uv 工程**（`pyproject.toml` + `uv.lock` + `.python-version`），在根目录 `uv sync` 一次就装齐图像分类、目标检测（含车流量统计）、数据格式专题、PyTorch NLP 与经典机器学习课，中英两侧共用同一个 `.venv`（见下方「一门课一个内核」）。模块目录不再各自保存 `pyproject.toml`、`uv.lock` 或 `requirements.txt`。中英文目标检测统一采用 YOLO26n，旧 PaddleYOLO 仅供历史对照。
+全课只需要一个环境：**仓库根本身就是一个 uv 工程**（`pyproject.toml` + `uv.lock` + `.python-version`），在根目录 `uv sync` 一次就装齐图像分类、目标检测（含车流量统计）、数据格式专题、PyTorch NLP 与经典机器学习课，中英两侧共用同一个 `.venv`（见下方「全课一个内核」）。模块目录不再各自保存 `pyproject.toml`、`uv.lock` 或 `requirements.txt`。现行检测案例是 **YOLO11n 手势**和 **YOLO26n 车辆计数**，共享环境，不共享数据包。旧 PaddleYOLO 仅供历史对照。
 
-## YOLO26 检测（中英文共用环境）
+## 第一次打开课件
+
+1. 找到有 `README.md` 和 `uv.lock` 的项目根目录。
+2. Windows 在这里运行 `.\start-notebooks.ps1 -Language zh-CN -Module regression`，第一次会准备共用环境。macOS/Linux 按下面「装好这一个环境」执行。
+3. Jupyter 打开后先运行最上面的环境检查，再从上往下跑。只读已有图表可以不安装环境。
+
+## 目标检测（中英文共用环境）
 
 当前实跑环境为 Python 3.12.12、PyTorch 2.14.1、Ultralytics 8.4.177，中英文两侧使用同一个解释器；本机跑在 Apple 芯片的 MPS 后端上。依赖由仓库根的 `uv.lock` 锁定，Windows 上先在仓库根同步环境，再用启动器打开：
 
@@ -13,7 +19,7 @@ uv sync --locked --default-index https://pypi.org/simple
 .\start-notebooks.ps1 -Language zh-CN -Module detection
 ```
 
-正式数据包导入见[数据说明](datasets.zh-CN.md)。中文与英文训练产物分开保存；实跑设备见[设备选择](#设备选择)，NVIDIA CUDA 尚未验证。
+按[数据说明](datasets.zh-CN.md)选包：YOLO11n 手势用原始 JPG/VOC ZIP；YOLO26n 车辆用 vehicle counting v4。中文与英文训练产物分开保存；实跑设备见[设备选择](#设备选择)，NVIDIA CUDA 尚未验证。
 
 ## 装好这一个环境
 
@@ -50,7 +56,7 @@ Notebook 通过仓库根的 `CHINESE_COURSE_ROOT` 与 `english/COURSE_ROOT` 标�
 
 改动依赖后在仓库根 `uv lock` 重新生成并提交锁文件，记录 Python、框架、设备和验证日期；YOLO26 结论以新检测执行报告为准。
 
-## 一门课一个内核（全平台）
+## 全课一个内核
 
 仓库根的 `.venv` 就是这唯一的一个解释器：`uv sync` 之后，图像分类、目标检测（含车流量统计 Notebook）、
 数据格式专题、PyTorch NLP 轨道，以及经典机器学习课 `00-ml-classification/`（泰坦尼克号：CPU 侧的
@@ -68,9 +74,7 @@ uv run jupyter lab --notebook-dir english/01-cv-image-classification/notebooks
 uv run python -m ipykernel install --user --name deep-learning-lab --display-name deep-learning-lab
 ```
 
-本仓库现有的全部「预期输出」与 `*-executed.json` 执行报告，都是由上面这个仓库根 `.venv` 用课堂默认参数
-实跑产出的（2026-12-08，中英两侧 14 本现行课件）。仓库外的 `~/env_dl_uv`（内核名 `env_dl_uv`）已退役：
-它在 2026-10-18 用同一套锁定版本跑过同样的课件，如今只作溯源记录，不再承接任何执行，新机器也不需要它。
+课件中的「预期输出」来自对应实跑记录或明确标注的回放。训练轮数、数据规模、设备以各 Notebook 和执行报告为准。仓库外的旧课堂内核已退役，无需安装。
 英文 notebook 自行定位 `english/COURSE_ROOT`，中文 notebook 定位仓库根的 `CHINESE_COURSE_ROOT`，因此从仓库
 根目录或 `english/` 目录打开都能运行。
 
@@ -91,21 +95,18 @@ DEVICE = torch.device(
 
 两本检测 Notebook 把 `DEVICE` 保留为字符串，因为 Ultralytics 直接接收同样的三个取值
 （`"cuda"`、`"mps"`、`"cpu"`）；预训练模型单元把同一个值传给 `pipeline(..., device=DEVICE)`。
-Apple 芯片的 Mac 无需改代码即可用 MPS 训练，报告仍会写明实际运行设备。PaddleYOLO 课保留 CPU／CUDA 路径；Paddle 的设备选择可用
-`paddle.set_device("gpu" if paddle.is_compiled_with_cuda() and paddle.device.cuda.device_count() else "cpu")`，因为锁定的
-`paddlepaddle==3.3.1` 没有 MPS 后端（`paddle.set_device("mps")` 会报错），macOS 上的 PaddleYOLO 课堂验证在 CPU 上运行。
+Apple 芯片上的 PyTorch 课在 MPS 可用时会选择它；实际设备仍以当次输出为准。归档的 PaddleYOLO 实验不属于初学者路线。
 
 Ultralytics 的训练入口在 `deterministic=True`（默认值）时会调用
 `torch.use_deterministic_algorithms(True, warn_only=True)`。Apple 芯片上自动微分算子
 `index_put_with_accumulate_mps` 没有确定性实现，这条告警每训练一轮重复一次，会把训练日志淹没，
-因此两本检测 Notebook 把它静音，并把结论写清楚：MPS 上的重跑与保存成绩整体一致，
-不保证逐位复现，小数第 3 位起可能出现差异。
+这是设备与算子相关的提示。对照保存结果时记录设备和设置，不要求小数位完全相同。
 
 ## 执行与校验脚本
 
 | 目的 | 命令（仓库根目录） |
 |---|---|
-| 整本执行并保留真实输出 | `uv run python english/scripts/execute_and_save.py --group vision\|pytorch\|detection\|ml [--language zh-CN] [--notebook <名>] [--cwd root\|notebook\|module]` |
+| 整本执行并保留真实输出 | `uv run python english/scripts/execute_and_save.py --group vision\|pytorch\|detection\|regression\|ml [--language zh-CN] [--notebook <名>] [--cwd root\|notebook\|module]` |
 | 把实跑结果写回 notebook（`预期输出` + `assets` 图片） | `uv run python scripts/embed_expected_outputs.py [--module <模块>] [--notebook <名>] [--include-archive] [--include-legacy]` |
 | 由中文母本派生英文镜像 | `uv run python scripts/build_english_course.py [--check] [--force]` |
 | 由中文母本派生视觉/NLP 英文镜像 | `uv run python scripts/build_chinese_course.py [--check] [--force]` |

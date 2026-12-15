@@ -1,3 +1,4 @@
+# Read and write annotation formats while keeping the image size and class IDs attached to each box.
 """Convert bounding-box detection datasets between YOLO, VOC, and COCO.
 
 Uses Pillow and PyYAML from the course detection environment. No segmentation,

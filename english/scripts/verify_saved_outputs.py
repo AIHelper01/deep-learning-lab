@@ -1,3 +1,4 @@
+# Check the values already recorded in the run reports without training a new model.
 """Check that every delivered notebook has complete, error-free saved execution."""
 import json
 import os

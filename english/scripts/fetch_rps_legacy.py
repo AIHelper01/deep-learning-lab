@@ -1,3 +1,4 @@
+# Historical example only. Use the current RPS preparation steps for the active class.
 """Historical reproduction only: fetch the credential-free Rock Paper Scissors YOLO mirror and build the course export.
 
 The mirror ships a LibreYOLO layout (``images/train`` plus ``labels/train``, and no test

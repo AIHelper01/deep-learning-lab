@@ -1,3 +1,4 @@
+# Check the English course for readable links, valid code cells and consistent language before release.
 """Static checks for the English teaching edition; no training or downloads.
 
 Language rule (one-way, see AGENTS.md): the English edition must be pure English everywhere

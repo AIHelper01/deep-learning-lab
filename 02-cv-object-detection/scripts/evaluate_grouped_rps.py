@@ -1,3 +1,4 @@
+# 用分组后留出的数据算检测指标，并记录检查点来源。
 """Evaluate a frozen YOLO11-s checkpoint once on the prespecified grouped holdout."""
 import argparse
 import hashlib

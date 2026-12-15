@@ -10,10 +10,7 @@ The lock pins Python 3.12, PyTorch 2.14.1, torchvision 0.29.1, PaddlePaddle 3.3.
 Ultralytics 8.4.177, the versions used for the current validation, and records macOS
 arm64, manylinux x86_64, and Windows amd64 wheels (see
 [One kernel for the whole course](../../docs/environment-setup.md#one-kernel-for-the-whole-course)).
-There is no second environment: the saved outputs committed here were produced by this
-repository's own `.venv` on the locked versions above, and `~/env_dl_uv` with its
-`env_dl_uv` kernel is retired - it ran the same lessons on 2026-10-18 and stays only as
-provenance.
+The notebook and run report record the environment for each result. Use the repository's shared root environment for current lessons; the old classroom kernel is not required.
 
 From the project root in PowerShell, start the English image-classification course with:
 
@@ -21,7 +18,7 @@ From the project root in PowerShell, start the English image-classification cour
 .\start-notebooks.ps1 -Language en -Module vision
 ```
 
-Use `-Module pytorch` or `-Module detection` for the other modules.
+Use `-Module regression` for a first CPU lab. The other choices are `ml`, `vision`, `pytorch`, and `detection`.
 The root launcher itself defaults to the Chinese masters (`-Language zh-CN -Module vision`),
 because the Chinese lessons at the repository root are the masters. The legacy
 `english/start-notebooks.ps1` is now a shim that forwards here and keeps the `en` default
@@ -31,11 +28,7 @@ The launcher uses `uv` when available on PATH and otherwise uses `python -m uv`.
 It explicitly selects the PyPI index recorded by the lockfile, avoiding a machine-specific
 default mirror changing the locked resolution. Direct uv commands may also need
 `--default-index https://pypi.org/simple` if your global default differs.
-Before detection, import the official v1 YOLO26 archive as shown in the
-[dataset guide](datasets.md#rock-paper-scissors-detection). The importer requires
-`--archive` (or an unpacked `--export-dir`) and the verified class mapping.
-The Chinese detection launcher uses this same locked environment with a separate
-notebook/output directory. Set `COURSE_SMOKE=1` only for a deliberate COCO8 check.
+Before detection, check the [dataset guide](datasets.md#rock-paper-scissors-detection): YOLO11n gestures use the original JPG/VOC archive. The separate YOLO26 vehicle notebook uses the vehicle counting v4 export. Use `COURSE_SMOKE=1` for a COCO8 workflow check, not for a task score.
 
 The equivalent manual commands, from the repository root:
 

@@ -1,3 +1,4 @@
+# 用试运行检查语言和模块路径，不启动 Jupyter。
 # Run with: pwsh -NoProfile -File tests/check-launcher.ps1
 $ErrorActionPreference = 'Stop'
 $root = Split-Path $PSScriptRoot -Parent

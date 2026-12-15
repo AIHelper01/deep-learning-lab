@@ -2,6 +2,10 @@
 
 [中文应用总览](../README.zh-CN.md) · [English](learning-path.md)
 
+**没跑过 Notebook？** 先看[新手实验指南](first-lesson.zh-CN.md)。
+
+![第一次做实验的四步路线](assets/first-lesson-zh-1.svg)
+
 | 我想学 | 推荐顺序 |
 | --- | --- |
 | 用表格做预测 | [Auto MPG 回归](../00-ml-regression/README.md) → [泰坦尼克号分类](../00-ml-classification/README.md)。两课都是 00，可独立完成；先学回归便于区分「误差有多大」和「标签判没判对」。 |

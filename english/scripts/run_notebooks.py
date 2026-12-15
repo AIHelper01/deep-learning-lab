@@ -1,3 +1,4 @@
+# Run the selected lessons in separate notebook processes and collect their results.
 """Execute notebook code cells in fresh processes and record real smoke-test results."""
 from pathlib import Path
 import argparse

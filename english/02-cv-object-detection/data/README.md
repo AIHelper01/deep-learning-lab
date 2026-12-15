@@ -21,7 +21,7 @@ CC BY 4.0. Both language editions of the YOLO26 lesson read
 
 The official YOLO26 export has 3,939 / 338 / 186 training/validation/test images and 4,610 / 400 / 204 boxes.
 Visually verified class order: **0=paper, 1=rock, 2=scissors** (English names only; ids, annotations and splits are
-unchanged). Both Ultralytics model versions read the same export without rewriting the source labels. Historic mirror and flat-VOC packages are excluded from default training.
+unchanged). Both Ultralytics model versions read the same export without rewriting the source labels. These are historical v1 results. The active lesson uses the original JPG/VOC archive described above.
 
 ### From DataSet staging (cp method)
 

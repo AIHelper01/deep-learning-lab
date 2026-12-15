@@ -1,4 +1,5 @@
 #!/usr/bin/env python3
+# 把已经执行得到的输出补到正文附近，让不运行的学员也能对照。
 """把已执行 notebook 的真实输出内嵌回 notebook 本体（clear outputs 后仍可见）。
 
 规则（与课程约定一致）：

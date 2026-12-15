@@ -1,3 +1,4 @@
+# 先核原始压缩包和标注，再决定这批数据能不能进入课堂流程。
 """Recompute class AP and screen for near matches using the audited checkpoint outputs."""
 import json, hashlib, re
 from pathlib import Path

@@ -1,3 +1,4 @@
+# 保持已有的数据划分，只把框坐标转换成 YOLO 能读的格式。
 """Convert the verified original RPS COCO splits to YOLO labels without regrouping."""
 import argparse
 from collections import Counter, defaultdict
@@ -27,6 +28,7 @@ def read_split(grouped, split):
     return json.loads((grouped / "annotations" / f"rpscoco_{split}.json").read_bytes())
 
 
+# YOLO 用框中心和宽高除以图片宽高，不直接存像素坐标。
 def yolo_line(box, w, h, category_id):
     x, y, dx, dy = box
     if category_id not in (1, 2, 3) or not (0 <= x < x + dx <= w and 0 <= y < y + dy <= h):

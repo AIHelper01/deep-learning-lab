@@ -1,3 +1,4 @@
+# 回归课用同一份数据与分析，英文版只换学员要读的文案。
 """English text for the Chinese Auto MPG lesson."""
 
 MD_EN = {

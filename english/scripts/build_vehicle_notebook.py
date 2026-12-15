@@ -1,3 +1,4 @@
+# Update the vehicle lesson wrapper without changing the upstream model.
 """Compatibility entry point for the common Chinese-to-English notebook builder."""
 from pathlib import Path
 import subprocess

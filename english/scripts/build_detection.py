@@ -1,3 +1,4 @@
+# Keep the object-detection notebook structure in one place for repeatable builds.
 """Author the optional pretrained sentiment lesson."""
 from build_course import BOOT, ROOT, md, code, notebook
 

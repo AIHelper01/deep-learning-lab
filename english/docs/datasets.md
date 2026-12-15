@@ -4,6 +4,11 @@
 
 Paths in this page are relative to `english/`, unless a command explicitly starts from the repository root.
 
+## Tabular data: Auto MPG and Titanic
+
+- [Auto MPG on Kaggle](https://www.kaggle.com/datasets/uciml/autompg-dataset): see the [module dataset guide](../00-ml-regression/data/README.md). Use 393 labeled rows for fitting and evaluation; five demonstration rows are unlabeled.
+- [Titanic on Kaggle](https://www.kaggle.com/competitions/titanic/data): see the [module dataset guide](../00-ml-classification/data/README.md). The original `train.csv` has survival labels; `test.csv` does not. The course scores a holdout from the labeled rows.
+
 ## Image classification
 
 MNIST contains handwritten digit images. Labels are displayed as zero through nine.
@@ -52,52 +57,11 @@ negation words. Do not reuse the original Chinese vocabulary or Chinese weights.
 
 ## Rock Paper Scissors detection
 
-Both English and Chinese YOLO26n lessons use [melikeavan / Rock-Paper-Scissors v1](https://universe.roboflow.com/melikeavan/rock-paper-scissors-ishcs/dataset/1).
-The supplied official `Rock-Paper-Scissors.v1i.yolo26.zip` matches that project and version.
-Source metadata and license come from its `data.yaml` and READMEs. Its original splits are
-3,939 training / 338 validation / 186 test images, with 4,610 / 400 / 204 boxes.
-Labeled crop inspection confirms numeric class order: 0=paper, 1=rock, 2=scissors.
+The active [YOLO11n notebook](../02-cv-object-detection/notebooks/01-yolo11-rock-paper-scissors.ipynb) uses the original `Rock-Paper-Scissors.zip` with JPG images and VOC XML. The 6,455 original pairs are **not the training set size**. After filtering, clipping boxes and grouping by image source, there are **3,127 training / 413 validation / 399 test** images.
 
-From the repository root, after preparing the detection environment:
+Follow the [preparation steps](../02-cv-object-detection/data/README.md): **original VOC → grouped COCO → Ultralytics YOLO**. The course reads `02-cv-object-detection/data/rock-paper-scissors-ultralytics/data.yaml` with **0=Rock, 1=Paper, 2=Scissors**. Do not treat the original archive as cleared for redistribution.
 
-```powershell
-uv run python .\english\scripts\fetch_rps.py --archive C:/path/to/Rock-Paper-Scissors.v1i.yolo26.zip --class-names paper rock scissors
-```
-
-The importer extracts safely into a temporary directory, checks official v1 metadata,
-assigns verified names without changing IDs, validates all annotations and exact split
-duplicates, and writes a fresh isolated `02-cv-object-detection/data/rock-paper-scissors-ishcs-v1/`
-under `english/`. It refuses overwriting existing data. Keep the export's original
-READMEs and CC BY 4.0 attribution. The supplied archive SHA-256 is
-`2cf65dffbaa92483bbf99e7903f7c23c934ccf57d1cb097a66b7d38eadac0e59`.
-
-```text
-rock-paper-scissors-ishcs-v1/
-  data.yaml
-  provenance.json
-  README.dataset.txt
-  README.roboflow.txt
-  train/images/ and train/labels/
-  valid/images/ and valid/labels/
-  test/images/ and test/labels/
-```
-
-Both languages share this read-only dataset and the locked root environment, with separate
-output directories. The course validator requires the matching official source;
-it does not silently accept the previous mirror or flattened VOC package. Near-duplicate
-or video leakage in the upstream split is still a limitation; exact duplicate checks do
-not detect it. No boxes or splits were modified in the official v1 export.
-
-The historical mirror-trained notebook is in `02-cv-object-detection/archive/` and its
-execution report is `reports/detection-legacy-executed.json`. `scripts/fetch_rps_legacy.py`
-is an explicitly historical helper. Their mAP values are not results on the current data.
-
-Conversion is a separate [YOLO / VOC / COCO topic](../02-cv-object-detection/dataset-formats/README.md),
-with runnable conversions and Xiaotudui Labs viewer steps. Training consumes YOLO directly.
-
-`COURSE_SMOKE=1` deliberately switches to [COCO8](https://docs.ultralytics.com/datasets/detect/coco8/)
-in `02-cv-object-detection/data/coco8/`: eight images, four training and four validation.
-This is a software check, not hand-gesture evaluation.
+**Do not substitute the historical export.** The archived Roboflow v1 YOLO26 gesture archive uses **0=paper, 1=rock, 2=scissors**. See the [module data page](../02-cv-object-detection/data/README.md) for its record. Vehicle counting is a separate YOLO26 lesson. Prepare it as described below.
 
 ## Vehicle Counting (Traffic Flow)
 

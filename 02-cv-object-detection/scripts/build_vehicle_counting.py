@@ -1,3 +1,4 @@
+# 这里维护车辆课的单元模板。模板修改后要检查生成的 Notebook 主线和运行方式。
 """Historical authoring snapshot. The current Chinese notebook is the source of truth."""
 from pathlib import Path
 import json

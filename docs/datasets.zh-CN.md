@@ -6,14 +6,20 @@
 
 | 数据集 | 任务 | 课程用途 |
 |---|---|---|
+| Auto MPG / Titanic | 表格回归与分类 | 预测油耗和生还标签 |
 | MNIST | 手写数字十分类 | LeNet 入门、自定义图片目录 |
 | CIFAR-10 | 彩色物体十分类 | LeNet 与 ResNet18 对比 |
 | 石头剪刀布 | 手势目标检测 | YOLO 训练、边界框与推理 |
 | 车辆计数（vehicle counting） | 车辆检测与车流量统计 | 中英文车流量统计 Notebook |
 | IMDb | 英文情感二分类 | 英文词向量与 LSTM |
-| ChnSentiCorp | 中文情感二分类 | 中文 NLP 双框架路线 |
+| ChnSentiCorp | 中文情感二分类 | 中文 PyTorch 情感分类 |
 | COCO8 | 小规模目标检测 | 英文检测流程快速检查 |
 | MNIST 派生数据 / LEDNUM | 自定义数字图片 | 数据读取扩展实验 |
+
+## 表格数据：Auto MPG 与 Titanic
+
+- [Kaggle Auto MPG](https://www.kaggle.com/datasets/uciml/autompg-dataset)：[模块数据说明](../00-ml-regression/data/README.md)。393 行有 MPG 标签，供训练与验收；另 5 行无标签，只做预测。
+- [Kaggle Titanic](https://www.kaggle.com/competitions/titanic/data)：[模块数据说明](../00-ml-classification/data/README.md)。原始 `train.csv` 有生还标签，`test.csv` 无标签。课件从有标签表另切留出集评分。
 
 ## MNIST：手写数字识别
 
@@ -31,31 +37,13 @@
 - **存放路径**：英文 `english/01-cv-image-classification/data/cifar10/`；中文 `01-cv-image-classification/data/CIFAR10/`，注意大小写区别。
 - **处理与使用**：课堂可能只取子集，不能当成完整基准实验；英文加载器写入 `train-provenance.json` 和 `test-provenance.json`。按来源页要求引用 Krizhevsky 2009 年技术报告，并保留发行包条款。
 
-## 石头剪刀布：YOLO26 目标检测
+## 石头剪刀布：YOLO11 手势检测
 
-- **模型与任务**：中英文课程统一采用 Ultralytics **YOLO26n**，检测手势位置与类别。
-- **来源**：[melikeavan / Rock-Paper-Scissors v1](https://universe.roboflow.com/melikeavan/rock-paper-scissors-ishcs/dataset/1)、[版本列表](https://universe.roboflow.com/melikeavan/rock-paper-scissors-ishcs/dataset)。新提供的 `Rock-Paper-Scissors.v1i.yolo26.zip` 含匹配的项目、版本、CC BY 4.0 声明。
-- **数据规模**：共 4,463 张，保留原训练 3,939 张、验证 338 张、测试 186 张，对应 4,610 / 400 / 204 个框。导出预处理为自动纠正方向、拉伸到 640×640；未做导出数据增强，模型训练时增强另计。
-- **类别映射**：原名称为数字，已查看标注裁剪图确认 **0=paper（布）、1=rock（石头）、2=scissors（剪刀）**。只修改名称，不重排标注编号。
-- **获取方式**：在 Roboflow 网页下载 v1 的 YOLO26 导出，或用个人 API key 调用导出 REST 接口取同一个包（两种方式的具体命令见 `02-cv-object-detection/data/README.md`）。下载后先放入仓库外的 DataSet 暂存区（课堂镜像 `/workspace/DataSet/yolo/`），再从暂存区导入：
+现行 [YOLO11n Notebook](../02-cv-object-detection/notebooks/01-yolo11-rock-paper-scissors.ipynb) 用的是原始 `Rock-Paper-Scissors.zip`（JPG 和 VOC XML）。原包 6,455 对文件**不是训练规模**。过滤、裁框并按图片来源分组后，训练／验证／测试图片各是 **3,127／413／399** 张。
 
-```powershell
-uv run python .\english\scripts\fetch_rps.py --archive C:/path/to/Rock-Paper-Scissors.v1i.yolo26.zip --class-names paper rock scissors
-```
-```bash
-# macOS/Linux，仓库根目录，仓库根环境（先 `uv sync`）
-cp "/path/to/Rock-Paper-Scissors.v1i.yolo26.zip" /workspace/DataSet/yolo/
-uv run python english/scripts/fetch_rps.py \
-  --archive /workspace/DataSet/yolo/Rock-Paper-Scissors.v1i.yolo26.zip --class-names paper rock scissors
-```
+打开[数据准备命令](../02-cv-object-detection/data/README.md)，依次执行 **原始 VOC → 分组 COCO → Ultralytics YOLO**。最后读 `02-cv-object-detection/data/rock-paper-scissors-ultralytics/data.yaml`，类别是 **0=Rock、1=Paper、2=Scissors**。原包许可未核实，不作为可公开分发的素材。
 
-- **存放位置**：`english/02-cv-object-detection/data/rock-paper-scissors-ishcs-v1/`。中英文共用这份已验证数据与检测锁定环境，各自产物分开保存。已存在合格数据时不必重复导入，脚本拒绝覆盖或合并目录。
-- **完整性与处理**：保留原始划分、图片和标注，只为类别赋英文名称；核对包内来源、坐标和跨集合完全重复图片。压缩包 SHA-256 为 `2cf65dffbaa92483bbf99e7903f7c23c934ccf57d1cb097a66b7d38eadac0e59`，来源、类别和计数写入 `provenance.json`。本包未发现非法框或跨集合完全重复图片，但原划分仍可能存在视频近邻帧或参与者泄漏。
-- **署名**：保留导出 README，署名 melikeavan，链接版本页与 [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)，说明类别名称修改。
-
-早先 Xuban 镜像和 6,455 张扁平 VOC 包不再作为默认数据。旧镜像指标仅作历史记录；旧 Notebook 已归档，`fetch_rps_legacy.py` 仅供历史复现。
-
-格式转换与查看放在独立的 [VOC / COCO / YOLO 数据集专题](../02-cv-object-detection/dataset-formats/README.md)，包含[小土堆 Labs](https://xiaotudui.com/labs) 使用说明。训练直接使用正式 YOLO 导出，不需要转换。
+**不要混用旧包。** 归档的 Roboflow v1 YOLO26 手势包编号是 **0=paper、1=rock、2=scissors**，不是现行课用的数据；旧记录仍保留在[模块数据页](../02-cv-object-detection/data/README.md)。车辆 YOLO26 是另一个案例，按下节准备。
 
 ## 车辆计数：车流量统计（YOLO26）
 
@@ -82,7 +70,7 @@ uv run python english/scripts/import_vehicle_counting.py --from-staging
 
 - **数据内容与用途**：英文影评正负情感二分类；来源提供训练 25,000 条、测试 25,000 条带标签评论，另有本课程未使用的无标签部分。用于英文 Word2Vec、Embedding 与 LSTM。
 - **来源地址**：[Stanford 数据集介绍](https://ai.stanford.edu/~amaas/data/sentiment/)、[官方压缩包](https://ai.stanford.edu/~amaas/data/sentiment/aclImdb_v1.tar.gz)。
-- **获取方式与路径**：运行英文词向量或 LSTM Notebook，由 `english/common/course_data.py` 将原包下载到仓库根目录的 `data/imdb/`，在 `english/03-nlp-sentiment-analysis/data/imdb/` 生成 `train.jsonl`、`validation.jsonl`、`test.jsonl` 与 `provenance.json`，两套框架共用。
+- **获取方式与路径**：运行英文词向量或 LSTM Notebook，由 `english/common/course_data.py` 将原包下载到仓库根目录的 `data/imdb/`，在 `english/03-nlp-sentiment-analysis/data/imdb/` 生成 `train.jsonl`、`validation.jsonl`、`test.jsonl` 与 `provenance.json`，供英文 PyTorch 课使用。
 - **处理与使用**：清除 HTML、跨划分完全重复文本、含中日韩汉字区字符或无英文词元的文本；按 seed 42 从原训练数据划出验证集。标签为 `0=负面`、`1=正面`。实际过滤数量见 provenance，课堂平衡子集数量见 Notebook；词表和 Word2Vec 只用训练集拟合。
 - **署名**：引用来源页的 Maas 等人 2011 年论文，保留压缩包 README 与相关条款。经筛选后的课堂结果不等同于未修改 IMDb 基准成绩。
 

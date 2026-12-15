@@ -1,3 +1,4 @@
+# 训练和评估分别进行；出报告时保留模型设置和示例预测。
 """Train Ultralytics YOLO11n on the original, source-grouped RPS archive."""
 import argparse
 from collections import defaultdict

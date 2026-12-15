@@ -1,3 +1,4 @@
+# 用小测试案例检查标注导入能识别不合格的位置或类别。
 """Run using the detection environment; no network or real dataset mutation."""
 from pathlib import Path
 import json

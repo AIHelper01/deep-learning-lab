@@ -1,4 +1,5 @@
 #!/usr/bin/env python3
+# 生成中文课程副本时，尽量保留来源和单元对应关系。
 """从中文母本生成英文镜像 notebook（`english/` 的视觉与 NLP 课件）。
 
 课程方向已翻转为「中文课件为母本，`english/` 为派生镜像」（见 AGENTS.md）。

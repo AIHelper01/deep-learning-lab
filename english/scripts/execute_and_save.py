@@ -1,3 +1,4 @@
+# Run each notebook from a clean kernel and record the resulting outputs and verification details.
 """Execute course notebooks through a real Jupyter kernel and save visible outputs."""
 from pathlib import Path
 import argparse
@@ -113,9 +114,9 @@ def main():
             package, expected = 'torch', '2.14.1'
         if args.language == 'zh-CN':
             sys.path.insert(0, str(ROOT.parent / "common"))
-            from runtime_zh import detection_run_label, runtime_cell
+            from runtime_zh import SMOKE_RUN_LABEL, detection_run_label, runtime_cell
             label_zh = (detection_run_label(**detection_label) if detection_label
-                        else '小样本流程检查；产物单独保存' if smoke else None)
+                        else SMOKE_RUN_LABEL if smoke else None)
             runtime_source = runtime_cell(package, expected, reported_epochs, label=label_zh)
         else:
             runtime_source = (

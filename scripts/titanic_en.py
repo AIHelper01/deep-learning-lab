@@ -1,3 +1,4 @@
+# 集中维护 Titanic 对应的英文表述，帮助两版课件按同一顺序阅读。
 """00-ml-classification 中文母本的英文译文表，供 `scripts/build_english_course.py` 使用。
 
 - `MD_EN`：整元 Markdown 译文，键是中文母本单元的第一行（与 `build_english_course.py`、`course_en.py` 同一键规则）。

@@ -1,10 +1,12 @@
 # 00 机器学习 · 回归
 
-和 [00 分类课](../00-ml-classification/README.md) 并行。分类预测一个类别，回归预测一个连续数值。这里从「根据车重预测 MPG」入手，再加马力、年份等特征，并用同一留出集读懂 MAE、RMSE 和 R²。
+和 [00 分类课](../00-ml-classification/README.md) 并行。分类预测一个类别，回归预测一个连续数值。这里从「根据车重预测 MPG（Miles Per Gallon，英里/加仑）」入手，再加马力、年份等特征，并用同一留出集读懂 MAE、RMSE 和 R²。
 
 [打开 Auto MPG Notebook](notebooks/01_Auto-MPG-Regression.ipynb) · [英文版](../english/00-ml-regression/README.md) · [数据来源与许可](data/README.md)
 
 **应用场景：根据表格预测一个数值。** 这次用历史车型参数估算 MPG。验收问的是「平均预测差了几个 MPG」，不是「猜对了多少辆车」。
+
+第一次做实验？先看[怎么跑一条样本和读图](../docs/first-lesson.zh-CN.md)。
 
 ## 从训练到预测
 

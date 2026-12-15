@@ -1,3 +1,4 @@
+# Check detection labels and class order before handing their data file to YOLO.
 """Validate a local YOLO detection export before classroom training."""
 from pathlib import Path
 import hashlib
@@ -46,6 +47,7 @@ def prepare_coco8(data_dir, output_yaml):
     return output_yaml
 
 
+# Use the leftmost, rightmost, top and bottom points to enclose a polygon in one box.
 def polygon_line_to_box(fields):
     """Convert one YOLO segmentation line to the detection box that encloses it."""
     coordinates = [float(v) for v in fields[1:]]

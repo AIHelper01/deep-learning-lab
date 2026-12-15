@@ -1,3 +1,4 @@
+# 对照同一张图的标注与模型框，避免把不同图片的差异当作训练效果。
 """Reload an RPS checkpoint and compare the same original validation image."""
 import argparse
 import ast

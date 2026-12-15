@@ -4,6 +4,8 @@
 
 **Two applications: locate objects in photos and count events in video.** 01 returns gesture boxes and classes. 02 uses tracking IDs to count vehicle crossings by direction and class. Each needs a different acceptance check.
 
+First lab? [Read one example and learn how to read the charts](../../docs/first-lesson.md).
+
 ## What to check during training and inference
 
 1. Inspect a labeled image. Verify box placement, class IDs and the image counts in each split.

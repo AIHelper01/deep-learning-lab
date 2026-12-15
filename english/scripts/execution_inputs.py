@@ -1,3 +1,4 @@
+# Tie a saved run to its notebook and input files so a changed input cannot silently reuse old evidence.
 """Input signatures and safe output paths for the shared notebook runner."""
 from hashlib import sha256
 from pathlib import Path
@@ -48,6 +49,7 @@ def execution_signature(nb, *, config, helper_files=(), data_dirs=(), env=None, 
     return sha256(json.dumps(payload, sort_keys=True, ensure_ascii=True).encode()).hexdigest()
 
 
+# A previous success only counts when the current run has the same inputs.
 def can_resume(nb, rows, notebook, run_mode, signature):
     if signature is None:
         return False

@@ -1,3 +1,4 @@
+# 把自己的手写数字整理成模型训练时的样子，再读回权重预测。
 """Inference-only demo using the retained lesson 01 LeNet checkpoint."""
 import argparse
 import ast

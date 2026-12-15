@@ -1,3 +1,4 @@
+# 先按拍摄来源聚拢近似图片，再划分，避免相似图混到训练和测试两边。
 """Split the original RPS data by source and perceptual near matches; keep a test holdout."""
 import argparse
 from collections import Counter, defaultdict

@@ -1,3 +1,4 @@
+# 训练时学到的填值和缩放规则，应用到其他数据时不要重新学。
 """Titanic preprocessing shared by both notebooks and loaded pipelines."""
 
 from sklearn.base import BaseEstimator, TransformerMixin
@@ -23,6 +24,7 @@ def titanic_feature_engineering(df, onehot_pclass=False, scaler=None, is_train=T
         age_median: the median Age
         fare_median: the median Fare
     """
+    # 先复制，避免预处理把原表一起改掉。
     df = df.copy()
 
     # ========== Sex (binary -> 0/1) ==========
@@ -69,6 +71,7 @@ def titanic_feature_engineering(df, onehot_pclass=False, scaler=None, is_train=T
 
 class TitanicFoldFeatures(TransformerMixin, BaseEstimator):
     def fit(self, rows, y=None):
+        # 每次 fit 都只从传进来的训练折学参数。
         encoded, self.scaler_, self.age_median_, self.fare_median_ = titanic_feature_engineering(
             rows, is_train=True
         )
@@ -81,4 +84,5 @@ class TitanicFoldFeatures(TransformerMixin, BaseEstimator):
             rows, scaler=self.scaler_, is_train=False,
             age_median=self.age_median_, fare_median=self.fare_median_
         )
+        # 某一批没出现的类别列补 0，列顺序仍与训练时一致。
         return encoded.reindex(columns=self.columns_, fill_value=0)

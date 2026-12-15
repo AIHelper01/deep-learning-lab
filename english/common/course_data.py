@@ -1,3 +1,4 @@
+# Split English reviews into tokens, build a vocabulary from the supplied texts and keep the dataset splits separate.
 """Framework-independent English text preparation for the training course."""
 from collections import Counter
 from pathlib import Path
@@ -20,6 +21,7 @@ def tokenize(text):
     return re.findall(r"[a-z]+(?:'[a-z]+)?", text.lower())
 
 
+# Call this with training texts only so the test set cannot shape the vocabulary.
 def build_vocab(texts, max_words=20000, min_freq=2):
     counts = Counter(word for text in texts for word in tokenize(text))
     words = sorted(counts, key=lambda word: (-counts[word], word))
@@ -30,6 +32,7 @@ def build_vocab(texts, max_words=20000, min_freq=2):
     return vocab
 
 
+# Pad to one size but keep the number of real tokens for the LSTM.
 def encode(text, vocab, max_length=200):
     ids = [vocab.get(word, 1) for word in tokenize(text)][:max_length] or [1]
     length = len(ids)

@@ -1,3 +1,4 @@
+# Build lesson cells from shared templates. Check the generated lesson before publishing changes.
 """Author the English teaching notebooks. Run before editing generated notebooks."""
 from pathlib import Path
 import json

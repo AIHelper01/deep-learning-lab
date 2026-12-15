@@ -6,6 +6,8 @@
 
 [中文课程与学习入口](README.zh-CN.md) · [English course](english/README.md)
 
+**第一次开始／First lab:** [中文新手指南](docs/first-lesson.zh-CN.md) · [English beginner guide](docs/first-lesson.md)
+
 ## Pick a scenario | 选一个应用场景
 
 | Application | What the model returns | Open the lesson | Launcher module |

@@ -1,3 +1,4 @@
+# Load CIFAR-10 from a supported local format so the lesson code need not change with the data layout.
 """CIFAR-10 with a pinned university-published Parquet mirror fallback."""
 from pathlib import Path
 import hashlib

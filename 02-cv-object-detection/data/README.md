@@ -2,7 +2,7 @@
 
 Ultralytics YOLO26 数据集经过校验导入器进入 `data/`，而不是直接复制：导入器会在数据旁写入 `provenance.json`，记录来源元数据、压缩包 SHA-256、类别名与实测数量。下面每个数据集都给出 **cp 方式**（把已有的压缩包放进 DataSet 暂存区再导入）和**下载方式**（压缩包从哪里获取）。数据不提交 Git；目标目录已存在时导入器拒绝覆盖，因此每份数据只导入一次。
 
-[数据集目录](../../docs/datasets.zh-CN.md#石头剪刀布yolo26-目标检测) · [车辆计数说明](../../docs/datasets.zh-CN.md#车辆计数车流量统计yolo26) · [VOC / COCO / YOLO 转换与小土堆查看器](../dataset-formats/README.md) 是独立专题，不混入训练流程。
+[数据集目录](../../docs/datasets.zh-CN.md#石头剪刀布yolo11-手势检测) · [车辆计数说明](../../docs/datasets.zh-CN.md#车辆计数车流量统计yolo26) · [VOC / COCO / YOLO 转换与小土堆查看器](../dataset-formats/README.md) 是独立专题，不混入训练流程。
 
 ## 原始石头剪刀布（现用 Ultralytics YOLO11n）
 
@@ -24,7 +24,7 @@ uv run python 02-cv-object-detection/scripts/prepare_original_rps.py /workspace/
 
 来源：[melikeavan / Rock-Paper-Scissors v1](https://universe.roboflow.com/melikeavan/rock-paper-scissors-ishcs/dataset/1)，CC BY 4.0。中英文两条手势检测路线共用 `english/02-cv-object-detection/data/rock-paper-scissors-ishcs-v1/`，两侧各自写入本模块 `outputs/`。
 
-正式 YOLO26 导出为训练 3,939 / 验证 338 / 测试 186 张，标注框 4,610 / 400 / 204 个。已逐图核对类别顺序：**0=paper、1=rock、2=scissors**，只补充英文名称，编号、标注和划分不变。历史镜像包与扁平 VOC 包不用于默认训练。
+正式 YOLO26 导出为训练 3,939 / 验证 338 / 测试 186 张，标注框 4,610 / 400 / 204 个。已逐图核对类别顺序：**0=paper、1=rock、2=scissors**，只补充英文名称，编号、标注和划分不变。这段只记录旧 v1 实验；现行手势课用本页开头的原始 JPG/VOC 包。
 
 ### 从 DataSet 拉取（cp 方式）
 

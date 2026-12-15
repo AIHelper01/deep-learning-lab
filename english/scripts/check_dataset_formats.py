@@ -1,3 +1,4 @@
+# Compare boxes after converting dataset formats so mistakes in label conversion become visible.
 """Check all six box-format directions, then optionally convert the real test split."""
 from pathlib import Path
 import argparse

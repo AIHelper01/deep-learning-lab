@@ -1,3 +1,4 @@
+# Check the staged vehicle archive and build the layout expected by the notebook.
 """Import the vehicle counting YOLO export into the course data directory.
 
 Datasets are staged outside the repository in a DataSet folder (``/workspace/DataSet`` on the

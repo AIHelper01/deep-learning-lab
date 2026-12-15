@@ -4,6 +4,8 @@ English mirror · [中文课程环境（母本）](environment-setup.zh-CN.md)
 
 The whole course is **one uv project: the repository root** (`pyproject.toml` + `uv.lock` + `.python-version`). `uv sync` once at the root installs every module on both language sides into one `.venv`; module directories no longer carry their own `pyproject.toml`, `uv.lock`, or `requirements.txt`. See the [full English environment guide](../english/docs/environment-setup.md) for versions, alternate platforms, and smoke mode.
 
+**First time:** For a short CPU lesson, start with `.\start-notebooks.ps1 -Language en -Module regression` on Windows. Run the environment cell first, then the other cells from top to bottom. If you only want to read saved results, skip installation.
+
 From the repository root in PowerShell:
 
 ```powershell
@@ -27,7 +29,7 @@ Chinese notebooks need no separate environment on any platform: the single root 
 .\start-notebooks.ps1 -Language zh-CN -Module vision
 ```
 
-Notebooks locate the course root through the `CHINESE_COURSE_ROOT` and `english/COURSE_ROOT` marker files, so a kernel whose working directory is either the notebook directory or the repository root works. For extensions or archived notebooks, start Jupyter from that notebook's directory as described in the Chinese guide. Chinese YOLO26 detection uses the same pinned dependencies and the official RPS v1 dataset as the English lesson, and both languages run in the one root interpreter. Launch it with `.\start-notebooks.ps1 -Language zh-CN -Module detection`; outputs remain in the Chinese module.
+Notebooks locate the course root through the `CHINESE_COURSE_ROOT` and `english/COURSE_ROOT` marker files, so a kernel whose working directory is either the notebook directory or the repository root works. For extensions or archived notebooks, start Jupyter from that notebook's directory as described in the Chinese guide. Both languages share the root interpreter. The active gesture course is YOLO11n on the original JPG/VOC archive, while vehicle counting is YOLO26n on vehicle counting v4. Launch it with `.\start-notebooks.ps1 -Language zh-CN -Module detection`; outputs remain in the Chinese module.
 
 The root launcher defaults to `-Language zh-CN -Module vision`, matching the Chinese masters at the repository root. The legacy `english/start-notebooks.ps1` remains available as a thin shim that forwards to the root launcher and keeps the `en` default with image classification.
 
@@ -53,11 +55,7 @@ Jupyter installation, register it once:
 uv run python -m ipykernel install --user --name deep-learning-lab --display-name deep-learning-lab
 ```
 
-Every saved `Expected output` block and `*-executed.json` report committed here was produced by
-this repository's own `.venv` with the default classroom parameters (2026-12-08, all 14 current
-lessons on both language sides). The uv project `~/env_dl_uv` outside the repository (kernel name
-`env_dl_uv`) is retired: it ran the same lessons on the same locked versions on 2026-10-18 and is
-kept only as provenance. Nothing executes there any more, and a new machine does not need it.
+Saved outputs are tied to each lesson’s run record or explicitly labeled replay. Check the lesson or its report for the data size, training settings and device. You do not need the retired classroom kernel.
 English notebooks resolve `english/COURSE_ROOT` and Chinese notebooks resolve
 `CHINESE_COURSE_ROOT` at the repository root, so opening the course from either directory works.
 
@@ -80,22 +78,13 @@ DEVICE = torch.device(
 
 The two detection notebooks keep `DEVICE` as a plain string because Ultralytics takes the same
 three names (`"cuda"`, `"mps"`, `"cpu"`) directly, and the pretrained-transformers cells pass the
-same value to `pipeline(..., device=DEVICE)`. An Apple Silicon Mac therefore trains on MPS with no
-code change, and every report still states which device actually ran. For PaddleYOLO, use a supported CPU or CUDA device. Paddle uses
-`paddle.set_device("gpu" if paddle.is_compiled_with_cuda() and paddle.device.cuda.device_count() else "cpu")` because the pinned
-`paddlepaddle==3.3.1` wheel has no MPS backend (`paddle.set_device("mps")` raises), so the PaddleYOLO lesson ran on CPU on macOS.
-
-Ultralytics turns on warn-only determinism through
-`torch.use_deterministic_algorithms(True, warn_only=True)` and keeps `seed=42`. On Apple Silicon
-the autograd kernel `index_put_with_accumulate_mps` has no deterministic implementation, so that
-warning repeats once per epoch and buries the training log; the detection notebooks silence it and
-state the consequence instead - a rerun matches the recorded metrics in aggregate, not bit for bit.
+same value to `pipeline(..., device=DEVICE)`. A supported Apple Silicon machine can use MPS when available. Check the actual device in the run output. CPU remains an option; archived Paddle experiments are not part of the active route.
 
 ## Running and checking lessons
 
 | Purpose | Command (repository root) |
 |---|---|
-| Execute a notebook and keep real outputs | `uv run python english/scripts/execute_and_save.py --group vision\|pytorch\|detection\|ml [--language zh-CN] [--notebook <name>] [--cwd root\|notebook\|module]` |
+| Execute a notebook and keep real outputs | `uv run python english/scripts/execute_and_save.py --group vision\|pytorch\|detection\|regression\|ml [--language zh-CN] [--notebook <name>] [--cwd root\|notebook\|module]` |
 | Quote executed results back into the notebook (`Expected output` + `assets` figures) | `uv run python scripts/embed_expected_outputs.py [--module <module>] [--notebook <name>] [--include-archive] [--include-legacy]` |
 | Derive the English mirror from a Chinese master | `uv run python scripts/build_english_course.py [--check] [--force]` |
 | Derive the vision/NLP English mirrors from the Chinese masters | `uv run python scripts/build_chinese_course.py [--check] [--force]` |

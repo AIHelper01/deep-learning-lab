@@ -1,3 +1,4 @@
+# Forward to the shared launcher so the English edition uses the same environment.
 # Compatibility shim: the environment now lives in the repository root, so this
 # legacy entry point forwards to the root launcher with -Language en.
 param(

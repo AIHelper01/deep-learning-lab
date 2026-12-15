@@ -1,3 +1,4 @@
+# 把中文评论拆词并编号。词表由 Notebook 传进来的训练文本决定。
 """中文文本课程的数据准备：ChnSentiCorp 酒店评论 + jieba 分词。
 
 接口与 english/common/course_data.py 保持一致（load_reviews / tokenize /
@@ -52,6 +53,7 @@ def tokenize(text):
     return words
 
 
+# 只传训练文本进来，词表不会提前知道留出集出现了哪些词。
 def build_vocab(texts, max_words=20000, min_freq=2):
     counts = Counter(word for text in texts for word in tokenize(text))
     words = sorted(counts, key=lambda word: (-counts[word], word))
@@ -62,6 +64,7 @@ def build_vocab(texts, max_words=20000, min_freq=2):
     return vocab
 
 
+# 准备定长输入，同时把实际长度留给 LSTM 使用。
 def encode(text, vocab, max_length=200):
     ids = [vocab.get(word, 1) for word in tokenize(text)][:max_length] or [1]
     length = len(ids)

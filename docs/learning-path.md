@@ -2,6 +2,10 @@
 
 [English use cases](../english/README.md) · [中文](learning-path.zh-CN.md)
 
+**Never run a notebook?** Start with [Your first lab](first-lesson.md).
+
+![Four steps for your first experiment](../english/docs/assets/first-lesson-en-1.svg)
+
 | I want to learn | Suggested route |
 | --- | --- |
 | Make predictions from tables | [Auto MPG regression](../english/00-ml-regression/README.md) → [Titanic classification](../english/00-ml-classification/README.md). Both 00 lessons stand alone. Starting with regression makes the difference between error size and a wrong label easier to see. |

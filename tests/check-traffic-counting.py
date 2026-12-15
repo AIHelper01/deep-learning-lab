@@ -1,3 +1,4 @@
+# 用已知轨迹核对过线次数、方向和重复计数。
 """Regression tests for traffic semantics. Run from the repository root."""
 from pathlib import Path
 import sys
